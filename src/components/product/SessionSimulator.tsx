@@ -1,7 +1,8 @@
 "use client";
 import { useCallback, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
+import { MotionRoot } from "@/components/ui/MotionRoot";
 import { useReducedMotionSafe } from "@/lib/use-motion-prefs";
 import { ArrowLeft, ArrowRight, Download, RotateCcw } from "lucide-react";
 import { Container, SectionHeading } from "@/components/ui/layout";
@@ -45,6 +46,7 @@ export function SessionSimulator() {
   }
 
   return (
+    <MotionRoot>
     <section
       id="session"
       className="scroll-mt-24 border-y border-line bg-bg-secondary py-2xl lg:py-3xl"
@@ -67,7 +69,7 @@ export function SessionSimulator() {
                   aria-current={current ? "step" : undefined}
                   onClick={() => go(idx)}
                   className={cn(
-                    "flex items-center gap-2 rounded-sm border px-3 py-2 transition-colors",
+                    "flex items-center gap-2 border px-3 py-2 transition-colors",
                     current
                       ? "border-line-strong bg-surface text-text-primary"
                       : "border-transparent text-text-muted hover:text-text-secondary",
@@ -95,9 +97,9 @@ export function SessionSimulator() {
           aria-roledescription={ts("walkthroughAria")}
           tabIndex={0}
           onKeyDown={onKeyDown}
-          className="mt-4 rounded-sm border border-line bg-surface outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          className="mt-4 border border-line bg-surface outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
-          <div className="flex items-center justify-between border-b border-line px-4 py-2.5 font-mono text-[11px] uppercase tracking-wider text-text-muted">
+          <div className="flex items-center justify-between border-b border-line px-4 py-2.5 text-[11px] text-text-muted">
             <span>{ts("label")}</span>
             <span>
               {stage.n} / {sessionStages[sessionStages.length - 1].n}
@@ -106,7 +108,7 @@ export function SessionSimulator() {
 
           <div className="min-h-[320px] p-5 sm:p-6">
             <AnimatePresence mode="popLayout">
-              <motion.div
+              <m.div
                 key={stage.id}
                 initial={reduce ? false : { opacity: 0 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -114,7 +116,7 @@ export function SessionSimulator() {
                 transition={{ duration: DUR.fast, ease: EASE.standard }}
               >
                 <StagePanel id={stage.id} />
-              </motion.div>
+              </m.div>
             </AnimatePresence>
           </div>
 
@@ -123,7 +125,7 @@ export function SessionSimulator() {
               type="button"
               onClick={() => go(i - 1)}
               disabled={i === 0}
-              className="inline-flex h-8 items-center gap-1.5 rounded-sm border border-line px-2.5 text-text-secondary transition-colors hover:bg-bg-secondary hover:text-text-primary disabled:opacity-40"
+              className="inline-flex h-8 items-center gap-1.5 border border-line px-2.5 text-text-secondary transition-colors hover:bg-bg-secondary hover:text-text-primary disabled:opacity-40"
             >
               <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} />
               {ts("previous")}
@@ -132,7 +134,7 @@ export function SessionSimulator() {
               <button
                 type="button"
                 onClick={() => go(0)}
-                className="inline-flex h-8 items-center gap-1.5 rounded-sm border border-line px-2.5 text-text-secondary transition-colors hover:bg-bg-secondary hover:text-text-primary"
+                className="inline-flex h-8 items-center gap-1.5 border border-line px-2.5 text-text-secondary transition-colors hover:bg-bg-secondary hover:text-text-primary"
               >
                 <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.75} />
                 {ts("replay")}
@@ -141,7 +143,7 @@ export function SessionSimulator() {
               <button
                 type="button"
                 onClick={() => go(i + 1)}
-                className="inline-flex h-8 items-center gap-1.5 rounded-sm border border-line-strong bg-text-primary px-2.5 text-bg-primary transition-opacity hover:opacity-90"
+                className="inline-flex h-8 items-center gap-1.5 border border-line-strong bg-text-primary px-2.5 text-bg-primary transition-opacity hover:opacity-90"
               >
                 {ts("next")}
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
@@ -151,6 +153,7 @@ export function SessionSimulator() {
         </div>
       </Container>
     </section>
+    </MotionRoot>
   );
 }
 
@@ -184,7 +187,7 @@ function ConnectStage() {
   return (
     <div className="space-y-4">
       {rows.map(([label, state], idx) => (
-        <motion.div
+        <m.div
           key={label}
           initial={reduce ? false : { opacity: 0, x: -8 }}
           animate={{ opacity: 1, x: 0 }}
@@ -195,7 +198,7 @@ function ConnectStage() {
           <StatusMarker tone="ok" pulse={idx === 2}>
             {state}
           </StatusMarker>
-        </motion.div>
+        </m.div>
       ))}
       <p className="pt-2 text-[13px] leading-relaxed text-text-secondary">{ts("connectNote")}</p>
     </div>
@@ -310,10 +313,10 @@ function ReportStage() {
   return (
     <div>
       <div className="flex items-center justify-between">
-        <h3 className="font-mono text-[13px] uppercase tracking-wider text-text-primary">
+        <h3 className=" text-[13px] text-text-primary">
           {trep("title")}
         </h3>
-        <span className="rounded-sm border border-line px-2 py-0.5 font-mono text-[length:var(--text-micro)] uppercase tracking-wider text-text-muted">
+        <span className="border border-line px-2 py-0.5 text-[length:var(--text-micro)] text-text-muted">
           {trep("exampleTag")}
         </span>
       </div>
@@ -338,7 +341,7 @@ function ReportStage() {
             key={kind}
             type="button"
             onClick={() => download(kind)}
-            className="inline-flex h-9 items-center gap-1.5 rounded-sm border border-line-strong px-3 font-mono text-[12px] text-text-primary transition-colors hover:bg-bg-secondary"
+            className="inline-flex h-9 items-center gap-1.5 border border-line-strong px-3 font-mono text-[12px] text-text-primary transition-colors hover:bg-bg-secondary"
           >
             <Download className="h-3.5 w-3.5" strokeWidth={1.75} />
             {kind.toUpperCase()}

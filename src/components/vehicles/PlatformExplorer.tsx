@@ -2,7 +2,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import * as ToggleGroup from "@radix-ui/react-toggle-group";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
+import { MotionRoot } from "@/components/ui/MotionRoot";
 import { useReducedMotionSafe } from "@/lib/use-motion-prefs";
 import { StatusMarker } from "@/components/ui/StatusBadge";
 import { DUR, EASE } from "@/lib/motion";
@@ -84,6 +85,7 @@ export function PlatformExplorer({ defaultPlatform = "CMA" as Platform }) {
   };
 
   return (
+    <MotionRoot>
     <div>
       {/* Two independent axes, visually separated and each labelled. They used
           to render as one continuous strip of eight chips with no group labels,
@@ -93,7 +95,7 @@ export function PlatformExplorer({ defaultPlatform = "CMA" as Platform }) {
         <div className="flex flex-wrap items-center gap-2.5">
           <span
             id="platform-axis-label"
-            className="font-mono text-[length:var(--text-micro)] uppercase tracking-[length:var(--track-label)] text-text-muted"
+            className=" text-[length:var(--text-micro)] text-text-muted"
           >
             {t("platformAxis")}
           </span>
@@ -107,13 +109,13 @@ export function PlatformExplorer({ defaultPlatform = "CMA" as Platform }) {
               setSelected(null);
             }}
             aria-label={t("platformAria")}
-            className="inline-flex flex-wrap gap-1 rounded-sm border border-line-strong bg-surface p-0.5 font-mono text-[length:var(--text-ui)]"
+            className="inline-flex flex-wrap gap-1 border border-line-strong bg-surface p-0.5 text-[length:var(--text-ui)] font-medium"
           >
             {platformsInOrder.map((p) => (
               <ToggleGroup.Item
                 key={p}
                 value={p}
-                className="press rounded-sm px-3.5 min-h-11 text-text-secondary transition-colors hover:text-text-primary data-[state=on]:bg-text-primary data-[state=on]:text-bg-primary"
+                className="press px-3.5 min-h-11 text-text-secondary transition-colors hover:text-text-primary data-[state=on]:bg-text-primary data-[state=on]:text-bg-primary"
               >
                 {platformMeta[p].label}
               </ToggleGroup.Item>
@@ -124,7 +126,7 @@ export function PlatformExplorer({ defaultPlatform = "CMA" as Platform }) {
         <div className="flex flex-wrap items-center gap-2.5">
           <span
             id="status-axis-label"
-            className="font-mono text-[length:var(--text-micro)] uppercase tracking-[length:var(--track-label)] text-text-muted"
+            className=" text-[length:var(--text-micro)] text-text-muted"
           >
             {t("statusAxis")}
           </span>
@@ -138,14 +140,14 @@ export function PlatformExplorer({ defaultPlatform = "CMA" as Platform }) {
               setSelected(null);
             }}
             aria-label={t("filterAria")}
-            className="inline-flex flex-wrap gap-px rounded-sm border border-line-strong bg-line text-[length:var(--text-meta)]"
+            className="inline-flex flex-wrap gap-px border border-line-strong bg-line text-[length:var(--text-meta)]"
           >
             {BUCKETS.map((b) => (
               <ToggleGroup.Item
                 key={b}
                 value={b}
                 className={cn(
-                  "press bg-surface px-3 min-h-11 font-mono uppercase tracking-[length:var(--track-label)] text-text-muted transition-colors hover:text-text-primary",
+                  "press bg-surface px-3 min-h-11 text-text-muted transition-colors hover:text-text-primary",
                   "data-[state=on]:bg-bg-secondary data-[state=on]:text-text-primary",
                 )}
               >
@@ -165,7 +167,7 @@ export function PlatformExplorer({ defaultPlatform = "CMA" as Platform }) {
 
       {pm.testedAgainst.length > 0 ? (
         <p className="mt-3 text-[length:var(--text-ui)] leading-relaxed text-text-muted">
-          <span className="font-mono text-[length:var(--text-micro)] uppercase tracking-[length:var(--track-label)]">
+          <span className=" text-[length:var(--text-micro)] ">
             {t("testedAgainst")}
           </span>{" "}
           {pm.testedAgainst.join(", ")}
@@ -177,7 +179,7 @@ export function PlatformExplorer({ defaultPlatform = "CMA" as Platform }) {
         <div>
           <AnimatePresence mode="popLayout" initial={false}>
             {list.length > 0 ? (
-              <motion.ul
+              <m.ul
                 key={`${platform}-${bucket}`}
                 initial={reduce ? false : { opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -188,7 +190,7 @@ export function PlatformExplorer({ defaultPlatform = "CMA" as Platform }) {
                 {list.map((v, i) => {
                   const isActive = active?.model === v.model;
                   return (
-                    <motion.li
+                    <m.li
                       key={v.model}
                       id={vehicleAnchor(v)}
                       initial={reduce ? false : { opacity: 0 }}
@@ -230,12 +232,12 @@ export function PlatformExplorer({ defaultPlatform = "CMA" as Platform }) {
                           {t(`status.${v.status}`)}
                         </StatusMarker>
                       </button>
-                    </motion.li>
+                    </m.li>
                   );
                 })}
-              </motion.ul>
+              </m.ul>
             ) : (
-              <motion.p
+              <m.p
                 key={`${platform}-${bucket}-empty`}
                 initial={reduce ? false : { opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -243,15 +245,15 @@ export function PlatformExplorer({ defaultPlatform = "CMA" as Platform }) {
                 role="status"
               >
                 {t("filterEmpty", { platform, count: allOnPlatform.length })}
-              </motion.p>
+              </m.p>
             )}
           </AnimatePresence>
         </div>
 
         {/* Capability breakdown */}
-        <div className="rounded-sm border border-line bg-surface p-6">
+        <div className="border border-line bg-surface p-6">
           <AnimatePresence mode="popLayout" initial={false}>
-            <motion.div
+            <m.div
               key={active?.model ?? "none"}
               initial={reduce ? false : { opacity: 0 }}
               animate={{ opacity: 1, y: 0 }}
@@ -259,11 +261,12 @@ export function PlatformExplorer({ defaultPlatform = "CMA" as Platform }) {
               transition={{ duration: DUR.fast, ease: EASE.standard }}
             >
               {active ? <VehicleDetail v={active} /> : null}
-            </motion.div>
+            </m.div>
           </AnimatePresence>
         </div>
       </div>
     </div>
+    </MotionRoot>
   );
 }
 
@@ -281,7 +284,7 @@ function VehicleDetail({ v }: { v: VehicleSupport }) {
       </dl>
       {v.note ? <p className="mt-3 text-[13px] leading-relaxed text-text-secondary">{v.note}</p> : null}
 
-      <div className="mt-4 font-mono text-[11px] uppercase tracking-wider text-text-muted">
+      <div className="mt-4 text-[11px] text-text-muted">
         {t("verifiedFunctions")}
       </div>
       <ul className="mt-2 divide-y divide-line border-t border-line">
@@ -298,7 +301,7 @@ function VehicleDetail({ v }: { v: VehicleSupport }) {
 
       {v.research?.length ? (
         <div className="mt-4">
-          <div className="font-mono text-[11px] uppercase tracking-wider text-text-muted">
+          <div className=" text-[11px] text-text-muted">
             {t("currentResearch")}
           </div>
           <ul className="mt-2 space-y-1 text-[13px] text-text-secondary">

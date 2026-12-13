@@ -61,11 +61,15 @@ for await (const f of htmlFiles(OUT)) {
 for (const [c, n] of refsByChunk)
   expect(n <= 2, `heavy chunk ${c} eager in ${n} pages`, "should be lazy-only (battery views)");
 
-// 3. The screenshot pipeline is live: gallery and hero use gen renditions.
+// 3. The screenshot pipeline is live on the gallery. The homepage hero is the
+//    sample session (data-session-hero), not a capture. The captures show an
+//    earlier version of the app until they are recaptured, so where the
+//    homepage shows them it must say so next to them (docs/review D-005).
 const gallery = await read(join(OUT, "en/screenshots/index.html"));
 expect(gallery.includes("image/avif"), "gallery avif srcset", "missing");
 expect(gallery.includes("assets/gen/") || gallery.includes("assets%2Fgen"), "gallery gen paths", "missing");
-expect(home.includes("assets/gen/overview"), "hero real captures", "missing");
+expect(home.includes("data-session-hero"), "hero sample session", "missing");
+expect(!home.includes("assets/gen/overview") || home.includes("data-capture-note"), "home captures carry the earlier-version note", "missing data-capture-note");
 
 // 4. og:image points at the dedicated brand card and the asset shipped.
 const og = home.match(/property="og:image" content="([^"]+)"/);

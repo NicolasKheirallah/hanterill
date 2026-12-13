@@ -16,9 +16,16 @@ import { cn } from "@/lib/cn";
 
 /** Fixed 15-second window; no speed or window controls - the chart is just live. */
 const WINDOW_SEC = 15;
-const SERIES_VARS = ["--accent", "--status-info", "--status-warning"] as const;
+const SERIES_VARS = ["--accent", "--status-info", "--live"] as const;
 /** Fallbacks; the real values are read from CSS at draw time (canvas cannot resolve var()). */
-const SERIES_COLORS = ["#3d96e8", "#21a19a", "#f7630c"];
+const SERIES_COLORS = ["#ffffff", "#a6a6a6", "#e8a93a"];
+
+type PresetId = "highway" | "fastcharge" | "thermal";
+const PRESETS: Record<PresetId, { en: string; sv: string; channels: ChannelId[]; offset: number }> = {
+  highway: { en: "Highway cruise", sv: "Landsväg", channels: defaultChannels, offset: 0 },
+  fastcharge: { en: "DC fast charge", sv: "DC-snabbladdning", channels: channels.slice(0, 2).map((c) => c.id), offset: 42 },
+  thermal: { en: "Heat pump & thermal", sv: "Värmepump & kyla", channels: channels.slice(-2).map((c) => c.id), offset: 95 },
+};
 
 /**
  * Continuously moving telemetry. The render loop runs on requestAnimationFrame
@@ -48,7 +55,13 @@ export function LiveTelemetryChart() {
   }, [locale]);
 
   const [active, setActive] = useState<ChannelId[]>(defaultChannels);
+  const [preset, setPreset] = useState<PresetId>("highway");
   const [paused, setPaused] = useState(false);
+
+  const applyPreset = (id: PresetId) => {
+    setPreset(id);
+    setActive(PRESETS[id].channels);
+  };
 
   const clock = useRef({ t: 0, last: 0 });
   const raf = useRef<number | null>(null);
@@ -106,17 +119,35 @@ export function LiveTelemetryChart() {
     }
   }
 
+  const canvasSizeRef = useRef<{ w: number; h: number }>({ w: 0, h: 0 });
+  const timeFmtRef = useRef<{ locale: string; fmt: Intl.DateTimeFormat } | null>(null);
+  const lastReadoutMsRef = useRef(0);
+
   useEffect(() => {
     activeRef.current = active;
   }, [active]);
 
-  const draw = useCallback(() => {
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const update = () => {
+      canvasSizeRef.current = { w: canvas.clientWidth, h: canvas.clientHeight };
+    };
+    update();
+    if (typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(update);
+    ro.observe(canvas);
+    return () => ro.disconnect();
+  }, []);
+
+  const draw = useCallback((forceReadout = false) => {
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
     const dpr = Math.min(2, window.devicePixelRatio || 1);
-    const w = canvas.clientWidth;
-    const h = canvas.clientHeight;
+    const w = canvasSizeRef.current.w || canvas.clientWidth;
+    const h = canvasSizeRef.current.h || canvas.clientHeight;
+    if (!w || !h) return;
     if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
       canvas.width = w * dpr;
       canvas.height = h * dpr;
@@ -199,8 +230,23 @@ export function LiveTelemetryChart() {
     }
 
     if (readoutRef.current) {
-      const tstamp = new Date().toLocaleTimeString(localeRef.current, { hour12: false });
-      readoutRef.current.textContent = `${tstamp}   ${readout.join("   ")}`;
+      const nowMs = performance.now();
+      if (forceReadout || hoverX.current != null || nowMs - lastReadoutMsRef.current >= 250) {
+        lastReadoutMsRef.current = nowMs;
+        if (!timeFmtRef.current || timeFmtRef.current.locale !== localeRef.current) {
+          timeFmtRef.current = {
+            locale: localeRef.current,
+            fmt: new Intl.DateTimeFormat(localeRef.current, {
+              hour: "2-digit",
+              minute: "2-digit",
+              second: "2-digit",
+              hour12: false,
+            }),
+          };
+        }
+        const tstamp = timeFmtRef.current.fmt.format(new Date());
+        readoutRef.current.textContent = `${tstamp}   ${readout.join("   ")}`;
+      }
     }
   }, []);
 
@@ -242,23 +288,41 @@ export function LiveTelemetryChart() {
 
   return (
     <div ref={wrapRef} className="bezel bg-surface">
+      <div className="flex flex-wrap items-center gap-4 border-b border-line px-4 py-2.5 text-[length:var(--text-ui)]">
+        {(Object.keys(PRESETS) as PresetId[]).map((id) => (
+          <button
+            key={id}
+            type="button"
+            aria-pressed={preset === id}
+            onClick={() => applyPreset(id)}
+            className={cn(
+              "min-h-9 border-b-2 px-1 font-medium transition-colors",
+              preset === id
+                ? "border-text-primary text-text-primary"
+                : "border-transparent text-text-muted hover:text-text-primary",
+            )}
+          >
+            {locale === "sv" ? PRESETS[id].sv : PRESETS[id].en}
+          </button>
+        ))}
+      </div>
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3">
         <ToggleGroup.Root
           type="multiple"
           value={active}
           onValueChange={(v) => v.length && setActive(v as ChannelId[])}
           aria-label={tl("channels")}
-          className="flex flex-wrap gap-1 font-mono text-[length:var(--text-meta)]"
+          className="flex flex-wrap gap-1 text-[length:var(--text-meta)]"
         >
           {channels.map((c) => (
             <ToggleGroup.Item
               key={c.id}
               value={c.id}
-              className="press inline-flex items-center gap-1.5 rounded-sm border border-line-strong px-2 py-1 text-text-secondary transition-colors hover:text-text-primary data-[state=on]:border-text-primary data-[state=on]:text-text-primary"
+              className="press inline-flex items-center gap-1.5 border border-line-strong px-2 py-1 text-text-secondary transition-colors hover:text-text-primary data-[state=on]:border-text-primary data-[state=on]:text-text-primary"
             >
               <span
                 aria-hidden
-                className="h-1.5 w-1.5 rounded-full"
+                className="h-1.5 w-1.5 rounded-none"
                 style={{
                   background: active.includes(c.id)
                     ? SERIES_COLORS[active.indexOf(c.id) % SERIES_COLORS.length]
@@ -271,7 +335,7 @@ export function LiveTelemetryChart() {
         </ToggleGroup.Root>
 
         <div className="flex items-center gap-3">
-          <span className="font-mono text-[length:var(--text-micro)] uppercase tracking-[length:var(--track-label)] text-text-muted">
+          <span className=" text-[length:var(--text-micro)] text-text-muted">
             {WINDOW_SEC}s
           </span>
           {/* WCAG 2.2.2: this trace scrolls continuously on its own. */}
@@ -280,7 +344,7 @@ export function LiveTelemetryChart() {
             disabled={reduce}
             onClick={() => setPaused((p) => !p)}
             aria-label={paused || reduce ? tl("resumeAria") : tl("pauseAria")}
-            className="press inline-flex h-8 items-center gap-1.5 rounded-sm border border-line-strong px-2.5 font-mono text-[length:var(--text-meta)] text-text-secondary transition-colors hover:bg-bg-secondary hover:text-text-primary disabled:opacity-50"
+            className="press inline-flex h-8 items-center gap-1.5 border border-line-strong px-2.5 text-[length:var(--text-meta)] font-medium text-text-secondary transition-colors hover:bg-bg-secondary hover:text-text-primary disabled:opacity-50"
           >
             {paused || reduce ? (
               <Play className="h-3.5 w-3.5" strokeWidth={1.75} />
@@ -330,7 +394,7 @@ export function LiveTelemetryChart() {
         )}
       />
       <div ref={liveRef} aria-live="polite" className="sr-only" />
-      <p className="border-t border-line px-4 py-2 font-mono text-[length:var(--text-micro)] uppercase tracking-[length:var(--track-label)] text-text-muted">
+      <p className="border-t border-line px-4 py-2 text-[length:var(--text-micro)] text-text-muted">
         {tl("footerNote")}
       </p>
     </div>

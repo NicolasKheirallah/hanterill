@@ -14,7 +14,7 @@ export async function TaskRouter() {
   const t = await getTranslations("tasks");
 
   return (
-    <div className="my-6 overflow-x-auto rounded-md border border-line">
+    <div className="my-6 overflow-x-auto border border-line">
       <table className="w-full border-collapse text-[14px]">
         <thead>
           <tr className="border-b border-line-strong text-left">

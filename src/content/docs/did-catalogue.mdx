@@ -44,7 +44,9 @@ the raw response and labels its meaning as unconfirmed rather than hiding it or 
 
 For identifiers that are not yet decoded in the built-in catalogue, Hanterill can also ask the control
 unit whether it provides its own scaling description. If the module supports this read-only request,
-Hanterill records the scaling information alongside the reading.
+Hanterill records the descriptor with the reading and names the first type and, when the module
+declares one, the width it reports. It does not yet use that descriptor to convert the value, and a module that says it has no
+scaling information is reported as such rather than as a missing connection.
 
 Inside the **DID Explorer** screen, you can also inspect any raw response using built-in viewing helpers
 (such as plain text, whole numbers, millivolts-to-volts, or tenths-of-a-degree) to see how raw data

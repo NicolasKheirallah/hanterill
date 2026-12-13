@@ -38,7 +38,7 @@ export async function Code({ code, lang = "text", className, filename }: Props) 
   });
 
   return (
-    <div className={cn("min-w-0 overflow-hidden rounded-md border border-line bg-surface", className)}>
+    <div className={cn("min-w-0 overflow-hidden border border-line bg-surface", className)}>
       <div className="flex items-center justify-between gap-2 border-b border-line px-3 py-1.5">
         <span className="font-mono text-[11px] text-text-muted">
           {filename ?? LANG_LABEL[safeLang] ?? safeLang}

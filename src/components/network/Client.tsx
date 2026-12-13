@@ -16,7 +16,7 @@ const NetworkExplorer = dynamic(() => import("./NetworkExplorer"), {
 function Loading() {
   const t = useTranslations("network");
   return (
-    <div role="status" className="grid h-full place-items-center font-mono text-[12px] uppercase tracking-[0.12em] text-text-muted">
+    <div role="status" className="grid h-full place-items-center text-[12px] text-text-muted">
       {t("loading")}
     </div>
   );

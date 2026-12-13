@@ -1,7 +1,11 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { createPortal } from 'react-dom'
+import { useTranslations } from 'next-intl'
 import { Command } from 'cmdk'
-import { DOMAINS, UNITS, type Domain, type ModuleDetail } from '../graph'
+import {
+  BUSES, RAIL_SEGMENTS, UNITS, formatUnitName,
+  type Domain, type ModuleDetail,
+} from '../graph'
 import modulesJson from '../data/modules.json'
 
 const MODULES = modulesJson as unknown as Record<string, ModuleDetail>
@@ -24,6 +28,7 @@ export default function CommandK({
   onPick: (id: string) => void
   onPickPin: (moduleId: string, filter: string) => void
 }) {
+  const t = useTranslations('network')
   const pinItems = useMemo<PinItem[]>(() => {
     const items: PinItem[] = []
     for (const [id, m] of Object.entries(MODULES)) {
@@ -81,35 +86,48 @@ export default function CommandK({
   return createPortal(
     <>
       <div cmdk-overlay="" className="cma-palette-overlay" onClick={() => onOpenChange(false)} />
-      <div cmdk-dialog="" className="cma-palette" role="dialog" aria-modal="true" aria-label="Search units and pins" ref={dialogRef}>
+      <div cmdk-dialog="" className="cma-palette" role="dialog" aria-modal="true" aria-label={t('searchAria')} ref={dialogRef}>
         <Command
-          label="Search units and pins"
+          label={t('searchAria')}
           shouldFilter
           onKeyDown={(e) => { if (e.key === 'Escape') onOpenChange(false) }}
         >
-          <Command.Input placeholder="Search units & pins, try “inverter”, “LIN_14”, “horn”…" autoFocus />
+          <Command.Input placeholder={t('searchPlaceholder')} autoFocus />
           <Command.List>
-            <Command.Empty>No matching unit or pin.</Command.Empty>
+            <Command.Empty>{t('searchEmpty')}</Command.Empty>
+            <Command.Group heading={`${t('busRailsHeading')} · ${RAIL_SEGMENTS.length}`}>
+              {RAIL_SEGMENTS.map((s) => (
+                <Command.Item
+                  key={s.id}
+                  value={`${s.name} ${BUSES[s.bus].label}`}
+                  onSelect={() => { onPick(s.id); onOpenChange(false) }}
+                >
+                  <span className="ref">{BUSES[s.bus].label}</span>
+                  <span>{s.name}</span>
+                  <span className="ml-auto text-[12px] text-(--ink-3) tabular-nums">{s.members.length}</span>
+                </Command.Item>
+              ))}
+            </Command.Group>
             {ORDER.map((d) => {
               const items = UNITS.filter((u) => u.domain === d)
               if (!items.length) return null
               return (
-                <Command.Group key={d} heading={DOMAINS[d]}>
+                <Command.Group key={d} heading={t(`dom_${d}`)}>
                   {items.map((u) => (
                     <Command.Item
                       key={u.id}
                       value={`${u.ref} ${u.name}`}
                       onSelect={() => { onPick(u.id); onOpenChange(false) }}
                     >
-                      <span className="ref">{u.ref || '—'}</span>
-                      <span className="uppercase text-xs tracking-wide">{u.name}</span>
-                      {u.hasDetail && <i className="ml-auto size-1.5 rounded-full bg-(--accent) shrink-0" />}
+                      <span className="ref">{u.ref || '–'}</span>
+                      <span>{formatUnitName(u.name)}</span>
+                      {u.hasDetail && <i className="ml-auto size-1.5 bg-(--ink) shrink-0" />}
                     </Command.Item>
                   ))}
                 </Command.Group>
               )
             })}
-            <Command.Group heading={`Pin-outs · ${pinItems.length} rows`}>
+            <Command.Group heading={`${t('pinoutsHeading')} · ${pinItems.length}`}>
               {pinItems.map((p, i) => (
                 <Command.Item
                   key={i}
@@ -117,10 +135,10 @@ export default function CommandK({
                   onSelect={() => { onPickPin(p.moduleId, p.net || p.pin); onOpenChange(false) }}
                 >
                   <span className="ref">{p.moduleName} {p.pin}</span>
-                  <span className="text-xs truncate">
-                    {p.net && <b className="font-medium">{p.net}</b>}
+                  <span className="text-[13px] truncate">
+                    {p.net && <span className="font-mono">{p.net}</span>}
                     {p.net && p.target ? ' → ' : ''}
-                    <span className="text-(--ink-2)">{p.target}</span>
+                    <span className="text-(--ink-3)">{p.target}</span>
                   </span>
                 </Command.Item>
               ))}

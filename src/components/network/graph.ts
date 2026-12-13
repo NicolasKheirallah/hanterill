@@ -78,18 +78,60 @@ export const UNIT_BY_ID = new Map(UNITS.map((u) => [u.id, u]))
 export const SEGMENT_BY_ID = new Map(SEGMENTS.map((s) => [s.id, s]))
 
 /* ------------------------------ bus metadata ------------------------------ */
-export const BUSES: Record<Bus, { label: string; color: string; defaultOn: boolean; weight: number }> = {
-  can:      { label: 'CAN',          color: '#e0452e', defaultOn: true,  weight: 1.5 },
-  lin:      { label: 'LIN',          color: '#55a345', defaultOn: true,  weight: 3 },
-  flexray:  { label: 'FlexRay',      color: '#dea012', defaultOn: true,  weight: 1.2 },
-  most:     { label: 'MOST',         color: '#9d6bf3', defaultOn: true,  weight: 1.6 },
-  video:    { label: 'Video · LVDS', color: '#2da8e0', defaultOn: true,  weight: 1.3 },
-  ethernet: { label: 'Ethernet',     color: '#1cb8a6', defaultOn: true,  weight: 1 },
-  hv:       { label: '400 V HV',     color: '#ff7500', defaultOn: true,  weight: 4 },
-  power:    { label: '12 V · GND',   color: '#8a8f96', defaultOn: false, weight: 5 },
-  signal:   { label: 'Discrete I/O', color: '#b5a172', defaultOn: false, weight: 4 },
+export type ColorMode = 'mono' | 'proto'
+
+export interface BusMeta {
+  label: string
+  color: string
+  protoVar: string
+  defaultOn: boolean
+  weight: number
+  width: number
+  dash?: string
+  isHV?: boolean
+}
+
+export const BUSES: Record<Bus, BusMeta> = {
+  flexray:  { label: 'FlexRay',      color: '#8A5A00', protoVar: 'var(--p-flexray)',  defaultOn: true,  weight: 1.2, width: 2.4 },
+  ethernet: { label: 'Ethernet',     color: '#0F766E', protoVar: 'var(--p-ethernet)', defaultOn: true,  weight: 1.0, width: 2.0 },
+  can:      { label: 'CAN',          color: '#B3261E', protoVar: 'var(--p-can)',      defaultOn: true,  weight: 1.5, width: 1.5 },
+  lin:      { label: 'LIN',          color: '#1E6B3C', protoVar: 'var(--p-lin)',      defaultOn: true,  weight: 3.0, width: 1.25, dash: '6 3' },
+  most:     { label: 'MOST',         color: '#6A4C93', protoVar: 'var(--p-most)',     defaultOn: true,  weight: 1.6, width: 1.4,  dash: '2 3' },
+  video:    { label: 'Video · LVDS', color: '#1B6B93', protoVar: 'var(--p-video)',    defaultOn: true,  weight: 1.3, width: 1.4,  dash: '9 3 2 3' },
+  hv:       { label: '400 V HV',     color: '#B3261E', protoVar: 'var(--p-hv)',       defaultOn: true,  weight: 4.0, width: 2.4,  isHV: true },
+  power:    { label: '12 V · GND',   color: '#666666', protoVar: 'var(--p-power)',    defaultOn: false, weight: 5.0, width: 1.0,  dash: '3 3' },
+  signal:   { label: 'Discrete I/O', color: '#767676', protoVar: 'var(--p-signal)',   defaultOn: false, weight: 4.0, width: 1.0,  dash: '1.5 3' },
 }
 export const BUS_KEYS = Object.keys(BUSES) as Bus[]
+
+export function busStroke(bus: Bus, mode: ColorMode, hot = false): string {
+  if (hot) return 'var(--live)'
+  if (BUSES[bus].isHV) return 'var(--status-error)'
+  if (mode === 'proto') return BUSES[bus].protoVar
+  return bus === 'power' || bus === 'signal' ? 'var(--ink-3)' : 'var(--ink)'
+}
+
+/* Format unit names in sentence case while preserving ECU acronyms (Spec Grammar). */
+const ACRONYMS = new Set([
+  'CEM', 'VCU1', 'VCU', 'BECM', 'IHU', 'OBC', 'ECM', 'IEM', 'DIM', 'SWM', 'SCL',
+  'EGSM', 'EPAS', 'SRS', 'BLIS', 'ASDM', 'WAM', 'HVHA', 'ACCA', 'IHFA', 'TCAM',
+  'CSD', 'DHU', 'VDDM', 'AUD', 'DCDC', 'ERAD', 'ERAD2', 'HVCH', 'PAC', 'PAS',
+  'PSM', 'PSML', 'PSMR', 'REM', 'RSM', 'SODL', 'SODR', 'VGM', 'ABS', 'BCM',
+  'ESC', 'LIN', 'CAN', 'LVDS', 'HV', 'AC', 'DC', '12V', '400V', 'USB', 'GPS',
+  'LTE', 'NFC', 'OBD', 'DOIP', 'LED', 'PTC', 'BMS', 'MCU', 'INV', 'OBD2',
+])
+
+export function formatUnitName(raw: string): string {
+  if (!raw) return ''
+  return raw.split(/\s+/).map((w, i) => {
+    const clean = w.replace(/[(),/.-]/g, '').toUpperCase()
+    if (ACRONYMS.has(clean) || (/^[A-Z0-9]{2,5}$/.test(w) && /\d/.test(w))) {
+      return clean === 'DOIP' ? 'DoIP' : w.toUpperCase()
+    }
+    const low = w.toLowerCase()
+    return i === 0 ? low.charAt(0).toUpperCase() + low.slice(1) : low
+  }).join(' ')
+}
 
 /* ------------------------------ domain metadata ------------------------------ */
 export const DOMAINS: Record<Domain, string> = {
@@ -182,6 +224,7 @@ export type RailNodeData = {
   bus: Bus
   w: number
   members: string[]
+  colorMode?: ColorMode
   [key: string]: unknown
 }
 export type EdgeData = {
@@ -194,9 +237,11 @@ export type EdgeData = {
   path?: string
   tipX?: number
   tipY?: number
+  dot?: [number, number] | null
   hot?: boolean
   faded?: boolean
   hovered?: boolean
+  colorMode?: ColorMode
   [key: string]: unknown
 }
 export type AppNode =
@@ -210,8 +255,10 @@ interface Placed { x: number; y: number; w: number; h: number; cluster: Cluster;
 export const NODE_POS = new Map<string, { x: number; y: number; w: number; h: number }>()
 
 const placed = new Map<string, Placed>()
-const clusterRect = new Map<Domain, { x: number; y: number; w: number; h: number }>()
-const clusterMembers = new Map<Domain, Unit[]>()
+export const CLUSTER_RECT = new Map<Domain, { x: number; y: number; w: number; h: number }>()
+const clusterRect = CLUSTER_RECT
+export const CLUSTER_MEMBERS = new Map<Domain, Unit[]>()
+const clusterMembers = CLUSTER_MEMBERS
 
 for (const c of CLUSTERS) {
   const members = UNITS
@@ -282,7 +329,7 @@ function gutterX(p: Placed, jitter: number): number {
 /* ------------------------------ stub slots (pin-ordered) ------------------------------ */
 /* every connection of a unit gets a vertical slot on the card edge, ordered by
    its lowest connector pin so wires leave the card in pin order */
-const RAIL_SEGMENTS = SEGMENTS.filter((s) => s.members.length >= 3)
+export const RAIL_SEGMENTS = SEGMENTS.filter((s) => s.members.length >= 3)
 export const RAILED_SEGMENT_IDS = new Set(RAIL_SEGMENTS.map((s) => s.id))
 
 type Conn = { key: string; pinKey: string }
@@ -374,8 +421,8 @@ function verticalBlocked(x: number, y1: number, y2: number, ownDomain: Domain): 
 }
 
 /* ------------------------------ path helpers ------------------------------ */
-function roundedPath(pts: [number, number][]): string {
-  // drop collinear / duplicate points
+/* Crisp 90° orthogonal path (Spec Grammar: zero rounded corners). */
+function orthoPath(pts: [number, number][]): string {
   const p: [number, number][] = []
   for (const pt of pts) {
     const last = p[p.length - 1]
@@ -387,21 +434,7 @@ function roundedPath(pts: [number, number][]): string {
     if ((a[0] === b[0] && b[0] === c[0]) || (a[1] === b[1] && b[1] === c[1])) p.splice(i, 1)
   }
   if (p.length < 2) return ''
-  let d = `M ${p[0][0]} ${p[0][1]}`
-  for (let i = 1; i < p.length - 1; i++) {
-    const [a, b, c] = [p[i - 1], p[i], p[i + 1]]
-    const r = Math.min(7,
-      Math.hypot(b[0] - a[0], b[1] - a[1]) / 2,
-      Math.hypot(c[0] - b[0], c[1] - b[1]) / 2)
-    const inX = b[0] - Math.sign(b[0] - a[0]) * r
-    const inY = b[1] - Math.sign(b[1] - a[1]) * r
-    const outX = b[0] + Math.sign(c[0] - b[0]) * r
-    const outY = b[1] + Math.sign(c[1] - b[1]) * r
-    d += ` L ${inX} ${inY} Q ${b[0]} ${b[1]} ${outX} ${outY}`
-  }
-  const last = p[p.length - 1]
-  d += ` L ${last[0]} ${last[1]}`
-  return d
+  return 'M ' + p.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(' L ')
 }
 
 function tipOf(pts: [number, number][]): { tipX: number; tipY: number } {
@@ -434,7 +467,7 @@ function stubExit(unitId: string, edgeKey: string, jitter: number): { sx: number
 }
 
 /* full orthogonal route between two modules (or module → rail) */
-function routeWire(e: { id: string; source: string; target: string }): { path: string; tipX: number; tipY: number } {
+function routeWire(e: { id: string; source: string; target: string }): { path: string; tipX: number; tipY: number; dot: [number, number] | null } {
   const jitter = ((hash(e.id) % 4) - 1.5) * 4
   const targetRail = railById.get(e.target)
   const pts: [number, number][] = []
@@ -444,6 +477,7 @@ function routeWire(e: { id: string; source: string; target: string }): { path: s
   pts.push([a.sx, a.sy], [a.gx, a.sy])
 
   let cB: number
+  let dot: [number, number] | null = null
   let endFn: (curX: number, yLast: number) => void
 
   if (targetRail) {
@@ -451,6 +485,7 @@ function routeWire(e: { id: string; source: string; target: string }): { path: s
     endFn = (curX, yLast) => {
       const ax = Math.max(targetRail.x + 6, Math.min(targetRail.x + targetRail.w - 6, curX))
       pts.push([ax, yLast], [ax, targetRail.y])
+      dot = [ax, targetRail.y]
     }
   } else {
     const b = stubExit(e.target, e.id, -jitter)
@@ -483,17 +518,17 @@ function routeWire(e: { id: string; source: string; target: string }): { path: s
   }
   endFn(curX, y)
 
-  return { path: roundedPath(pts), ...tipOf(pts) }
+  return { path: orthoPath(pts), ...tipOf(pts), dot }
 }
 
 /* straight tap into a rail through the cluster gutter */
-function tapPath(unitId: string, laneX: number, railY: number, edgeKey: string): { path: string; tipX: number; tipY: number } {
+function tapPath(unitId: string, laneX: number, railY: number, edgeKey: string): { path: string; tipX: number; tipY: number; dot: [number, number] } {
   const p = placed.get(unitId)!
   const slot = stubSlot.get(`${edgeKey}@${unitId}`)
   const sy = Math.max(p.y + 7, Math.min(p.y + p.h - 7, slot ? slot.sy : p.y + p.h / 2))
   const sx = laneX < p.x ? p.x : p.x + p.w
   const pts: [number, number][] = [[sx, sy], [laneX, sy], [laneX, railY]]
-  return { path: roundedPath(pts), tipX: laneX, tipY: (sy + railY) / 2 }
+  return { path: orthoPath(pts), tipX: laneX, tipY: (sy + railY) / 2, dot: [laneX, railY] }
 }
 
 /* ------------------------------ public build ------------------------------ */
@@ -521,7 +556,7 @@ export function buildGraph(): { nodes: AppNode[]; edges: AppEdge[] } {
       position: { x: c.x, y: c.y },
       data: {
         domain: c.domain,
-        label: DOMAINS[c.domain].toUpperCase(),
+        label: DOMAINS[c.domain],
         w: rect.w, h: rect.h,
         peripheral: c.domain === 'peripheral',
         collapsed: false,
@@ -626,6 +661,74 @@ export const STATS = {
   segments: RAIL_SEGMENTS.length,
   pins: (metaJson as { pins: number }).pins,
   messages: (metaJson as { pins: number; messages: number }).messages,
+}
+
+/* ------------------------------ unified shortest path ------------------------------ */
+export interface TraceResult {
+  from: string
+  to: string
+  edgeIds: string[]
+  nodeIds: Set<string>
+  unitOrder: string[]
+  hops: number
+  buses: Bus[]
+  cost: number
+}
+
+const { edges: _graphEdges } = buildGraph()
+const GRAPH_ADJ = new Map<string, { edgeId: string; other: string; bus: Bus }[]>()
+for (const e of _graphEdges) {
+  const d = e.data!
+  for (const [a, b] of [[e.source, e.target], [e.target, e.source]] as const) {
+    if (!GRAPH_ADJ.has(a)) GRAPH_ADJ.set(a, [])
+    GRAPH_ADJ.get(a)!.push({ edgeId: e.id, other: b, bus: d.bus })
+  }
+}
+
+/* Dijkstra weighted by bus speed (faster buses preferred); shared by canvas trace & gateway path. */
+export function shortestPath(
+  from: string,
+  to: string,
+  allowed: (bus: Bus, nodeId: string) => boolean = () => true,
+  banned?: Set<string>,
+): TraceResult | null {
+  if (from === to) return null
+  const dist = new Map<string, number>([[from, 0]])
+  const prev = new Map<string, { node: string; edgeId: string; bus: Bus }>()
+  const done = new Set<string>()
+  for (;;) {
+    let cur: string | null = null
+    let best = Infinity
+    for (const [n, d] of dist) if (!done.has(n) && d < best) { best = d; cur = n }
+    if (cur === null) return null
+    if (cur === to) break
+    done.add(cur)
+    for (const l of GRAPH_ADJ.get(cur) ?? []) {
+      if (banned?.has(l.edgeId) || done.has(l.other) || !allowed(l.bus, l.other)) continue
+      const nd = best + BUSES[l.bus].weight
+      if (nd < (dist.get(l.other) ?? Infinity)) {
+        dist.set(l.other, nd)
+        prev.set(l.other, { node: cur, edgeId: l.edgeId, bus: l.bus })
+      }
+    }
+  }
+  const edgeIds: string[] = []
+  const nodeIds = new Set<string>([to])
+  const buses = new Set<Bus>()
+  const unitOrder: string[] = []
+  let cur = to
+  while (cur !== from) {
+    const p = prev.get(cur)!
+    edgeIds.push(p.edgeId)
+    buses.add(p.bus)
+    nodeIds.add(p.node)
+    if (UNIT_BY_ID.has(cur)) unitOrder.push(cur)
+    cur = p.node
+  }
+  if (UNIT_BY_ID.has(from)) unitOrder.push(from)
+  unitOrder.reverse()
+  const hops = Math.max(0, unitOrder.length - 1)
+  return { from, to, edgeIds, nodeIds, unitOrder, hops, buses: [...buses], cost: dist.get(to)! }
 }
 
 /* ------------------------------ wire colours ------------------------------ */

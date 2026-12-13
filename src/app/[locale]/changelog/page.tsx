@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { pageMeta } from "@/lib/seo";
-import { ExternalLink, GitCommitVertical } from "lucide-react";
-import { LocalizedPageHeader } from "@/components/ui/PageHeader";
-import { Section, MoreLink } from "@/components/ui/layout";
-import { StatusMarker } from "@/components/ui/StatusBadge";
+import { Hero, MoreLinks, RedesignPage, Sec } from "@/components/redesign/Page";
 import { ReleaseNotes, releaseSummary } from "@/components/changelog/ReleaseNotes";
 import { getReleases, getTags, formatBytes, sameVersionRef, type Release } from "@/lib/github";
 import { site } from "@/lib/site";
@@ -45,87 +42,56 @@ function ReleaseRow({
       ? release.name
       : null;
 
-  const anchorLink = (
-    <a
-      href={`#${anchor(release.version)}`}
-      aria-label="Link to this release"
-      className="font-mono text-[0.75em] text-text-muted no-underline opacity-0 transition-opacity focus-visible:opacity-100 group-hover:opacity-100"
-    >
-      #
-    </a>
-  );
-
   const totalSize = release.assets.reduce((n, a) => n + a.size, 0);
+  const marks = (
+    <>
+      {first ? <span className="status ok"><i />{t("latest")}</span> : null}
+      {release.prerelease ? <span className="status test"><i />{t("prerelease")}</span> : null}
+    </>
+  );
+  const when = date && release.publishedAt ? <time dateTime={release.publishedAt}>{date}</time> : null;
 
   const body = (
-    <>
-      {name ? <p className="mt-1 text-[length:var(--text-body)] text-text-secondary">{name}</p> : null}
+    <div className="cl-body">
+      {name ? <p className="cl-name">{name}</p> : null}
       {release.body.trim() ? (
-        <ReleaseNotes body={release.body} limit={14} moreLabel={t("showFullNotes")} />
+        <ReleaseNotes
+          body={release.body}
+          limit={first ? 14 : 8}
+          moreLabel={t("showFullNotes")}
+          rest={first ? undefined : { href: release.url, label: t("showFullNotes") }}
+        />
       ) : (
-        <p className="mt-4 text-[length:var(--text-ui)] text-text-muted">{t("noNotes")}</p>
+        <p className="muted">{t("noNotes")}</p>
       )}
       {release.assets.length > 0 ? (
-        <details className="mt-5">
-          <summary className="inline-flex cursor-pointer list-none items-baseline gap-2 font-mono text-[length:var(--text-meta)] text-text-muted transition-colors hover:text-text-primary [&::-webkit-details-marker]:hidden">
-            {t("installers", { count: release.assets.length, size: formatBytes(totalSize) })}
-          </summary>
-          <ul className="mt-3 divide-y divide-line border-y border-line">
+        <details className="cl-assets">
+          <summary>{t("installers", { count: release.assets.length, size: formatBytes(totalSize) })}</summary>
+          <ul>
             {release.assets.map((a) => (
-              <li
-                key={a.downloadUrl}
-                className="flex items-baseline justify-between gap-4 py-1.5 font-mono text-[length:var(--text-meta)]"
-              >
-                <a
-                  href={a.downloadUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="truncate text-text-primary transition-colors hover:text-accent"
-                >
-                  {a.name}
-                </a>
-                <span className="tnum shrink-0 text-text-muted">{formatBytes(a.size)}</span>
+              <li key={a.downloadUrl}>
+                <a href={a.downloadUrl} target="_blank" rel="noreferrer">{a.name}</a>
+                <span>{formatBytes(a.size)}</span>
               </li>
             ))}
           </ul>
         </details>
       ) : null}
-      <div className="mt-4">
-        <MoreLink href={release.url} external>
-          {t("releaseOnGitHub")}
-        </MoreLink>
-      </div>
-    </>
+      <a className="cl-gh" href={release.url} target="_blank" rel="noreferrer">
+        {t("releaseOnGitHub")} <span aria-hidden>↗</span>
+      </a>
+    </div>
   );
 
-  // One timeline: a hairline rail with a tick per release (bronze for the
-  // newest), the newest entry open, older ones collapsed to version, date and
-  // a one-line summary so the history is scannable without expanding.
-  const tick = (
-    <span
-      aria-hidden
-      className={
-        first
-          ? "absolute top-[1.1rem] -left-[4.5px] h-[9px] w-[9px] rotate-45 border border-accent bg-accent"
-          : "absolute top-[2.35rem] -left-[4.5px] h-[9px] w-[9px] rotate-45 border border-line-strong bg-bg-primary"
-      }
-    />
-  );
-
+  // The newest release is open; older ones fold to version, date and a
+  // one-line summary so the history stays scannable.
   if (first) {
     return (
-      <li id={anchor(release.version)} className="group relative pb-10 pl-6 pt-2 sm:pl-8">
-        {tick}
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-          <span className="font-mono text-[length:var(--text-title)] text-text-primary">{release.version}</span>
-          {release.prerelease ? <StatusMarker tone="warning">{t("prerelease")}</StatusMarker> : null}
-          <StatusMarker tone="ok">{t("latest")}</StatusMarker>
-          {date && release.publishedAt ? (
-            <time className="font-mono text-[length:var(--text-meta)] text-text-muted" dateTime={release.publishedAt}>
-              {date}
-            </time>
-          ) : null}
-          {anchorLink}
+      <li id={anchor(release.version)} className="cl-row open">
+        <div className="cl-head">
+          <h2 className="cl-v"><a href={`#${anchor(release.version)}`}>{release.version}</a></h2>
+          {when}
+          <div className="cl-marks">{marks}</div>
         </div>
         {body}
       </li>
@@ -133,37 +99,22 @@ function ReleaseRow({
   }
 
   const summary = releaseSummary(release.body);
-
   return (
-    <li id={anchor(release.version)} className="group relative pl-6 sm:pl-8">
-      {tick}
-      <details className="py-7">
-        <summary className="flex cursor-pointer list-none flex-wrap items-baseline gap-x-4 gap-y-1 [&::-webkit-details-marker]:hidden">
-          <span className="font-mono text-[length:var(--text-body)] text-text-primary transition-colors group-hover:text-accent">
-            {release.version}
-          </span>
-          {release.prerelease ? <StatusMarker tone="warning">{t("prerelease")}</StatusMarker> : null}
-          {date && release.publishedAt ? (
-            <time
-              className="shrink-0 font-mono text-[length:var(--text-micro)] text-text-muted"
-              dateTime={release.publishedAt}
-            >
-              {date}
-            </time>
-          ) : null}
-          {summary ? (
-            <span className="min-w-0 flex-1 truncate text-[length:var(--text-body)] text-text-secondary" title={summary}>
-              {summary}
-            </span>
-          ) : (
-            <span className="min-w-0 flex-1" />
-          )}
-          <span className="ml-auto shrink-0 font-mono text-[length:var(--text-micro)] uppercase tracking-[length:var(--track-label)] text-text-muted">
-            {t("showNotes")}
-          </span>
-          {anchorLink}
+    <li id={anchor(release.version)} className="cl-row">
+      <details>
+        <summary>
+          <h2 className="cl-sh">
+            <span className="cl-v">{release.version}</span>
+            {when}
+            <span className="cl-sum">{summary}</span>
+            <span className="cl-tog" aria-hidden>+</span>
+            <span className="sr-only">{t("showNotes")}</span>
+          </h2>
         </summary>
-        {body}
+        <div className="cl-fold">
+          <div className="cl-marks">{marks}</div>
+          {body}
+        </div>
       </details>
     </li>
   );
@@ -175,69 +126,47 @@ export default async function ChangelogPage({ params }: { params: Promise<{ loca
   const t = await getTranslations("changelog");
   const [releases, tags] = await Promise.all([getReleases(10), getTags()]);
 
+  const tp = await getTranslations("pages");
+  const latest = releases[0];
   return (
-    <>
-      <LocalizedPageHeader id="changelog" />
-
-      <Section>
-        {locale !== "en" ? (
-          <p className="mb-8 rounded-sm border border-line bg-bg-secondary px-3 py-2 font-mono text-[length:var(--text-meta)] text-text-muted">
-            {t("notesEnglish")}
-          </p>
-        ) : null}
+    <RedesignPage className="cl">
+      <Hero
+        title={tp("changelogTitle")}
+        lede={tp("changelogLead")}
+        tagline={latest ? [t("fetchedAt", { version: latest.version })] : undefined}
+        solo
+      />
+      <Sec id="releases">
+        {locale !== "en" ? <div className="notice rv" style={{ marginBottom: 32, maxWidth: 720 }}><span>{t("notesEnglish")}</span></div> : null}
         {releases.length > 0 ? (
-          <>
-            <ol className="relative ml-1 border-l border-line">
-              {releases.map((r, i) => (
-                <ReleaseRow key={r.version} release={r} locale={locale} t={t} first={i === 0} />
-              ))}
-            </ol>
-            <p className="mt-6 font-mono text-[length:var(--text-micro)] leading-relaxed text-text-muted">
-              {t("fetchedAt", { version: releases[0].version })}
-            </p>
-          </>
+          <ol className="cl-list rv">
+            {releases.map((r, i) => (
+              <ReleaseRow key={r.version} release={r} locale={locale} t={t} first={i === 0} />
+            ))}
+          </ol>
         ) : tags.length > 0 ? (
-          <div>
-            <p className="text-[length:var(--text-body)] leading-relaxed text-text-secondary">
-              {t("noReleasesYet")}
-            </p>
-            <ul className="mt-5 flex flex-wrap gap-2">
+          <div className="rv">
+            <p className="lede">{t("noReleasesYet")}</p>
+            <ul className="cl-tags">
               {tags.map((tag) => (
                 <li key={tag}>
-                  <a
-                    href={`${site.repoUrl}/releases/tag/${tag}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 border border-line-strong bg-surface px-3 py-1.5 font-mono text-[length:var(--text-meta)] text-text-primary transition-colors hover:border-text-primary"
-                  >
-                    <GitCommitVertical className="h-3.5 w-3.5 text-text-muted" strokeWidth={1.75} />
-                    {tag}
-                  </a>
+                  <a href={`${site.repoUrl}/releases/tag/${tag}`} target="_blank" rel="noreferrer">{tag}</a>
                 </li>
               ))}
             </ul>
           </div>
         ) : (
-          <p className="text-[length:var(--text-body)] leading-relaxed text-text-secondary">
-            {t("unavailable")}
-          </p>
+          <p className="lede rv">{t("unavailable")}</p>
         )}
-
-        <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-line-strong pt-6">
-          <MoreLink href={site.releasesUrl} external>
-            <span className="inline-flex items-center gap-1.5">
-              {t("viewAll")} <ExternalLink className="h-3 w-3" strokeWidth={1.75} />
-            </span>
-          </MoreLink>
-          <MoreLink href={`${site.repoUrl}/blob/${site.websiteBranch}/CHANGELOG.md`} external>
-            {t("changelogFile")}
-          </MoreLink>
-          <MoreLink href={`${site.url}/rss.xml`} external>
-            {t("rssFeed")}
-          </MoreLink>
-          <MoreLink href="/docs/releases">{t("howReleasesWork")}</MoreLink>
-        </div>
-      </Section>
-    </>
+        <MoreLinks
+          links={[
+            { href: site.releasesUrl, label: t("viewAll"), external: true },
+            { href: `${site.repoUrl}/blob/${site.websiteBranch}/CHANGELOG.md`, label: t("changelogFile"), external: true },
+            { href: `${site.url}/rss.xml`, label: t("rssFeed"), external: true },
+            { href: "/docs/releases", label: t("howReleasesWork") },
+          ]}
+        />
+      </Sec>
+    </RedesignPage>
   );
 }

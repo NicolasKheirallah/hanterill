@@ -18,7 +18,7 @@ export async function AdapterList() {
 
   return (
     <div>
-      <p className="font-mono text-[length:var(--text-micro)] uppercase tracking-[length:var(--track-label)] text-text-muted">
+      <p className=" text-[length:var(--text-micro)] text-text-muted">
         {t("worksLabel")}
       </p>
       <ul className="mt-3 space-y-2">
@@ -33,7 +33,7 @@ export async function AdapterList() {
         ))}
       </ul>
 
-      <p className="mt-6 font-mono text-[length:var(--text-micro)] uppercase tracking-[length:var(--track-label)] text-text-muted">
+      <p className="mt-6 text-[length:var(--text-micro)] text-text-muted">
         {t("avoidLabel")}
       </p>
       <ul className="mt-3 space-y-2">

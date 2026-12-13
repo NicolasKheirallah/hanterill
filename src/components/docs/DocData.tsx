@@ -4,24 +4,32 @@ import { cn } from "@/lib/cn";
 
 type CalloutKind = "note" | "caution" | "warning";
 
-const KIND: Record<CalloutKind, { icon: typeof Info; label: string; className: string }> = {
-  note: { icon: Info, label: "Note", className: "border-line-strong bg-bg-secondary text-text-secondary" },
+const KIND: Record<
+  CalloutKind,
+  { icon: typeof Info; label: string; edge: string; tagColor: string }
+> = {
+  note: {
+    icon: Info,
+    label: "Note",
+    edge: "border-l-text-muted",
+    tagColor: "text-text-muted",
+  },
   caution: {
     icon: AlertTriangle,
     label: "Caution",
-    className: "border-status-warning/40 bg-status-warning/8 text-text-primary",
+    edge: "border-l-status-warning",
+    tagColor: "text-status-warning",
   },
   warning: {
     icon: ShieldAlert,
     label: "Warning",
-    className: "border-status-error/40 bg-status-error/8 text-text-primary",
+    edge: "border-l-status-error",
+    tagColor: "text-status-error",
   },
 };
 
 /**
- * Callout for docs. `warning` and `caution` carry the visual weight the safety
- * brief asks for: a service routine or an unverified platform must not read as
- * an ordinary paragraph.
+ * Spec Grammar callout: flat --studio surface, 2px semantic left edge.
  */
 export function Callout({
   kind = "note",
@@ -32,14 +40,17 @@ export function Callout({
   title?: string;
   children: ReactNode;
 }) {
-  const { icon: Icon, label, className } = KIND[kind];
+  const { icon: Icon, label, edge, tagColor } = KIND[kind];
   return (
-    <div className={cn("my-5 flex gap-3 rounded-md border px-4 py-3 text-[14px] leading-relaxed", className)}>
-      <Icon className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden />
+    <div
+      className={cn(
+        "my-6 flex gap-3.5 border-l-2 bg-bg-secondary px-4 py-3.5 text-[14.5px] leading-relaxed text-text-secondary",
+        edge,
+      )}
+    >
+      <Icon className={cn("mt-0.5 h-4 w-4 shrink-0", tagColor)} strokeWidth={1.75} aria-hidden />
       <div className="min-w-0">
-        <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-text-muted">
-          {title ?? label}
-        </p>
+        <p className={cn("text-[12.5px] font-medium", tagColor)}>{title ?? label}</p>
         <div className="mt-1 [&_a]:underline [&_p]:my-1.5 [&_p:first-child]:mt-0 [&_p:last-child]:mb-0">
           {children}
         </div>
@@ -49,16 +60,19 @@ export function Callout({
 }
 
 /**
- * Key/value reference data (identifiers, part numbers). A real definition list,
- * with the identifier in monospace, rather than a fenced text block.
+ * Key/value reference data (identifiers, part numbers).
+ * Hairline-ruled definition list aligned to Spec Grammar.
  */
 export function SpecList({ rows }: { rows: [string, string][] }) {
   return (
-    <dl className="my-5 grid grid-cols-1 gap-px overflow-hidden rounded-md border border-line bg-line sm:grid-cols-[minmax(8rem,max-content)_1fr]">
+    <dl className="my-6 divide-y divide-line border-y border-line">
       {rows.map(([term, def]) => (
-        <div key={term} className="contents">
-          <dt className="bg-surface px-3 py-2 font-mono text-[13px] text-text-primary">{term}</dt>
-          <dd className="bg-surface px-3 py-2 text-[13px] text-text-secondary">{def}</dd>
+        <div
+          key={term}
+          className="grid grid-cols-1 gap-1 py-2.5 sm:grid-cols-[minmax(9rem,210px)_1fr] sm:gap-6"
+        >
+          <dt className="font-mono text-[13.5px] font-medium text-text-primary">{term}</dt>
+          <dd className="text-[14px] text-text-secondary">{def}</dd>
         </div>
       ))}
     </dl>

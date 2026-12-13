@@ -54,16 +54,16 @@ export function VehicleSupport({ model }: { model: string }) {
 
   if (!v) {
     return (
-      <p className="my-5 rounded-md border border-status-warning/40 bg-status-warning/8 px-3 py-2 text-[13px] text-text-primary">
+      <p className="my-5 border border-status-warning/40 bg-status-warning/8 px-3 py-2 text-[13px] text-text-primary">
         No support record for &quot;{model}&quot;.
       </p>
     );
   }
 
   return (
-    <div className="my-5 overflow-hidden rounded-md border border-line">
+    <div className="my-5 overflow-hidden border border-line">
       <div className="border-b border-line bg-bg-secondary px-4 py-3">
-        <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-text-muted">
+        <p className=" text-[11px] text-text-muted">
           {v.manufacturer}
         </p>
         <p className="mt-0.5 text-[15px] font-medium text-text-primary">{v.model}</p>
@@ -77,7 +77,7 @@ export function VehicleSupport({ model }: { model: string }) {
           ["Model years", v.years],
         ].map(([k, val]) => (
           <div key={k} className="bg-surface px-4 py-2.5">
-            <dt className="text-[11px] uppercase tracking-[0.12em] text-text-muted">{k}</dt>
+            <dt className="text-[11px] text-text-muted">{k}</dt>
             <dd className="mt-0.5 text-[13px] text-text-primary">{val}</dd>
           </div>
         ))}

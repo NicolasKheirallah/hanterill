@@ -1,0 +1,327 @@
+/* Spec Grammar styles for the /docs experience.
+ * Monochrome, square, flat: zero radius, zero shadow, zero gradient.
+ * Ink selects, live amber (--live) tracks progress, packets and search hits.
+ */
+
+.hx-docs {
+  --docs-max: 1360px;
+  --docs-fast: 110ms;
+  --docs-std: 240ms;
+  --docs-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --docs-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Override the reading progress bar under the sticky header to live amber */
+.hx-docs .docs-progress {
+  background: var(--live);
+}
+
+/* ---------- Three-column shell ---------- */
+.hx-docs-shell {
+  max-width: var(--docs-max);
+  margin: 0 auto;
+  padding: 0 32px;
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  gap: 56px;
+}
+
+@media (max-width: 1240px) {
+  .hx-docs-shell {
+    grid-template-columns: 232px minmax(0, 1fr);
+    gap: 40px;
+  }
+}
+
+@media (max-width: 960px) {
+  .hx-docs-shell {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0 20px;
+    gap: 0;
+  }
+}
+
+.hx-docs-side {
+  position: sticky;
+  top: var(--header-height);
+  height: calc(100vh - var(--header-height));
+  overflow-y: auto;
+  padding: 28px 8px 44px 0;
+  scrollbar-width: thin;
+}
+
+@media (max-width: 960px) {
+  .hx-docs-side {
+    display: none;
+  }
+}
+
+.hx-docs-main {
+  min-width: 0;
+  padding: 36px 0 88px;
+}
+
+@media (max-width: 960px) {
+  .hx-docs-main {
+    padding: 28px 0 72px;
+  }
+}
+
+/* ---------- Article + right TOC grid ---------- */
+.hx-docs-article-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 720px) 208px;
+  gap: 56px;
+  align-items: start;
+}
+
+@media (max-width: 1280px) {
+  .hx-docs-article-grid {
+    grid-template-columns: minmax(0, 720px);
+    gap: 0;
+  }
+}
+
+.hx-docs-toc-rail {
+  position: sticky;
+  top: calc(var(--header-height) + 28px);
+  max-height: calc(100vh - var(--header-height) - 48px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+@media (max-width: 1280px) {
+  .hx-docs-toc-rail {
+    display: none;
+  }
+}
+
+/* ---------- Sliding ink rail marker ---------- */
+.hx-rail {
+  position: relative;
+}
+
+.hx-rail::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--hair);
+}
+
+.hx-rail-marker {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2px;
+  height: 1px;
+  background: var(--ink);
+  transform-origin: 0 0;
+  transition: transform var(--docs-std) var(--docs-spring), opacity var(--docs-fast) var(--docs-ease);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hx-rail-marker {
+    transition: none;
+  }
+}
+
+/* ---------- Spec-sheet article header ---------- */
+.hx-docs-h1 {
+  font-size: clamp(34px, 4.4vw, 56px);
+  line-height: 1.03;
+  letter-spacing: -0.04em;
+  font-weight: 400;
+  color: var(--ink);
+  max-width: 20ch;
+}
+
+.hx-docs-lede {
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 54ch;
+}
+
+.hx-docs-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  margin-top: 22px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--ink);
+  font-size: 13px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Mobile sticky context bar + bottom sheet ---------- */
+.hx-docs-mbar {
+  display: none;
+  position: sticky;
+  top: var(--header-height);
+  z-index: 25;
+  background: var(--canvas);
+  border-bottom: 1px solid var(--hair);
+}
+
+@media (max-width: 960px) {
+  .hx-docs-mbar {
+    display: block;
+  }
+}
+
+.hx-docs-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(0, 0, 0, 0.45);
+  transition: opacity var(--docs-std) var(--docs-ease);
+}
+
+.hx-docs-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 61;
+  background: var(--canvas);
+  border-top: 1px solid var(--ink);
+  max-height: 82vh;
+  display: flex;
+  flex-direction: column;
+  animation: hx-sheet-in 220ms var(--docs-spring) both;
+}
+
+@keyframes hx-sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hx-docs-sheet {
+    animation: none;
+  }
+}
+
+/* ---------- Horizontal ProtocolFlow wire ---------- */
+.hx-flow {
+  margin: 24px 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--hair);
+}
+
+.hx-flow-nodes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+}
+
+.hx-flow-node {
+  padding: 14px 12px 16px 0;
+  border-right: 1px solid var(--hair);
+  transition: color var(--docs-std) var(--docs-ease);
+}
+
+.hx-flow-node + .hx-flow-node {
+  padding-left: 14px;
+}
+
+.hx-flow-node:last-child {
+  border-right: 0;
+}
+
+.hx-flow-wire {
+  position: relative;
+  height: 26px;
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+  overflow: hidden;
+}
+
+.hx-flow-wire::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 12px;
+  height: 2px;
+  background: var(--hair-strong);
+}
+
+.hx-flow-packet {
+  position: absolute;
+  top: 8px;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  background: var(--live);
+  transition: left 220ms var(--docs-ease), opacity 140ms var(--docs-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hx-flow-packet {
+    transition: none;
+  }
+}
+
+/* ---------- Architectural prev/next pager ---------- */
+.hx-docs-pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 64px;
+  border-top: 1px solid var(--ink);
+}
+
+@media (max-width: 600px) {
+  .hx-docs-pager {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+/* Prevent Prose [&_ul]/[&_ol] markers from leaking into interactive MDX widgets */
+.hx-docs .hx-clean-list {
+  list-style: none !important;
+  padding-left: 0 !important;
+}
+
+/* ---------- Command search amber match underline ---------- */
+.hx-cmd-mark {
+  background: none;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--live);
+}
+
+/* ---------- Workshop print sheet ---------- */
+@media print {
+  .hx-docs-shell {
+    display: block;
+    padding: 0;
+    max-width: none;
+  }
+  .hx-docs-side,
+  .hx-docs-toc-rail,
+  .hx-docs-mbar,
+  .hx-docs-pager,
+  .docs-progress {
+    display: none !important;
+  }
+  .hx-docs-article-grid {
+    display: block;
+  }
+  .hx-docs-main {
+    padding: 0;
+  }
+}

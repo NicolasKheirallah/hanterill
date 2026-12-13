@@ -65,6 +65,7 @@ export function Shot({
         sizes={sizes}
         decoding="async"
         loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : undefined}
         className={cn("h-auto w-full", imgClassName)}
       />
     </picture>

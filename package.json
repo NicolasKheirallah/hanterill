@@ -10,7 +10,9 @@
     "serve": "npx serve out",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "gates": "node scripts/gates/check-sources.mjs && node scripts/gates/check-i18n.mjs && node scripts/gates/check-sv-terms.mjs && node scripts/gates/check-a11y.mjs && node scripts/gates/check-out.mjs && node scripts/gates/check-hygiene.mjs && node scripts/gates/check-budget.mjs && node scripts/gates/check-explorer.mjs --data && node scripts/gates/check-explorer.mjs --css && node scripts/gates/check-explorer.mjs --keys && node scripts/gates/check-explorer.mjs --out && node scripts/gates/check-explorer.mjs --improve && node scripts/gates/check-explorer.mjs --improve2"
+    "gates": "node scripts/gates/check-sources.mjs && node scripts/gates/check-i18n.mjs && node scripts/gates/check-sv-terms.mjs && node scripts/gates/check-a11y.mjs && node scripts/gates/check-grammar.mjs && node scripts/gates/check-out.mjs && node scripts/gates/check-hygiene.mjs && node scripts/gates/check-budget.mjs && node scripts/gates/check-explorer.mjs --data && node scripts/gates/check-explorer.mjs --css && node scripts/gates/check-explorer.mjs --keys && node scripts/gates/check-explorer.mjs --out && node scripts/gates/check-explorer.mjs --improve && node scripts/gates/check-explorer.mjs --improve2",
+    "gates:vehicles": "node scripts/gates/check-vehicle-support.mjs",
+    "audit": "node scripts/audit-export.mjs"
   },
   "engines": {
     "node": ">=24"
@@ -21,10 +23,7 @@
     "@next/mdx": "^16.3.4",
     "@radix-ui/react-popover": "^1.1.23",
     "@radix-ui/react-toggle-group": "^1.1.19",
-    "@react-three/drei": "^10.7.8",
-    "@react-three/fiber": "^9.7.0",
     "@types/mdx": "^2.0.14",
-    "@types/three": "^0.185.4",
     "@xyflow/react": "^12.11.6",
     "cmdk": "^1.1.1",
     "html-to-image": "^1.11.13",
@@ -36,8 +35,7 @@
     "react-dom": "19.2.8",
     "rehype-slug": "^6.0.0",
     "remark-gfm": "^4.0.1",
-    "shiki": "^4.4.3",
-    "three": "^0.185.1"
+    "shiki": "^4.4.3"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",

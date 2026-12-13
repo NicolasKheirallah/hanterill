@@ -32,7 +32,7 @@ export function ProtocolStack() {
         <SectionHeading title={t("title")} lead={t("lead")} />
 
         <div className="mt-10 grid items-start gap-8 lg:grid-cols-[1fr_1fr] lg:gap-14">
-          <ol className="overflow-hidden rounded-sm border border-line">
+          <ol className="overflow-hidden border border-line">
             {layers.map((l) => (
               <Reveal
                 as="li"
@@ -49,7 +49,7 @@ export function ProtocolStack() {
 
           <div>
             <p className="text-[15px] leading-relaxed text-text-secondary">{t("paragraph")}</p>
-            <dl className="mt-6 divide-y divide-line rounded-sm border border-line bg-surface">
+            <dl className="mt-6 divide-y divide-line border border-line bg-surface">
               {wire.map(([k, v]) => (
                 <div key={k} className="flex flex-col gap-0.5 px-5 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
                   <dt className="font-mono text-[13px] text-text-primary">{k}</dt>

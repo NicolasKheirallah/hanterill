@@ -30,12 +30,12 @@ export function PlatformSupport({ platform }: { platform: Platform }) {
   const list = vehicles.filter((v) => v.platform === platform);
 
   return (
-    <div className="my-5 overflow-hidden rounded-md border border-line">
+    <div className="my-5 overflow-hidden border border-line">
       <div className="flex items-center justify-between gap-3 border-b border-line bg-bg-secondary px-4 py-3">
         <p className="font-mono text-[13px] text-text-primary">{meta.label}</p>
         <p
           className={cn(
-            "font-mono text-[11px] uppercase tracking-[0.12em]",
+            " text-[11px] ",
             toneText[statusMeta[meta.status].tone],
           )}
         >
@@ -46,7 +46,7 @@ export function PlatformSupport({ platform }: { platform: Platform }) {
       <p className="px-4 py-3 text-[13px] leading-relaxed text-text-secondary">{BLURB[platform]}</p>
 
       {meta.testedAgainst.length > 0 ? (
-        <p className="border-t border-line px-4 py-3 font-mono text-[11px] uppercase tracking-[0.12em] text-text-muted">
+        <p className="border-t border-line px-4 py-3 text-[11px] text-text-muted">
           Tested against: <span className="normal-case tracking-normal">{meta.testedAgainst.join(", ")}</span>
         </p>
       ) : null}

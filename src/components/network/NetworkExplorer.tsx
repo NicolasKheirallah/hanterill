@@ -1,6 +1,8 @@
 "use client";
 
 import { useReducedMotionSafe } from "@/lib/use-motion-prefs";
+import { useTranslations } from "next-intl";
+import { Choice } from "@/components/ui/Choice";
 
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import {
@@ -8,15 +10,18 @@ import {
   getNodesBounds, getViewportForBounds, useEdgesState, useNodesState, useReactFlow,
   type EdgeMouseHandler, type Node, type NodeMouseHandler,
 } from '@xyflow/react'
-import { toPng } from 'html-to-image'
-import { Search, Cpu, Route, X, SlidersHorizontal, ImageDown, Link2, Check, Keyboard, List, Network } from 'lucide-react'
 import {
-  BUSES, BUS_KEYS, DOMAINS, NODE_POS, RAW_EDGES, SEGMENT_BY_ID, STATS, UNIT_BY_ID,
-  buildGraph, type AppEdge, type AppNode, type Bus, type Domain,
+  Search, Route, X, SlidersHorizontal, ImageDown, Link2, Check, Keyboard, PanelRight,
+} from 'lucide-react'
+import {
+  BUSES, BUS_KEYS, CLUSTER_MEMBERS, DOMAINS, NODE_POS, RAW_EDGES, SEGMENT_BY_ID, STATS, UNIT_BY_ID,
+  buildGraph, busStroke, formatUnitName, shortestPath,
+  type AppEdge, type AppNode, type Bus, type ColorMode, type Domain, type TraceResult,
 } from './graph'
 import { ModuleNode, RailNode, ZoneNode } from './components/nodes'
-import { FloatingEdge, TapEdge } from './components/edges'
+import { TapEdge } from './components/edges'
 import ModuleList from './components/ModuleList'
+import BusDirectory from './components/BusDirectory'
 import type { DrawerSel } from './components/DetailDrawer'
 import '@xyflow/react/dist/style.css'
 import './network.css'
@@ -24,10 +29,14 @@ import './network.css'
 const DetailDrawer = lazy(() => import('./components/DetailDrawer'))
 const CommandK = lazy(() => import('./components/CommandK'))
 
-/* Phone breakpoint shared with network.css (filters/minimap/edge-tips). On a
-   390 px canvas the diagram's labels shrink past legibility, so narrow screens
-   default to the searchable module list; the diagram stays one toggle away. */
+const FIT_VIEW_OPTIONS = { padding: 0.06 } as const
+const MINIMAP_STYLE = { background: 'var(--bg)' } as const
+const BUS_EDGE_COUNTS: Record<Bus, number> = Object.fromEntries(
+  BUS_KEYS.map((b) => [b, RAW_EDGES.filter((e) => e.bus === b).length]),
+) as Record<Bus, number>
+
 const NARROW_QUERY = '(max-width: 880px)'
+const DOMAIN_KEYS = Object.keys(DOMAINS) as Domain[]
 
 function useNarrow() {
   const [narrow, setNarrow] = useState(
@@ -42,80 +51,16 @@ function useNarrow() {
 }
 
 const nodeTypes = { module: ModuleNode, zone: ZoneNode, rail: RailNode }
-const edgeTypes = { floating: FloatingEdge, tap: TapEdge }
+const edgeTypes = { tap: TapEdge }
 const { nodes: initialNodes, edges: initialEdges } = buildGraph()
-
-/* Mid-tone values so nodes stay legible on the site's dark base and the
-   light re-map alike; the drive hue follows the site's bronze accent. */
-const MINIMAP_COLORS: Record<string, string> = {
-  body: '#9b9b98', display: '#c9c9c5', drive: '#b0774f',
-  compute: '#6a6a70', power: '#c8102e', peripheral: '#7a7a80',
-}
-
-/* static adjacency over canvas edges (modules + rails) for path tracing */
-const ADJ = new Map<string, { edgeId: string; other: string; bus: Bus }[]>()
-for (const e of initialEdges) {
-  const d = e.data!
-  for (const [a, b] of [[e.source, e.target], [e.target, e.source]] as const) {
-    if (!ADJ.has(a)) ADJ.set(a, [])
-    ADJ.get(a)!.push({ edgeId: e.id, other: b, bus: d.bus })
-  }
-}
-
-interface TraceResult {
-  from: string
-  to: string
-  edgeIds: string[]
-  nodeIds: Set<string>
-  hops: number
-  buses: Bus[]
-  cost: number
-}
-
-/* Dijkstra weighted by bus speed (faster buses preferred) */
-function shortestPath(
-  from: string, to: string,
-  allowed: (bus: Bus, nodeId: string) => boolean,
-  banned?: Set<string>,
-): TraceResult | null {
-  const dist = new Map<string, number>([[from, 0]])
-  const prev = new Map<string, { node: string; edgeId: string; bus: Bus }>()
-  const done = new Set<string>()
-  for (;;) {
-    let cur: string | null = null
-    let best = Infinity
-    for (const [n, d] of dist) if (!done.has(n) && d < best) { best = d; cur = n }
-    if (cur === null) return null
-    if (cur === to) break
-    done.add(cur)
-    for (const l of ADJ.get(cur) ?? []) {
-      if (banned?.has(l.edgeId) || done.has(l.other) || !allowed(l.bus, l.other)) continue
-      const nd = best + BUSES[l.bus].weight
-      if (nd < (dist.get(l.other) ?? Infinity)) {
-        dist.set(l.other, nd)
-        prev.set(l.other, { node: cur, edgeId: l.edgeId, bus: l.bus })
-      }
-    }
-  }
-  const edgeIds: string[] = []
-  const nodeIds = new Set<string>([to])
-  const buses = new Set<Bus>()
-  let cur = to
-  while (cur !== from) {
-    const p = prev.get(cur)!
-    edgeIds.push(p.edgeId)
-    buses.add(p.bus)
-    nodeIds.add(p.node)
-    cur = p.node
-  }
-  const hops = [...nodeIds].filter((id) => UNIT_BY_ID.has(id)).length - 1
-  return { from, to, edgeIds, nodeIds, hops, buses: [...buses], cost: dist.get(to)! }
-}
 
 const subscribeNull = () => () => {}
 const isMac = () => typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform)
 
+type ViewMode = 'schematic' | 'index' | 'buses'
+
 function NetworkExplorerInner() {
+  const t = useTranslations('network')
   const [nodes, setNodes, onNodesChange] = useNodesState<AppNode>(initialNodes)
   const [edges, setEdges, onEdgesChange] = useEdgesState<AppEdge>(initialEdges)
   const [selectedId, setSelectedId] = useState<string | null>(null)
@@ -123,6 +68,7 @@ function NetworkExplorerInner() {
   const [hoverEdgeId, setHoverEdgeId] = useState<string | null>(null)
   const [busesOn, setBusesOn] = useState<Record<Bus, boolean>>(
     () => Object.fromEntries(BUS_KEYS.map((b) => [b, BUSES[b].defaultOn])) as Record<Bus, boolean>)
+  const [colorMode, setColorMode] = useState<ColorMode>('mono')
   const [showPeripherals, setShowPeripherals] = useState(false)
   const [collapsed, setCollapsed] = useState<Set<Domain>>(new Set())
   const [paletteOpen, setPaletteOpen] = useState(false)
@@ -130,16 +76,14 @@ function NetworkExplorerInner() {
   const [history, setHistory] = useState<string[]>([])
   const [pinFilterInit, setPinFilterInit] = useState<string | undefined>(undefined)
   const [pinFocus, setPinFocus] = useState<string | null>(null)
-  const [filtersOpen, setFiltersOpen] = useState(false)
+  const [filtersOpen, setFiltersOpen] = useState(true)
+  const [dockOpen, setDockOpen] = useState(true)
   const [copied, setCopied] = useState(false)
   const [exporting, setExporting] = useState(false)
   const [helpOpen, setHelpOpen] = useState(false)
   const narrow = useNarrow()
-  const [view, setView] = useState<'list' | 'diagram'>(
-    () => (typeof window !== 'undefined' && window.matchMedia(NARROW_QUERY).matches ? 'list' : 'diagram'))
-  /* Widening past the breakpoint returns to the diagram; the list is a
-     narrow-screen view, not a second desktop mode. Derived, not an effect. */
-  const activeView = narrow ? view : 'diagram'
+  const [view, setView] = useState<ViewMode>(
+    () => (typeof window !== 'undefined' && window.matchMedia(NARROW_QUERY).matches ? 'index' : 'schematic'))
   const rf = useReactFlow()
   const hoverTimer = useRef<number | null>(null)
   const helpCloseRef = useRef<HTMLButtonElement>(null)
@@ -164,7 +108,6 @@ function NetworkExplorerInner() {
       if (u.peripheral && (!showPeripherals || !touched.has(u.id))) continue
       visibleIds.add(u.id)
     }
-    /* rails visible if bus on and ≥1 member visible */
     for (const n of initialNodes) {
       if (n.type !== 'rail') continue
       const d = n.data
@@ -211,7 +154,12 @@ function NetworkExplorerInner() {
       }
       const hidden = !visibleIds.has(n.id)
       const dim = dimming && !neighborIds.has(n.id)
-      const cls = `${dim ? 'dim' : ''}${n.id === selectedId ? ' sel' : ''}`
+      const isTraceEnd = trace && (trace.from === n.id || trace.result?.to === n.id)
+      const cls = `${dim ? 'dim' : ''}${n.id === selectedId ? ' sel' : ''}${isTraceEnd ? ' trace-end' : ''}`
+      if (n.type === 'rail') {
+        if (n.hidden === hidden && n.className === cls && n.data.colorMode === colorMode) return n
+        return { ...n, hidden, className: cls, data: { ...n.data, colorMode } }
+      }
       if (n.hidden === hidden && n.className === cls) return n
       return { ...n, hidden, className: cls }
     }))
@@ -221,15 +169,19 @@ function NetworkExplorerInner() {
       const hovered = e.id === hoverEdgeId
       const faded = fading && !hot && !hovered
       const d = e.data!
-      if (e.hidden === hidden && d.hot === hot && d.faded === faded && d.hovered === hovered) return e
-      return { ...e, hidden, data: { ...d, hot, faded, hovered } }
+      if (
+        e.hidden === hidden &&
+        d.hot === hot &&
+        d.faded === faded &&
+        d.hovered === hovered &&
+        d.colorMode === colorMode
+      ) return e
+      return { ...e, hidden, data: { ...d, hot, faded, hovered, colorMode } }
     }))
   }, [visibleIds, neighborIds, hotEdgeIds, dimming, busesOn, collapsed, showPeripherals,
-      selectedId, hoverId, hoverEdgeId, trace, setNodes, setEdges])
+      selectedId, hoverId, hoverEdgeId, trace, colorMode, setNodes, setEdges])
 
   /* ---------------- selection / navigation ---------------- */
-  /* History bookkeeping reads the current selection from a ref: pushing it
-     inside a setSelectedId updater would double-fire under StrictMode. */
   const selectedRef = useRef<string | null>(null)
   useEffect(() => { selectedRef.current = selectedId }, [selectedId])
 
@@ -242,18 +194,17 @@ function NetworkExplorerInner() {
     setPinFilterInit(undefined)
     setPinFocus(null)
     if (id) {
+      setDockOpen(true)
       const u = UNIT_BY_ID.get(id)
       if (u?.peripheral) setShowPeripherals(true)
       if (u) setCollapsed((c) => {
         if (!c.has(u.domain)) return c
         const next = new Set(c); next.delete(u.domain); return next
       })
-      /* Centering is a diagram concern; from the phone list there is no
-         canvas to move, and fitView against an unmounted flow is a no-op. */
-      if (center && activeView === 'diagram') requestAnimationFrame(() =>
+      if (center && view === 'schematic') requestAnimationFrame(() =>
         rf.fitView({ nodes: [{ id }], duration: 600 * motion, maxZoom: 1.15, padding: 2.2 }))
     }
-  }, [rf, motion, activeView])
+  }, [rf, motion, view])
 
   const back = useCallback(() => {
     if (!history.length) return
@@ -268,7 +219,6 @@ function NetworkExplorerInner() {
   }, [select])
 
   const completeTrace = useCallback((from: string, to: string) => {
-    /* try with current bus filters, then fall back to all networks */
     let result = shortestPath(from, to, (bus, nodeId) => busesOn[bus] && visibleIds.has(nodeId))
     if (!result) {
       result = shortestPath(from, to, () => true)
@@ -283,6 +233,12 @@ function NetworkExplorerInner() {
     }
     setTrace(result ? { from, result } : null)
   }, [busesOn, visibleIds])
+
+  const startTrace = useCallback((fromId?: string) => {
+    const start = fromId ?? (selectedId && UNIT_BY_ID.has(selectedId) ? selectedId : 'cem')
+    setTrace({ from: start })
+    setView('schematic')
+  }, [selectedId])
 
   const onNodeClick = useCallback<NodeMouseHandler<AppNode>>((_, node) => {
     if (node.type === 'zone') {
@@ -308,7 +264,6 @@ function NetworkExplorerInner() {
   const onEdgeEnter = useCallback<EdgeMouseHandler<AppEdge>>((_, edge) => setHoverEdgeId(edge.id), [])
   const onEdgeLeave = useCallback<EdgeMouseHandler<AppEdge>>(() => setHoverEdgeId(null), [])
 
-  /* edge click → cross-reference into the open pin table */
   const onEdgeClick = useCallback<EdgeMouseHandler<AppEdge>>((_, edge) => {
     if (!selectedId || (edge.source !== selectedId && edge.target !== selectedId)) return
     const otherId = edge.source === selectedId ? edge.target : edge.source
@@ -319,7 +274,6 @@ function NetworkExplorerInner() {
     setTimeout(() => setPinFocus(text), 30)
   }, [selectedId])
 
-  /* pin row click → flash the partner unit on the canvas */
   const onPinHighlight = useCallback((unitId: string | null) => {
     if (!unitId) return
     setHoverId(unitId)
@@ -339,15 +293,16 @@ function NetworkExplorerInner() {
     try {
       const bounds = getNodesBounds(rf.getNodes().filter((n) => !n.hidden))
       const pad = 60
-      bounds.x -= pad * 2.2; bounds.width += pad * 3.2   // room for rail labels
+      bounds.x -= pad * 2.2; bounds.width += pad * 3.2
       bounds.y -= pad; bounds.height += pad * 2
       const scale = Math.min(2, 4200 / bounds.width)
       const w = Math.round(bounds.width * scale)
       const h = Math.round(bounds.height * scale)
       const vp = getViewportForBounds(bounds, w, h, 0.1, 4, 0)
       const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()
+      const { toPng } = await import('html-to-image')
       const url = await toPng(viewport, {
-        backgroundColor: bg || '#292929',
+        backgroundColor: bg || '#171717',
         width: w,
         height: h,
         pixelRatio: 1,
@@ -393,9 +348,6 @@ function NetworkExplorerInner() {
   }, [])
   /* eslint-enable react-hooks/set-state-in-effect */
 
-  /* The first run is skipped so a deep link's params survive until the
-     deferred select() applies them; otherwise the initial replaceState would
-     strip ?select= in the window before the 350 ms center fires. */
   const urlSynced = useRef(false)
   useEffect(() => {
     if (!urlSynced.current) { urlSynced.current = true; return }
@@ -413,13 +365,10 @@ function NetworkExplorerInner() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        /* the site palette defers to prevented events: on this page ⌘K/Ctrl+K
-           searches units and pins, not pages */
         e.preventDefault()
         setPaletteOpen((o) => !o)
       }
-      if (e.target instanceof HTMLInputElement) return
-      /* single-key commands only: Ctrl+F / Cmd+arrow must keep working */
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return
       if (e.metaKey || e.ctrlKey || e.altKey) return
       if (e.key === 'Escape') {
         if (helpOpen) setHelpOpen(false)
@@ -446,9 +395,6 @@ function NetworkExplorerInner() {
         if (best) select(best, true)
       }
     }
-    /* capture phase: this chunk mounts after the site CommandProvider, so a
-       bubble listener would fire second and the site palette would win the
-       defaultPrevented check */
     window.addEventListener('keydown', onKey, true)
     return () => window.removeEventListener('keydown', onKey, true)
   }, [rf, trace, selectedId, visibleIds, select, helpOpen, motion])
@@ -462,257 +408,361 @@ function NetworkExplorerInner() {
     return unit ? { kind: 'unit', unit } : null
   }, [selectedId])
 
-  const traceFromName = trace ? `${UNIT_BY_ID.get(trace.from)?.ref ?? ''} ${UNIT_BY_ID.get(trace.from)?.name ?? trace.from}` : ''
-  const traceToName = trace?.result ? `${UNIT_BY_ID.get(trace.result.to)?.ref ?? ''} ${UNIT_BY_ID.get(trace.result.to)?.name ?? ''}` : ''
+  const traceFromU = trace ? UNIT_BY_ID.get(trace.from) : null
+  const traceToU = trace?.result ? UNIT_BY_ID.get(trace.result.to) : null
+  const traceFromName = traceFromU ? `${traceFromU.ref} ${formatUnitName(traceFromU.name)}`.trim() : (trace?.from ?? '')
+  const traceToName = traceToU ? `${traceToU.ref} ${formatUnitName(traceToU.name)}`.trim() : ''
+
+  const focusDomain = useCallback((domain: Domain) => {
+    if (domain === 'peripheral') setShowPeripherals(true)
+    setCollapsed((c) => {
+      if (!c.has(domain)) return c
+      const next = new Set(c); next.delete(domain); return next
+    })
+    setView('schematic')
+    requestAnimationFrame(() => {
+      rf.fitView({ nodes: [{ id: `zone-${domain}` }], duration: 500 * motion, padding: 0.18 })
+    })
+  }, [rf, motion])
+
+  const onNodeMouseLeave = useCallback(() => setHoverId(null), [])
+  const onPaneClick = useCallback(() => { if (!trace?.result) setSelectedId(null) }, [trace?.result])
+  const minimapNodeColor = useCallback((n: Node) => {
+    if (n.type === 'zone') return 'transparent'
+    if (n.type === 'rail') return busStroke((n.data as { bus: Bus }).bus, colorMode)
+    return (n.data as { cat?: string }).cat === 'power' ? 'var(--status-error)' : 'var(--ink-3)'
+  }, [colorMode])
+
+  const bodyClass = [
+    'nw-body',
+    !filtersOpen ? 'rail-closed' : 'rail-open-mob',
+    !dockOpen ? 'dock-closed' : '',
+    narrow && selectedId && dockOpen ? 'dock-open-mob' : '',
+  ].filter(Boolean).join(' ')
 
   return (
-    <div className="h-full flex flex-col">
-      {/* ————— top bar ————— */}
-      <header className="relative z-30 flex items-center gap-3 sm:gap-5 h-16 px-3 sm:px-6 bg-(--surface) border-b border-(--line) shrink-0
-                         before:absolute before:top-0 before:inset-x-0 before:h-[3px] before:bg-(--accent)">
-        <div className="flex items-baseline gap-3.5 whitespace-nowrap">
-          <span className="text-[15px] font-semibold uppercase tracking-[0.42em]">
-            CMA<em className="not-italic text-(--accent)">.</em>
-          </span>
-          <span className="micro border-l border-(--line) pl-3.5 hidden md:block">Network explorer</span>
-        </div>
-        <div className="hidden lg:flex items-center gap-4 text-[12px] tracking-[0.1em] uppercase text-(--ink-3) font-medium">
-          <span><b className="text-(--ink-2)">{STATS.units + STATS.peripherals}</b> units</span>
-          <span><b className="text-(--ink-2)">{STATS.edges}</b> links</span>
-          <span><b className="text-(--ink-2)">{STATS.segments}</b> bus rails</span>
-          <span><b className="text-(--ink-2)">{STATS.pins}</b> pins</span>
-          <span><b className="text-(--ink-2)">{STATS.documented}</b> documented</span>
-        </div>
-        <div className="grow" />
-        {narrow && (
-          <div role="group" aria-label="Explorer view" className="flex shrink-0 overflow-hidden border border-(--line)">
-            <button
-              onClick={() => setView('list')}
-              aria-pressed={activeView === 'list'}
-              className={`flex h-11 items-center gap-1.5 bg-(--surface-2) px-3 font-mono text-[length:var(--text-micro)] uppercase tracking-[0.1em] transition-colors
-                          ${activeView === 'list' ? 'text-(--accent)' : 'text-(--ink-3) hover:text-(--ink)'}`}
-            >
-              <List size={13} /> Modules
-            </button>
-            <button
-              onClick={() => setView('diagram')}
-              aria-pressed={activeView === 'diagram'}
-              className={`flex h-11 items-center gap-1.5 bg-(--surface-2) px-3 font-mono text-[length:var(--text-micro)] uppercase tracking-[0.1em] transition-colors
-                          ${activeView === 'diagram' ? 'text-(--accent)' : 'text-(--ink-3) hover:text-(--ink)'}`}
-            >
-              <Network size={13} /> Diagram
-            </button>
-          </div>
-        )}
+    <div className="nw-shell">
+      {/* ————— single flat Spec Grammar workbench toolbar ————— */}
+      <div className="nw-bar" role="toolbar" aria-label={t('toolbarAria')}>
         <button
+          type="button"
+          onClick={() => setFiltersOpen((v) => !v)}
+          className="nw-sq"
+          aria-label={t('toggleFilters')}
+          aria-expanded={filtersOpen}
+          aria-controls="cma-filters"
+          title={t('toggleFilters')}
+        >
+          <SlidersHorizontal size={15} />
+        </button>
+
+        <Choice
+          value={view}
+          onChange={setView}
+          label={t('viewSwitchAria')}
+          className="nw-choice-bar"
+          options={[
+            { id: 'schematic', label: t('viewSchematic') },
+            { id: 'index', label: t('viewIndex') },
+            { id: 'buses', label: t('viewBuses') },
+          ]}
+        />
+
+        <span className="nw-bar-sep" aria-hidden="true" />
+
+        <button
+          type="button"
           onClick={() => setPaletteOpen(true)}
-          className="flex h-11 items-center gap-2.5 px-3.5 sm:min-w-56 border border-(--line) bg-(--surface-2)
-                     text-(--ink-3) text-[13px] hover:border-(--ink) transition-colors"
+          className="nw-search-btn"
         >
-          <Search size={13} />
-          <span className="grow text-left hidden sm:block">Search units & pins…</span>
-          <kbd className="hidden sm:block text-[11px] font-semibold border border-(--line) px-1.5 py-0.5 tracking-wider">{mac ? "⌘K" : "Ctrl K"}</kbd>
+          <Search size={14} className="shrink-0" />
+          <span className="grow">{t('searchButton')}</span>
+          <kbd className="nw-kbd hidden sm:inline-block">{mac ? '⌘K' : 'Ctrl K'}</kbd>
         </button>
-        <button
-          onClick={copyLink}
-          className="hidden sm:grid size-11 place-items-center border border-(--line) bg-(--surface-2) hover:border-(--ink) transition-colors shrink-0"
-          aria-label="Copy share link"
-          title="Copy a link to the current view"
-        >
-          {copied ? <Check size={15} className="text-(--accent)" /> : <Link2 size={15} />}
-        </button>
-        <button
-          onClick={exportPng}
-          disabled={exporting}
-          className="hidden sm:grid size-11 place-items-center border border-(--line) bg-(--surface-2) hover:border-(--ink) transition-colors shrink-0 disabled:opacity-40"
-          aria-label="Export diagram as PNG"
-          title="Export diagram as PNG"
-        >
-          <ImageDown size={15} className={exporting ? 'animate-pulse' : ''} />
-        </button>
-        <button
-          onClick={() => setHelpOpen(true)}
-          className="hidden md:grid size-11 place-items-center border border-(--line) bg-(--surface-2) hover:border-(--ink) transition-colors shrink-0"
-          aria-label="Keyboard shortcuts"
-          title="Keyboard shortcuts (?)"
-        >
-          <Keyboard size={15} />
-        </button>
-      </header>
 
-      {/* ————— canvas (desktop, or phone with the diagram view chosen) ————— */}
-      <div className="relative grow min-h-0">
-        {activeView === 'list' ? (
-          <ModuleList selectedId={selectedId} onPick={(id) => select(id)} />
-        ) : (
-        <ReactFlow
-          nodes={nodes}
-          edges={edges}
-          onNodesChange={onNodesChange}
-          onEdgesChange={onEdgesChange}
-          nodeTypes={nodeTypes}
-          edgeTypes={edgeTypes}
-          onNodeClick={onNodeClick}
-          onNodeMouseEnter={onNodeMouseEnter}
-          onNodeMouseLeave={() => setHoverId(null)}
-          onEdgeClick={onEdgeClick}
-          onEdgeMouseEnter={onEdgeEnter}
-          onEdgeMouseLeave={onEdgeLeave}
-          onPaneClick={() => { if (!trace?.result) setSelectedId(null) }}
-          fitView
-          fitViewOptions={{ padding: 0.06 }}
-          minZoom={0.12}
-          maxZoom={3}
-          nodesConnectable={false}
-          nodesDraggable={false}
-          edgesFocusable={false}
-        >
-          <Background variant={BackgroundVariant.Dots} gap={28} size={1.2} color="var(--line)" />
-          <Controls position="top-right" showInteractive={false} />
-          <MiniMap
-            position="bottom-right"
-            pannable zoomable
-            className="app-minimap"
-            style={{ background: 'var(--surface)' }}
-            maskColor="color-mix(in srgb, var(--ink) 8%, transparent)"
-            nodeColor={(n: Node) => {
-              if (n.type === 'zone') return 'transparent'
-              if (n.type === 'rail') return BUSES[(n.data as { bus: Bus }).bus].color
-              return MINIMAP_COLORS[(n.data as { cat?: string }).cat ?? 'body'] ?? '#999'
-            }}
-          />
+        <div className="nw-actions">
+          <button
+            type="button"
+            onClick={() => trace ? setTrace(null) : startTrace()}
+            aria-pressed={!!trace}
+            className="nw-tbtn live"
+            title={t('tracePathTitle')}
+          >
+            <Route size={14} />
+            <span className="hidden sm:inline">{t('tracePath')}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowPeripherals((v) => !v)}
+            aria-pressed={showPeripherals}
+            className="nw-tbtn"
+            title={t('peripheralsTitle')}
+          >
+            <span className="hidden sm:inline">{t('peripherals')}</span>
+            <span className="font-mono text-[12px] tabular-nums">{STATS.peripherals}</span>
+          </button>
+          <button
+            type="button"
+            onClick={copyLink}
+            className="nw-sq hidden sm:grid"
+            aria-label={t('copyLink')}
+            title={t('copyLink')}
+          >
+            {copied ? <Check size={15} /> : <Link2 size={15} />}
+          </button>
+          <button
+            type="button"
+            onClick={exportPng}
+            disabled={exporting || view !== 'schematic'}
+            className="nw-sq hidden sm:grid"
+            aria-label={t('exportPng')}
+            title={t('exportPng')}
+          >
+            <ImageDown size={15} />
+          </button>
+          <button
+            type="button"
+            onClick={() => setHelpOpen(true)}
+            className="nw-sq hidden md:grid"
+            aria-label={t('shortcutsTitle')}
+            title={`${t('shortcutsTitle')} (?)`}
+          >
+            <Keyboard size={15} />
+          </button>
+          <button
+            type="button"
+            onClick={() => setDockOpen((v) => !v)}
+            aria-pressed={dockOpen}
+            className="nw-sq"
+            aria-label={t('toggleInspector')}
+            title={t('toggleInspector')}
+          >
+            <PanelRight size={15} />
+          </button>
+        </div>
+      </div>
 
-          {/* mobile filter toggle */}
-          <Panel position="top-left" className="filters-toggle">
-            <button
-              onClick={() => setFiltersOpen((v) => !v)}
-              className="size-11 grid place-items-center border border-(--line) backdrop-blur-md"
-              style={{ background: 'var(--glass)' }}
-              aria-label="Toggle filters"
-              aria-expanded={filtersOpen}
-              aria-controls="cma-filters"
-            >
-              <SlidersHorizontal size={14} />
-            </button>
-          </Panel>
-
-          {/* filter chips */}
-          <Panel position="top-left" id="cma-filters" className={`filters-panel ${filtersOpen ? 'open' : ''} flex flex-col gap-1.5 max-w-60`}>
-            <div className="micro mb-1">Networks</div>
-            {BUS_KEYS.map((b) => {
-              const on = busesOn[b]
-              const count = RAW_EDGES.filter((e) => e.bus === b).length
-              return (
-                <button
-                  key={b}
-                  onClick={() => setBusesOn((s) => ({ ...s, [b]: !s[b] }))}
-                  aria-pressed={on}
-                  className={`flex items-center gap-2.5 px-3 h-11 border text-[12px] font-medium tracking-wide
-                              backdrop-blur-md transition-all text-left
-                              ${on ? 'border-(--line) text-(--ink)' : 'border-transparent text-(--ink-3) opacity-60'}`}
-                  style={{ background: 'var(--glass)' }}
-                >
-                  <i className="w-4 border-t-[3px] shrink-0"
-                     style={{ borderColor: BUSES[b].color, opacity: on ? 1 : 0.3 }} />
-                  <span className="grow">{BUSES[b].label}</span>
-                  <span className="text-[11px] text-(--ink-3) tabular-nums">{count}</span>
-                </button>
-              )
-            })}
-            <button
-              onClick={() => setShowPeripherals((v) => !v)}
-              aria-pressed={showPeripherals}
-              className={`mt-2 flex items-center gap-2.5 px-3 h-11 border text-[12px] font-medium tracking-wide
-                          backdrop-blur-md transition-all text-left
-                          ${showPeripherals ? 'border-(--accent) text-(--ink)' : 'border-(--line) text-(--ink-3)'}`}
-              style={{ background: 'var(--glass)' }}
-            >
-              <Cpu size={12} className="shrink-0" />
-              <span className="grow">Peripherals</span>
-              <span className="text-[11px] text-(--ink-3) tabular-nums">{STATS.peripherals}</span>
-            </button>
-            <div className="text-[11px] leading-relaxed text-(--ink-3) px-1 pt-1">
-              Solid = documented pin-out · dashed = inferred from block diagram.
-              Click a cluster title to collapse it.
+      {/* ————— three-column flat body: Layers | Stage | Docked Inspector ————— */}
+      <div className={bodyClass}>
+        {/* Left Rail: Wire coding, Bus layers, Domains */}
+        <aside id="cma-filters" className="nw-rail" aria-label={t('layersRailAria')}>
+          <div className="nw-rail-sec">
+            <div className="nw-rail-hd">
+              <span className="nw-rail-title">{t('wireCoding')}</span>
             </div>
-          </Panel>
-
-          {/* trace banner */}
-          {trace && (
-            <Panel position="top-center" role="status">
-              <div className="trace-banner backdrop-blur-md" style={{ background: 'var(--glass)' }}>
-                <Route size={13} className="shrink-0 text-(--accent)" />
-                {!trace.result ? (
-                  <span>
-                    Tracing from <b>{traceFromName}</b>: click a destination unit
-                    <span className="text-(--ink-3)"> · Esc to cancel</span>
-                  </span>
-                ) : (
-                  <span>
-                    <b>{traceFromName}</b> → <b>{traceToName}</b>
-                    <span className="text-(--ink-3)"> · {trace.result.hops} hop{trace.result.hops === 1 ? '' : 's'} via </span>
-                    {trace.result.buses.map((b) => (
-                      <i key={b} role="img" aria-label={BUSES[b].label} title={BUSES[b].label}
-                         className="inline-block size-2 ml-1 align-middle" style={{ background: BUSES[b].color }} />
-                    ))}
-                  </span>
-                )}
-                <button onClick={() => setTrace(null)} aria-label="Clear trace"
-                  className="ml-2 size-8 grid place-items-center border border-(--line) hover:border-(--ink) transition-colors">
-                  <X size={11} />
-                </button>
-              </div>
-            </Panel>
-          )}
-        </ReactFlow>
-        )}
-
-        {helpOpen && (
-          <div className="absolute inset-0 z-50 grid place-items-center" onClick={() => setHelpOpen(false)}>
-            <div className="absolute inset-0 bg-black/45 backdrop-blur-[2px]" />
-            <div
-              className="relative w-[420px] max-w-[calc(100vw-32px)] border border-(--line) bg-(--surface) shadow-(--shadow)
-                         before:absolute before:top-0 before:left-0 before:w-11 before:h-[3px] before:bg-(--accent)"
-              role="dialog" aria-label="Keyboard shortcuts"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="px-6 pt-5 pb-3 border-b border-(--line) flex items-center justify-between">
-                <span className="micro">Keyboard shortcuts</span>
-                <button ref={helpCloseRef} onClick={() => setHelpOpen(false)} aria-label="Close"
-                  className="size-9 grid place-items-center border border-(--line) hover:border-(--ink) transition-colors">
-                  <X size={12} />
-                </button>
-              </div>
-              <div className="px-6 py-4 flex flex-col gap-2.5 text-[12.5px]">
-                {([
-                  [mac ? '⌘K' : 'Ctrl+K', 'Search units & all pin rows'],
-                  ['↑ ↓ ← →', 'Hop to the nearest unit'],
-                  ['F', 'Fit the whole diagram'],
-                  ['Esc', 'Close drawer / cancel trace'],
-                  ['?', 'This overlay'],
-                ] as const).map(([k, d]) => (
-                  <div key={k} className="flex items-center gap-4">
-                    <kbd className="min-w-24 text-center text-[11px] font-semibold border border-(--line) bg-(--surface-2) px-2 py-1 tracking-wider">{k}</kbd>
-                    <span className="text-(--ink-2)">{d}</span>
-                  </div>
-                ))}
-                <div className="mt-2 pt-3 border-t border-(--line) text-[11px] text-(--ink-3) leading-relaxed">
-                  Click a cluster title to collapse it · click a rail for its drops · click a pin row
-                  to flash the connection · click a glowing edge to find its pins.
-                </div>
-              </div>
+            <div className="nw-seg" role="group" aria-label={t('wireCoding')}>
+              <button
+                type="button"
+                aria-pressed={colorMode === 'mono'}
+                onClick={() => setColorMode('mono')}
+              >
+                {t('modeMono')}
+              </button>
+              <button
+                type="button"
+                aria-pressed={colorMode === 'proto'}
+                onClick={() => setColorMode('proto')}
+              >
+                {t('modeProto')}
+              </button>
             </div>
           </div>
-        )}
 
-        <Suspense fallback={null}>
+          <div className="nw-rail-sec">
+            <div className="nw-rail-hd">
+              <span className="nw-rail-title">{t('networks')}</span>
+              <button
+                type="button"
+                className="nw-rail-act"
+                onClick={() => setBusesOn(Object.fromEntries(BUS_KEYS.map((b) => [b, BUSES[b].defaultOn])) as Record<Bus, boolean>)}
+              >
+                {t('reset')}
+              </button>
+            </div>
+            <div className="nw-bus-list">
+              {BUS_KEYS.map((b) => {
+                const on = busesOn[b]
+                const count = BUS_EDGE_COUNTS[b]
+                const stroke = busStroke(b, colorMode)
+                return (
+                  <button
+                    key={b}
+                    type="button"
+                    onClick={() => setBusesOn((s) => ({ ...s, [b]: !s[b] }))}
+                    aria-pressed={on}
+                    className="nw-bus-row"
+                  >
+                    <svg width="28" height="10" viewBox="0 0 28 10" aria-hidden="true">
+                      <line
+                        x1="0" y1="5" x2="28" y2="5"
+                        stroke={stroke}
+                        strokeWidth={BUSES[b].width}
+                        strokeDasharray={BUSES[b].dash}
+                      />
+                    </svg>
+                    <span>{BUSES[b].label}</span>
+                    <span className="cnt">{count}</span>
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+
+          <div className="nw-rail-sec">
+            <div className="nw-rail-hd">
+              <span className="nw-rail-title">{t('domains')}</span>
+              {collapsed.size > 0 && (
+                <button type="button" className="nw-rail-act" onClick={() => setCollapsed(new Set())}>
+                  {t('expandAll')}
+                </button>
+              )}
+            </div>
+            <div className="nw-dom-list">
+              {DOMAIN_KEYS.map((dom) => {
+                const count = CLUSTER_MEMBERS.get(dom)?.length ?? 0
+                const col = collapsed.has(dom)
+                const domLabel = t(`dom_${dom}`)
+                return (
+                  <div key={dom} className={`nw-dom-row${col ? ' col' : ''}`}>
+                    <button
+                      type="button"
+                      className="dn"
+                      onClick={() => focusDomain(dom)}
+                      title={domLabel}
+                    >
+                      {domLabel}
+                    </button>
+                    <span className="dc">{count}</span>
+                    <button
+                      type="button"
+                      className="dtog"
+                      aria-label={`${col ? t('expand') : t('collapse')} ${domLabel}`}
+                      onClick={() => setCollapsed((c) => {
+                        const next = new Set(c)
+                        if (next.has(dom)) next.delete(dom); else next.add(dom)
+                        return next
+                      })}
+                    >
+                      {col ? '+' : '−'}
+                    </button>
+                  </div>
+                )
+              })}
+            </div>
+          </div>
+
+          <div className="nw-legend">
+            <div className="nw-leg-row">
+              <span className="nw-leg-sq" />
+              <span>{t('legendDocumented', { count: STATS.documented })}</span>
+            </div>
+            <div className="nw-leg-row">
+              <span className="nw-leg-hv" />
+              <span>{t('legendHv')}</span>
+            </div>
+            <div>{t('legendLines')}</div>
+          </div>
+        </aside>
+
+        {/* Center Stage: Schematic | Index | Buses */}
+        <div className="nw-stage">
+          {view === 'index' ? (
+            <ModuleList selectedId={selectedId} onPick={(id) => select(id)} />
+          ) : view === 'buses' ? (
+            <BusDirectory onPick={(id) => select(id)} />
+          ) : (
+            <ReactFlow
+              nodes={nodes}
+              edges={edges}
+              onNodesChange={onNodesChange}
+              onEdgesChange={onEdgesChange}
+              nodeTypes={nodeTypes}
+              edgeTypes={edgeTypes}
+              onNodeClick={onNodeClick}
+              onNodeMouseEnter={onNodeMouseEnter}
+              onNodeMouseLeave={onNodeMouseLeave}
+              onEdgeClick={onEdgeClick}
+              onEdgeMouseEnter={onEdgeEnter}
+              onEdgeMouseLeave={onEdgeLeave}
+              onPaneClick={onPaneClick}
+              fitView
+              fitViewOptions={FIT_VIEW_OPTIONS}
+              minZoom={0.12}
+              maxZoom={3}
+              nodesConnectable={false}
+              nodesDraggable={false}
+              edgesFocusable={false}
+            >
+              <Background variant={BackgroundVariant.Dots} gap={26} size={1.1} color="var(--line)" />
+              <Controls position="bottom-right" showInteractive={false} />
+              <MiniMap
+                position="bottom-left"
+                pannable zoomable
+                className="app-minimap"
+                style={MINIMAP_STYLE}
+                maskColor="color-mix(in srgb, var(--ink) 8%, transparent)"
+                nodeColor={minimapNodeColor}
+              />
+
+              {trace && (
+                <Panel position="top-center" role="status">
+                  <div className="trace-banner">
+                    <span className="t-tag">
+                      <i aria-hidden="true" />
+                      {trace.result ? `${trace.result.hops} ${trace.result.hops === 1 ? t('hopSingular') : t('hopPlural')}` : t('tracingTag')}
+                    </span>
+                    {!trace.result ? (
+                      <span className="text-(--ink-3)">
+                        <span className="text-(--ink) font-medium">{traceFromName}</span> · {t('tracePickDest')}
+                      </span>
+                    ) : (
+                      <span className="text-(--ink-3)">
+                        <span className="text-(--ink) font-medium">{traceFromName}</span> → <span className="text-(--ink) font-medium">{traceToName}</span>
+                        {' · '}
+                        {trace.result.buses.map((b) => (
+                          <i
+                            key={b}
+                            role="img" aria-label={BUSES[b].label}
+                            title={BUSES[b].label}
+                            className="inline-block size-2 ml-1 align-middle"
+                            style={{ background: busStroke(b, colorMode) }}
+                          />
+                        ))}
+                      </span>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => setTrace(null)}
+                      aria-label={t('clearTrace')}
+                      className="ml-2 size-8 grid place-items-center border border-(--line-strong) hover:border-(--ink)"
+                    >
+                      <X size={12} />
+                    </button>
+                  </div>
+                </Panel>
+              )}
+            </ReactFlow>
+          )}
+        </div>
+
+        {/* Right Docked Inspector (zero overlap with canvas) */}
+        <Suspense fallback={<aside className="nw-dock" />}>
           <DetailDrawer
             sel={drawerSel}
-            onClose={() => setSelectedId(null)}
+            colorMode={colorMode}
+            onClose={() => {
+              setSelectedId(null)
+              if (narrow) setDockOpen(false)
+            }}
             onSelect={(id) => select(id, true)}
+            onCenter={(id) => {
+              setView('schematic')
+              requestAnimationFrame(() =>
+                rf.fitView({ nodes: [{ id }], duration: 600 * motion, maxZoom: 1.15, padding: 2.2 }))
+            }}
             onBack={back}
             canBack={history.length > 0}
-            onTrace={(fromId) => setTrace({ from: fromId })}
+            onTrace={(fromId) => startTrace(fromId)}
             pinFilterInit={pinFilterInit}
             pinFocus={pinFocus}
             onPinHighlight={onPinHighlight}
@@ -720,6 +770,50 @@ function NetworkExplorerInner() {
           />
         </Suspense>
       </div>
+
+      {/* Keyboard shortcuts modal */}
+      {helpOpen && (
+        <div className="fixed inset-0 z-50 grid place-items-center" onClick={() => setHelpOpen(false)}>
+          <div className="absolute inset-0 bg-black/45" />
+          <div
+            className="relative w-[440px] max-w-[calc(100vw-24px)] border border-(--ink) border-t-2 bg-(--bg)"
+            role="dialog"
+            aria-label={t('shortcutsTitle')}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="px-5 py-3.5 border-b border-(--line) flex items-center justify-between">
+              <span className="text-[15px] font-medium">{t('shortcutsTitle')}</span>
+              <button
+                ref={helpCloseRef}
+                type="button"
+                onClick={() => setHelpOpen(false)}
+                aria-label={t('close')}
+                className="nw-sq"
+                style={{ width: 36, height: 36 }}
+              >
+                <X size={14} />
+              </button>
+            </div>
+            <div className="px-5 py-4 flex flex-col gap-2.5 text-[13.5px]">
+              {([
+                [mac ? '⌘K' : 'Ctrl+K', t('shortcutSearch')],
+                ['↑ ↓ ← →', t('shortcutHop')],
+                ['F', t('shortcutFit')],
+                ['Esc', t('shortcutEsc')],
+                ['?', t('shortcutHelp')],
+              ] as const).map(([k, d]) => (
+                <div key={k} className="flex items-center gap-4">
+                  <kbd className="nw-kbd min-w-24 text-center">{k}</kbd>
+                  <span className="text-(--ink-3)">{d}</span>
+                </div>
+              ))}
+              <div className="mt-2 pt-3 border-t border-(--line) text-[12.5px] text-(--ink-3) leading-relaxed">
+                {t('shortcutsFootnote')}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       <Suspense fallback={null}>
         {paletteOpen && (

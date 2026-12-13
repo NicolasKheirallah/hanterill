@@ -11,6 +11,21 @@ import { site } from "@/lib/site";
 
 const OG_IMAGE = "/assets/og.png";
 const OG_ALT = "Hanterill: vehicle diagnostics for Volvo and Polestar";
+const ROUTE_OG_MAP: Record<string, string> = {
+  "battery-health": "/assets/og/battery-health.png",
+  network: "/assets/og/network.png",
+  inspect: "/assets/og/inspect.png",
+  adapters: "/assets/og/adapters.png",
+  sandbox: "/assets/og/sandbox.png",
+  dtc: "/assets/og/dtc.png",
+  compare: "/assets/og/compare.png",
+  roadmap: "/assets/og/roadmap.png",
+};
+
+function ogImageFor(path: string) {
+  const seg = path.replace(/^\/+|\/+$/g, "").split("/").pop() ?? "";
+  return ROUTE_OG_MAP[seg] ?? OG_IMAGE;
+}
 
 function trailing(p: string) {
   return p.endsWith("/") ? p : `${p}/`;
@@ -55,13 +70,13 @@ export function buildMeta(args: {
       url: canonical,
       title,
       description,
-      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: OG_ALT }],
+      images: [{ url: ogImageFor(path), width: 1200, height: 630, alt: OG_ALT }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [OG_IMAGE],
+      images: [ogImageFor(path)],
     },
   };
 }

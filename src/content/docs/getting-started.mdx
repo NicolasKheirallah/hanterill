@@ -4,6 +4,17 @@ This guide takes you from connecting the cable to saving your first scan. Check 
 
 ## What you need
 
+<Checklist
+  id="getting-started-preflight"
+  title="Before you plug in"
+  items={[
+    { id: "vehicle", title: "Supported vehicle confirmed", detail: "Polestar 2, XC40 / EX40, or C40 / EC40 (CMA) fully verified; check support level for SPA/SEA." },
+    { id: "enet", title: "ENET cable ready", detail: "Standard OBD-II to RJ45 Ethernet cable — no USB serial drivers needed." },
+    { id: "ethernet", title: "Wired Ethernet port available", detail: "Built-in RJ45 port or a USB-C / USB-A Ethernet adapter on your computer." },
+    { id: "app", title: "Hanterill installed and verified", detail: "Downloaded for Windows, macOS, or Linux and cleared past first-launch OS prompts." },
+  ]}
+/>
+
 - **A supported vehicle**: Polestar 2, Volvo XC40 Recharge / EX40, or Volvo C40 Recharge / EC40 on the CMA platform are fully verified. Other Volvo, Polestar, and Zeekr models have partial or provisional support (see [Supported vehicles](/docs/supported-vehicles)).
 - **An ENET cable**: an OBD-II to RJ45 Ethernet cable. The same type is used for every supported model, including Volvo EX30, Polestar 4 and Zeekr. There is no cable driver to install. See [Hardware and adapters](/docs/hardware-and-adapters) for the connection setup.
 - **An Ethernet port on your computer**: a built-in RJ45 port or any standard USB-C or USB-A Ethernet adapter.
@@ -50,7 +61,7 @@ On Windows and macOS, wait about ten seconds after plugging in. Your computer an
 
 Once connected, the best place to start is the **Overview** screen:
 
-1. Open **Overview** in the left sidebar and click **Run full check**.
+1. Open the **Overview** tab at the top of the window and click **Run a full check**.
 2. Hanterill asks every control unit in the car to identify itself, reads any stored or active fault codes, and checks the high-voltage battery and 12 V system.
 3. Because Hanterill can ask all modules on the network to answer at once and remembers which optional modules are not fitted to your specific car, a scan finishes quickly without waiting on empty slots.
 4. When the scan completes, the session is saved automatically on your computer. You can add your own notes (for example, *"Before summer road trip"* or *"Checking warning message"*), inspect the **Battery Health** and **Fault Codes** screens in detail, or open **Inspection Report** to print a scored summary.
@@ -61,6 +72,6 @@ Connecting, identifying modules, reading battery health, checking fault codes, a
 
 ## Where to go next
 
-- [Screen tour](/docs/workspace-tour): a plain-language guide to every screen in the app and the three audience modes (*Owner*, *Technician*, and *Engineer*).
+- [Screen tour](/docs/workspace-tour): a plain-language guide to the five top tabs and every screen on the **Tools** page.
 - [Common tasks](/docs/common-tasks): step-by-step paths for checking a used car, investigating a warning light, or checking your 12 V battery.
 - [Troubleshooting](/docs/troubleshooting): what to check if the car does not appear when you plug in.

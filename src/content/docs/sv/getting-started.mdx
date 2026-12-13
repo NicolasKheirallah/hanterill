@@ -2,6 +2,17 @@ Den här guiden visar hur du ansluter datorn till en bil som Hanterill stöder, 
 
 ## Det här behöver du
 
+<Checklist
+  id="getting-started-preflight"
+  title="Innan du kopplar in"
+  items={[
+    { id: "vehicle", title: "Fordon som stöds kontrollerat", detail: "Polestar 2, XC40 / EX40 eller C40 / EC40 (CMA) är fullt verifierade; kontrollera stöd för SPA/SEA." },
+    { id: "enet", title: "ENET-kabel redo", detail: "Standard OBD-II till RJ45 Ethernet-kabel, utan särskilda drivrutiner." },
+    { id: "ethernet", title: "Trådbunden Ethernet-port tillgänglig", detail: "Inbyggd RJ45-port eller USB-C / USB-A Ethernet-adapter på datorn." },
+    { id: "app", title: "Hanterill installerat och verifierat", detail: "Hämtat för Windows, macOS eller Linux och godkänt vid första starten." },
+  ]}
+/>
+
 - **Ett fordon som stöds**: Kontrollera [fordonslistan](/docs/supported-vehicles) för att se vad som har testats på din modell. Vissa modeller har bara delvis stöd.
 - **En ENET-kabel**: Den ansluter bilens diagnosuttag till en Ethernet-port. Samma kabeltyp används för alla modeller som stöds, även Volvo EX30, Polestar 4 och Zeekr. Se [Hårdvara och adaptrar](/docs/hardware-and-adapters) för anslutningen.
 - **En Ethernet-port på datorn**: Använd datorns port eller en USB-till-Ethernet-adapter.
@@ -35,7 +46,7 @@ På Windows och macOS, vänta en kort stund efter att du satt i kabeln. Datorn o
 
 ## Steg 4: Gör den första avläsningen
 
-1. Öppna **Översikt** och starta en fullständig kontroll.
+1. Öppna fliken **Översikt** högst upp i fönstret och klicka på **Kör en fullständig kontroll**.
 2. Hanterill frågar bilens styrenheter vilka de är, läser felkoder och kontrollerar batterierna.
 3. När kontrollen är klar sparas resultatet på datorn. Du kan lägga till en egen anteckning och gå vidare till **Batterihälsa**, **Felkoder** eller **Inspektionsrapport**.
 

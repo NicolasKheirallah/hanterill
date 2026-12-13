@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
-import { pageMeta } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { ShieldAlert } from "lucide-react";
+import { pageMeta } from "@/lib/seo";
 import { Link } from "@/i18n/navigation";
-import { LocalizedPageHeader } from "@/components/ui/PageHeader";
-import { Section, MoreLink } from "@/components/ui/layout";
-import { Prose } from "@/components/ui/Prose";
-import { FeatureShots } from "@/components/features/FeatureShots";
+import { HoldConfirm } from "@/components/home/LandingControls";
+import { ScopedMessages } from "@/components/i18n/ScopedMessages";
+import { FeatureNext, Hero, MoreLinks, Notes, RedesignPage, Sec, ShotStrip } from "@/components/redesign/Page";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -17,66 +15,56 @@ export default async function ServiceFunctionsPage({ params }: { params: Promise
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("body.serviceFunctions");
+  const tf = await getTranslations("featurePages.service");
+  const tp = await getTranslations("pages");
+  const tNav = await getTranslations("featureNav");
+  const tHub = await getTranslations("features.hub");
   const routines = t.raw("routines") as string[][];
   return (
-    <>
-      <LocalizedPageHeader id="serviceFunctions" />
-
-      <Section>
-        <FeatureShots href="/features/service-functions" />
-
-        <div className="mb-10 flex items-start gap-3 border-l-2 border-status-warning py-1 pl-4">
-          <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-status-warning" strokeWidth={1.75} />
-          <p className="text-[14px] leading-relaxed text-text-secondary">
-            <span className="font-medium text-text-primary">{t("warningLead")}</span>{" "}
-            {t("warningBody")}
-          </p>
+    <RedesignPage>
+      <Hero
+        crumbs={[{ href: "/features", label: tNav("crumbFeatures") }, { label: tHub("service.title") }]}
+        title={tp("serviceFunctionsTitle")}
+        lede={tp("serviceFunctionsLead")}
+        solo
+      />
+      <Sec id="routines" title={tf("routinesTitle")} lead={tf("routinesLead")}>
+        <div className="notice warn rv" style={{ marginBottom: 40, maxWidth: 720 }}>
+          <span className="tag">{t("warningLead")}</span>
+          <span>{t("warningBody")}</span>
         </div>
-
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[34rem] border-collapse border-t border-line-strong text-[14px]">
+        <div className="pg-table-wrap rv">
+          <table className="pg-table">
             <caption className="sr-only">{t("hAvail")}</caption>
             <thead>
-              <tr>
-                <th className="border-b border-line-strong px-3 py-2.5 text-left font-medium">
-                  {t("thSystem")}
-                </th>
-                <th className="border-b border-line-strong px-3 py-2.5 text-left font-medium">
-                  {t("thRoutine")}
-                </th>
-                <th className="border-b border-line-strong px-3 py-2.5 text-left font-medium">
-                  {t("thService")}
-                </th>
-              </tr>
+              <tr><th>{t("thSystem")}</th><th>{t("thRoutine")}</th><th>{t("thService")}</th></tr>
             </thead>
             <tbody>
               {routines.map(([sys, desc, svc]) => (
-                <tr key={sys}>
-                  <td className="border-b border-line px-3 py-2.5 text-text-primary">{sys}</td>
-                  <td className="border-b border-line px-3 py-2.5 text-text-secondary">{desc}</td>
-                  <td className="border-b border-line px-3 py-2.5 font-mono text-[12px] text-text-muted">
-                    {svc}
-                  </td>
-                </tr>
+                <tr key={sys}><td>{sys}</td><td className="muted">{desc}</td><td className="mono">{svc}</td></tr>
               ))}
             </tbody>
           </table>
         </div>
-
-        <Prose className="mt-10">
-          <h2>{t("hClearing")}</h2>
-          <p>
-            {t.rich("pClearing", {
-              link: (chunks) => <Link href="/features/sessions-and-evidence">{chunks}</Link>,
-            })}
-          </p>
-          <h2>{t("hAvail")}</h2>
-          <p>{t("pAvail")}</p>
-        </Prose>
-        <div className="mt-4">
-          <MoreLink href="/safety">{t("safetyDocs")}</MoreLink>
-        </div>
-      </Section>
-    </>
+      </Sec>
+      <Sec id="try" title={tf("tryTitle")} lead={tf("tryLead")}>
+        <ScopedMessages namespaces={["landing.safety"]}>
+          <HoldConfirm />
+        </ScopedMessages>
+      </Sec>
+      <Sec id="notes" title={tf("notesTitle")}>
+        <Notes
+          items={[
+            { h: t("hClearing"), p: t.rich("pClearing", { link: (c) => <Link href="/features/vehicle-diagnostics">{c}</Link> }) },
+            { h: t("hAvail"), p: t("pAvail") },
+          ]}
+        />
+        <MoreLinks links={[{ href: "/safety", label: t("safetyDocs") }]} />
+      </Sec>
+      <Sec id="screens" title={tNav("screensTitle")} lead={tNav("screensLead")}>
+        <ShotStrip href="/features/service-functions" />
+      </Sec>
+      <FeatureNext current="service" docsLabel={tf("docs")} />
+    </RedesignPage>
   );
 }

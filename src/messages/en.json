@@ -62,7 +62,7 @@
     },
     "about": {
       "title": "About Hanterill: an independent diagnostic project",
-      "desc": "Hanterill is an independent, source-available vehicle diagnostic project for Volvo and Polestar, for private use, not affiliated with any manufacturer."
+      "desc": "Hanterill is an independent vehicle diagnostic project for Volvo and Polestar, free for private use and not affiliated with any manufacturer."
     },
     "projects": {
       "title": "Other projects",
@@ -149,6 +149,34 @@
     "caseStudy": {
       "title": "Case study: one complete session",
       "desc": "Follow a sample Polestar 2 session from the first scan to the comparison after repair. Its values are examples, not a diagnosis."
+    },
+    "inspect": {
+      "title": "Pre-purchase inspection",
+      "desc": "Inspect a used Volvo or Polestar EV before buying: battery state of health, 108-cell balance, DC charging ratio, 12 V sleep draw and stored faults."
+    },
+    "adapters": {
+      "title": "ENET cable and adapter setup",
+      "desc": "Configure the exact ENET cable, USB-C Ethernet adapter and link-local network settings for macOS, Windows and Linux."
+    },
+    "sandbox": {
+      "title": "Interactive diagnostic workbench",
+      "desc": "Try Hanterill in the browser with sample DoIP and UDS sessions for Polestar 2, Volvo XC40 and Zeekr 001."
+    },
+    "dtc": {
+      "title": "Fault code explorer",
+      "desc": "Search common Volvo and Polestar DTC fault codes by ECU module, plain-language meaning, severity and freeze-frame support."
+    },
+    "compare": {
+      "title": "Compare diagnostics",
+      "desc": "Factual comparison of Hanterill over DoIP ENET against generic Bluetooth OBD-II dongles and OEM VIDA subscriptions."
+    },
+    "roadmap": {
+      "title": "Platform roadmap",
+      "desc": "Honest vehicle and platform progress across CMA, SPA, SEA1 and SPA2, plus how to contribute diagnostic captures."
+    },
+    "contributors": {
+      "title": "Contributors",
+      "desc": "The people who build, test, translate and contribute vehicle captures to Hanterill."
     }
   },
   "body": {
@@ -156,7 +184,7 @@
       "hIndependence": "Independence",
       "pIndependence": "Hanterill is an independent project. It is not affiliated with, maintained by, sponsored by or authorised by Volvo Cars, Polestar or Geely. Manufacturer and model names are used only to describe which vehicles the software can communicate with. No manufacturer logo is used as a mark of endorsement.",
       "hLicense": "License",
-      "pLicense": "The source is available to read. Hanterill is provided for personal, non-commercial use under the project license, and is not open source in the OSI sense. The <link>license page</link> has the terms.",
+      "pLicense": "Hanterill is free for private use, and will stay free. Its source code is shared with invited contributors under the project license; it is not open source in the OSI sense. The <link>license page</link> has the terms.",
       "hWhy": "Why it exists",
       "pWhy": "The diagnostic data a modern EV holds about its own battery and drivetrain is detailed and useful, and most of it is readable with standard protocols. Hanterill makes that data available to owners without a proprietary interface or a recurring fee.",
       "hFree": "Free for private use",
@@ -170,7 +198,7 @@
     },
     "download": {
       "hSource": "The source",
-      "pSource": "The repository is public and the source is readable, for private and non-commercial use under the project license. Packaged downloads come from the release page. Building from source is not a supported installation path yet.",
+      "pSource": "The app's source code is shared with invited contributors, for private and non-commercial use under the project license. Packaged downloads come from the release page. Building from source is not a supported installation path.",
       "hVerify": "Verifying a download",
       "pVerify": "Releases are tagged in the repository and publish checksums alongside the binaries. Match the checksum of your download against the one listed on the release page before running it.",
       "hCadence": "Release cadence",
@@ -446,7 +474,7 @@
     "homeAria": "Hanterill home",
     "download": "Download",
     "downloadApp": "Download Hanterill",
-    "viewSource": "View source",
+    "viewSource": "On GitHub",
     "viewOnGitHub": "View on GitHub",
     "readMore": "Read more",
     "language": "Language",
@@ -458,13 +486,21 @@
     "simulated": "Simulated session",
     "sampleData": "Fixed sample data, not a vehicle reading",
     "representative": "Representative interface with sample values. Not a live vehicle reading.",
-    "privateUse": "Source-available, free for private use",
+    "privateUse": "Free for private use, always",
     "rangeTo": "to",
     "mainNav": "Main",
     "menu": "Menu",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "checkVehicle": "Check your vehicle"
+    "checkVehicle": "Check your vehicle",
+    "appearance": "Appearance",
+    "appearanceSystem": "System",
+    "appearanceLight": "Light",
+    "appearanceDark": "Dark",
+    "appearanceAria": "Appearance: {mode}. Activate to switch.",
+    "otherLocale": "Svenska",
+    "otherLocaleAria": "Visa sidan på svenska",
+    "githubLink": "Docs and releases on GitHub"
   },
   "nav": {
     "features": "Features",
@@ -533,7 +569,14 @@
     "screenshots": "Screenshots",
     "projects": "Projects",
     "github": "GitHub",
-    "network": "Network"
+    "network": "Network",
+    "download": "Download",
+    "more": "More",
+    "allFeatures": "All features",
+    "caseStudy": "Case study",
+    "pages": "Pages",
+    "settings": "Language and appearance",
+    "contributors": "Contributors"
   },
   "pricing": {
     "promise": "Private use is free in every release.",
@@ -547,7 +590,7 @@
     "title": "Read your Volvo or Polestar directly.",
     "lead": "Plug a supported Volvo or Polestar into your computer with an ENET cable, then read its battery, fault codes and live measurements. The app keeps the session on your machine.",
     "platforms": "Windows, macOS, Linux",
-    "principles": "Source-available, local only, no telemetry, free for private use",
+    "principles": "Free for private use, always. Local only, no telemetry.",
     "captures": "Captured on the reference vehicle",
     "capturesLink": "All screenshots"
   },
@@ -861,14 +904,7 @@
     "provRefresh": "Refresh",
     "provOnDemand": "On demand",
     "provPolled": "polled while the view is open",
-    "didReference": "Full data-identifier reference in the docs",
-    "pack3dModules": "Pack, 27 modules",
-    "pack3dColourMode": "3D colour mode",
-    "pack3dChecking": "Checking device…",
-    "pack3dLoading": "Loading 3D view…",
-    "pack3dUnavailable": "Interactive 3D view unavailable here.",
-    "pack3dFallback2d": "The 2D potential matrix below has the same data.",
-    "pack3dHint": "Drag to rotate · click a module"
+    "didReference": "Full data-identifier reference in the docs"
   },
   "scan": {
     "stageIdle": "Idle",
@@ -926,8 +962,8 @@
     }
   },
   "platforms": {
-    "title": "CMA tested. SPA partially supported. SEA1 catalogued.",
-    "lead": "Polestar 2 and the CMA Volvos are the tested platforms. SPA ships as catalogue data and is partially supported: DoIP connection, module inventory and fault scans have been exercised on a live V90 T6, while hybrid battery reads still need testing on more cars. SEA1 definitions and direct gateway connection are catalogued and still need testing on more cars. Reaching a car is not the same as supporting it.",
+    "title": "CMA tested. SPA partly. SEA1 in progress.",
+    "lead": "Polestar 2 and the CMA Volvos are the tested platforms. SPA ships as catalogue data and is partially supported: DoIP connection, module inventory and fault scans have been exercised on a live V90 T6, while hybrid battery reads still need testing on more cars. Work on SEA1 is in progress, on the Polestar 4 and the Zeekr 001. Reaching a car is not the same as supporting it.",
     "moreLink": "Full compatibility and status",
     "disclaimer": "Compatibility is not a claim of manufacturer support. Hanterill is an independent project and is not affiliated with Volvo Cars, Polestar or Geely.",
     "verifiedFunctions": "Verified functions",
@@ -950,14 +986,14 @@
       "supported": "Supported",
       "partial": "Partial",
       "testing": "Testing",
-      "wip": "WIP",
+      "wip": "In progress",
       "research": "Research",
       "planned": "Planned"
     },
     "blurbs": {
       "CMA": "Compact Modular Architecture. The tested platform: Polestar 2 and the smaller electric Volvos. 108 cell groups, 27 modules by 4. Combustion and hybrid CMA cars are partially supported through the engine reference lane.",
       "SPA": "Scalable Product Architecture. Partially supported. DoIP connection, module inventory and fault scans have been exercised on a live V90 T6, and the center-tunnel hybrid battery pack layouts ship in the catalogue while deeper battery reads are being verified.",
-      "SEA": "Sustainable Experience Architecture. The SEA1 registry, DoIP routing addresses, DID catalogue and cell mapping for EX30-class cars are defined. The definitions still need testing on more cars.",
+      "SEA": "Sustainable Experience Architecture. Work is in progress on the Polestar 4 and the Zeekr 001: the SEA1 registry, DoIP routing addresses, DID catalogue and cell mapping are defined, and direct gateway connection is verified on a Zeekr 001. Readings are incomplete.",
       "SPA2": "Second-generation SPA uses a different gateway and security model; Hanterill's support is still at the research stage."
     },
     "statusNotes": {
@@ -1112,8 +1148,8 @@
     "download": "Download",
     "detected": "Detected",
     "unavailable": "Release details could not be loaded from GitHub. The links above open the releases page.",
-    "sourceLine": "The source is published and readable.",
-    "viewSourceOnGitHub": "View source on GitHub",
+    "sourceLine": "The source code is shared with invited contributors.",
+    "viewSourceOnGitHub": "Releases and docs on GitHub",
     "licenseHeading": "License",
     "adaptersCaption": "Adaptors that work, and the ones that do not",
     "readLicense": "Read license terms",
@@ -1170,7 +1206,7 @@
       },
       {
         "q": "Is this an official Volvo or Polestar tool?",
-        "a": "No. Hanterill is an independent project. It is not affiliated with, maintained by or authorised by Volvo Cars, Polestar or Geely. The source is available to read. It is provided for personal, non-commercial use."
+        "a": "No. Hanterill is an independent project. It is not affiliated with, maintained by or authorised by Volvo Cars, Polestar or Geely. It is free for private, non-commercial use, and its source code is shared with invited contributors."
       },
       {
         "q": "What can I do with the battery data?",
@@ -1188,7 +1224,7 @@
     "compat": [
       {
         "q": "Does Hanterill work with any Volvo or Polestar?",
-        "a": "No. Hanterill is CMA-first. Polestar 2 and the CMA Volvos (XC40/EX40, C40/EC40) are the tested platforms. SPA is partially supported: DoIP connection, module inventory and fault scans have been exercised on a live V90 T6, while the hybrid battery path is catalogued and still needs testing on more cars. SEA1 is catalogued and needs testing on more cars. Zeekr, Lynk & Co and SPA2 are Research."
+        "a": "No. Hanterill is CMA-first. Polestar 2 and the CMA Volvos (XC40/EX40, C40/EC40) are the tested platforms. SPA is partially supported: DoIP connection, module inventory and fault scans have been exercised on a live V90 T6, while the hybrid battery path is catalogued and still needs testing on more cars. SEA1 is in progress, on the Polestar 4 and the Zeekr 001. Lynk & Co, the other Zeekr models and SPA2 are Research."
       },
       {
         "q": "What is the difference between platform compatibility and support?",
@@ -1208,7 +1244,9 @@
     "viewLarger": "View larger",
     "close": "Close gallery",
     "previous": "Previous screenshot",
-    "next": "Next screenshot"
+    "next": "Next screenshot",
+    "count": "{n} captures",
+    "allTitle": "Every capture."
   },
   "command": {
     "label": "Site command palette",
@@ -1222,7 +1260,9 @@
     "groupFeatures": "Features",
     "groupVehicles": "Vehicles",
     "groupEcus": "ECUs",
-    "networkHint": "wiring pinout modules bus network map can lin flexray"
+    "networkHint": "wiring pinout modules bus network map can lin flexray",
+    "button": "Search",
+    "groupGlossary": "Glossary & DIDs"
   },
   "shots": {
     "onThisPage": "On this page",
@@ -1282,10 +1322,10 @@
   },
   "cta": {
     "title": "Download Hanterill and see what your vehicle has recorded.",
-    "body": "Source-available, free for private use, and staying that way. It runs on your computer and reads the vehicle directly."
+    "body": "Free for private use, and staying that way. It runs on your computer and reads the vehicle directly."
   },
   "footer": {
-    "blurb": "Full diagnostics for Volvo and Polestar, running on your own computer.",
+    "blurb": "Battery, faults and live readings from supported Volvo and Polestar cars, on your own computer.",
     "navLabel": "Footer",
     "diagnostics": "Diagnostics",
     "developers": "Developers",
@@ -1296,7 +1336,7 @@
       "platforms": "Platforms",
       "year": "Year"
     },
-    "disclaimer": "Hanterill is an independent project, not affiliated with, maintained by, sponsored by or authorised by Volvo Cars, Polestar or Geely. Manufacturer names are used only to describe compatibility. Source-available and free for private use.",
+    "disclaimer": "Hanterill is an independent project, not affiliated with, maintained by, sponsored by or authorised by Volvo Cars, Polestar or Geely. Manufacturer names are used only to describe compatibility. Free for private use.",
     "tagline": "For owners who do their own diagnostics.",
     "links": {
       "troubleshooting": "Troubleshooting",
@@ -1315,8 +1355,18 @@
       "about": "About",
       "projects": "Other projects",
       "license": "License",
-      "network": "Network explorer"
-    }
+      "network": "Network explorer",
+      "screenshots": "Screenshots",
+      "inspect": "Pre-purchase inspection",
+      "adapters": "Cable setup",
+      "sandbox": "Web workbench",
+      "dtc": "Fault code explorer",
+      "compare": "Compare tools",
+      "roadmap": "Platform roadmap",
+      "contributors": "Contributors"
+    },
+    "blurbHeading": "Hanterill",
+    "appearance": "Appearance"
   },
   "changelog": {
     "latest": "Latest",
@@ -1325,7 +1375,7 @@
     "releaseOnGitHub": "Release notes on GitHub",
     "unavailable": "Releases could not be loaded from GitHub. The releases page has the current list.",
     "viewAll": "All releases on GitHub",
-    "noReleasesYet": "No GitHub releases have been published yet. The source is tagged; installers are attached to releases as they are published.",
+    "noReleasesYet": "No GitHub releases have been published yet. Installers are attached to releases as they are published.",
     "changelogFile": "CHANGELOG.md in the app repository",
     "showNotes": "Notes",
     "showFullNotes": "Show the full release notes",
@@ -1443,7 +1493,122 @@
         "title": "Understand a battery result",
         "body": "What state of health, state of charge and the cell-group numbers actually mean."
       }
-    }
+    },
+    "minRead": "{minutes} min read",
+    "readOnly": "Read-only",
+    "writesVehicle": "Writes to vehicle",
+    "highVoltage": "High-voltage safety",
+    "switchLocale": "Svenska",
+    "copyMarkdown": "Copy Markdown",
+    "copiedMarkdown": "Copied Markdown",
+    "printPage": "Print / PDF",
+    "tryLiveLabel": "Interactive instrument",
+    "tryLiveCta": "Open live view",
+    "allGroups": "All",
+    "filterDocsPlaceholder": "Filter 38 guides by title, module or topic...",
+    "filterDocsClear": "Clear filter",
+    "showingDocs": "{shown} of {total} guides",
+    "firstPathTitle": "First-time path",
+    "firstPathSteps": {
+      "install": {
+        "num": "01",
+        "title": "Install",
+        "desc": "Download, verify checksum and handle first-launch prompts."
+      },
+      "connect": {
+        "num": "02",
+        "title": "ENET link",
+        "desc": "Connect the OBD-II Ethernet cable and set up the network interface."
+      },
+      "session": {
+        "num": "03",
+        "title": "First session",
+        "desc": "Identify the car and run your first full module scan."
+      },
+      "results": {
+        "num": "04",
+        "title": "Read results",
+        "desc": "Check coverage, freshness and evidence before acting on a number."
+      }
+    },
+    "quickLookupsLabel": "Quick lookups",
+    "quickLookups": {
+      "enet": "ENET",
+      "becm": "BECM",
+      "soh": "0x496D",
+      "dtc": "DTC",
+      "ecus": "49 ECUs"
+    },
+    "mobileAllPages": "All pages",
+    "mobileOnThisPage": "On this page",
+    "mobileClose": "Close",
+    "ecuFilterPlaceholder": "Filter by code, name, address or part number...",
+    "ecuDtcOnly": "DTC-capable only",
+    "ecuShowing": "Showing {shown} of {total} modules",
+    "ecuResetFilters": "Reset filters",
+    "ecuNoMatches": "No modules match the current filter.",
+    "ecuCopyAddress": "Copy address",
+    "ecuCopyPart": "Copy part number",
+    "ecuReferenceTag": "ref",
+    "ecuReferenceLegend": "ref = vendor reference row not yet observed on a verified Hanterill vehicle.",
+    "ecuDomains": {
+      "all": "All",
+      "gateway": "Gateway",
+      "energy": "Energy",
+      "chassis": "Chassis",
+      "cabin": "Cabin"
+    },
+    "ecuCols": {
+      "code": "Code",
+      "address": "DoIP address",
+      "name": "Name",
+      "partNumber": "Part number",
+      "domain": "Domain",
+      "uds": "UDS",
+      "dtc": "DTCs"
+    },
+    "ecuNotListed": "not listed",
+    "ecuYes": "yes",
+    "ecuNo": "no",
+    "flowSend": "Send request",
+    "flowSending": "Tracing...",
+    "flowRequest": "Request",
+    "flowResponse": "Response",
+    "flowReplay": "Replay trace",
+    "didCopy": "Copy identifier",
+    "liveLinks": {
+      "network": {
+        "title": "Network Explorer",
+        "body": "Inspect the 49-module CMA bus topology, gateways and pinouts interactively."
+      },
+      "battery": {
+        "title": "Battery Health View",
+        "body": "Explore SOH, cell-group spread and thermal readouts in the live instrument."
+      },
+      "dtc": {
+        "title": "DTC Explorer",
+        "body": "Inspect fault code status bytes, freeze frames and clearing rules."
+      },
+      "inspect": {
+        "title": "Inspection Simulator",
+        "body": "Walk through a scored pre-purchase inspection report with live evidence."
+      },
+      "sandbox": {
+        "title": "Diagnostic Workbench",
+        "body": "Try Hanterill modules, live telemetry and sweeps directly in the browser."
+      },
+      "vehicles": {
+        "title": "Vehicle Compatibility",
+        "body": "Check platform coverage, status labels and VIN lookup."
+      },
+      "adapters": {
+        "title": "Adapter Configurator",
+        "body": "Match your computer and vehicle to the right ENET cable and Ethernet interface."
+      }
+    },
+    "checklistReady": "{done} / {total} ready",
+    "checklistAllReady": "Ready",
+    "checklistReset": "Reset"
   },
   "views": {
     "vehicle": "Vehicle",
@@ -1618,7 +1783,7 @@
     "systemTelemetryTitle": "Beyond the battery.",
     "systemTelemetryLead": "Each subsystem with a read path gets its own page: climate, drive units, charging, power, TCAM, steering, service schedule, GPS and the vehicle option map.",
     "vehiclesEyebrow": "Vehicles",
-    "vehiclesTitle": "CMA tested. SPA partially supported. SEA1 catalogued.",
+    "vehiclesTitle": "CMA tested. SPA partly. SEA1 in progress.",
     "vehiclesLead": "Select a platform and a vehicle to see which functions are verified. Each status label reflects what has been checked on that car, not the platform it is built on.",
     "downloadEyebrow": "Download",
     "downloadTitle": "Download Hanterill.",
@@ -1657,7 +1822,125 @@
   "network": {
     "loading": "Loading the network explorer…",
     "disclaimer": "Independent enthusiast documentation of the CMA electrical architecture. Not affiliated with or endorsed by any vehicle manufacturer.",
-    "source": "View source on GitHub"
+    "source": "View source on GitHub",
+    "breadcrumb": "Breadcrumb",
+    "crumbName": "CMA network",
+    "datasetSummary": "Dataset summary",
+    "statUnits": "Units",
+    "statLinks": "Links",
+    "statRails": "Bus rails",
+    "statPins": "Pins",
+    "statFrames": "Frames",
+    "toolbarAria": "Network explorer controls",
+    "toggleFilters": "Toggle layers and domains",
+    "viewSwitchAria": "Workbench view",
+    "viewSchematic": "Schematic",
+    "viewIndex": "Index",
+    "viewBuses": "Buses",
+    "searchButton": "Search units, pins, rails…",
+    "searchAria": "Search units, bus rails and pins",
+    "searchPlaceholder": "Search units, bus rails or pin-outs…",
+    "searchEmpty": "No matching unit, bus rail or pin.",
+    "busRailsHeading": "Bus rails",
+    "pinoutsHeading": "Pin-outs",
+    "tracePath": "Trace path",
+    "tracePathTitle": "Trace shortest bus path between two units",
+    "peripherals": "Peripherals",
+    "peripheralsTitle": "Show or hide peripheral sensors, switches and actuators",
+    "copyLink": "Copy share link",
+    "exportPng": "Export schematic as PNG",
+    "shortcutsTitle": "Keyboard shortcuts",
+    "toggleInspector": "Toggle inspector",
+    "layersRailAria": "Bus layers and domains",
+    "wireCoding": "Wire coding",
+    "modeMono": "Monochrome",
+    "modeProto": "Protocol",
+    "networks": "Networks",
+    "reset": "Reset",
+    "domains": "Domains",
+    "expandAll": "Expand all",
+    "expand": "Expand",
+    "collapse": "Collapse",
+    "legendDocumented": "Pin-out documented ({count} units)",
+    "legendHv": "400 V high-voltage boundary",
+    "legendLines": "Solid line = documented pin-out · dashed = inferred from block diagram.",
+    "tracingTag": "Tracing",
+    "tracePickDest": "click a destination unit (Esc to cancel)",
+    "clearTrace": "Clear trace",
+    "hopSingular": "hop",
+    "hopPlural": "hops",
+    "shortcutSearch": "Search units, bus rails and pin rows",
+    "shortcutHop": "Hop to the nearest unit",
+    "shortcutFit": "Fit the whole schematic",
+    "shortcutEsc": "Close selection or cancel trace",
+    "shortcutHelp": "Toggle this overlay",
+    "shortcutsFootnote": "Click a domain title to collapse it · click a bus rail for its drops and frames · click a pin row to highlight its partner.",
+    "filterUnitsPlaceholder": "Filter {count} units by reference, name or domain…",
+    "filterUnitsAria": "Filter units by reference, name or domain",
+    "unitsLabel": "units",
+    "linksLabel": "links",
+    "documentedPinout": "Documented pin-out",
+    "noUnitsMatch": "No units match “{query}”.",
+    "filterBusesPlaceholder": "Filter 12 bus rails or 170 CAN/LIN frame IDs…",
+    "railsLabel": "rails",
+    "framesLabel": "frames",
+    "inspectRail": "Inspect rail",
+    "dropsLabel": "drops",
+    "decodedFrames": "decoded frames",
+    "noBusesMatch": "No bus rails or frames match “{query}”.",
+    "inspectorTitle": "Inspector",
+    "architectureTitle": "CMA architecture",
+    "inspectorEmpty": "Select any control unit or bus rail to inspect its gateway path, connector pin-out, wire colours, or reverse-engineered CAN and LIN frames.",
+    "keyUnits": "Key control units",
+    "primaryRails": "Primary bus rails",
+    "busRailLabel": "Bus rail",
+    "back": "Back",
+    "close": "Close",
+    "centerUnit": "Center",
+    "gatewayPath": "Gateway path (DoIP → CEM)",
+    "openEcuDocs": "Open ECU reference docs",
+    "kvReference": "Reference",
+    "kvLinks": "Links",
+    "connectionsLabel": "connections",
+    "kvPartNumber": "Part number",
+    "kvLocation": "Location",
+    "inspectorTabsAria": "Unit inspection tabs",
+    "tabPinout": "Pin-out",
+    "tabConnected": "Connected",
+    "tabBusMix": "Bus mix",
+    "inferredHeading": "Inferred connections",
+    "inferredBody": "Pin-out detail for this unit has not been documented yet. Shown connections come from partner modules and the block diagram.",
+    "filterPinsPlaceholder": "Filter pins, nets, targets…",
+    "colTarget": "Target",
+    "colNet": "Net",
+    "colPin": "Pin",
+    "colWire": "Wire",
+    "highlightPartnerTitle": "Highlight this connection on the schematic",
+    "traceNetTitle": "Inspect bus segment {net}",
+    "filterMessagesPlaceholder": "Filter frame IDs or descriptions…",
+    "colDescription": "Description",
+    "busSpec": "Bus specification",
+    "kvProtocol": "Protocol",
+    "kvDrops": "Drops",
+    "kvSpeed": "Bit rate",
+    "kvWires": "Wire H / L",
+    "kvFrames": "Decoded frames",
+    "connectedUnits": "Connected units",
+    "messageDb": "Message database",
+    "dom_driver": "Driver controls & steering",
+    "dom_media": "Displays & infotainment",
+    "dom_connect": "Connectivity & diagnostics",
+    "dom_core": "Core computers",
+    "dom_adas": "ADAS & safety",
+    "dom_drive": "Drivetrain & high voltage",
+    "dom_chassis": "Chassis & braking",
+    "dom_power": "Power distribution",
+    "dom_body": "Body & comfort",
+    "dom_peripheral": "Peripherals: sensors · switches · actuators",
+    "expandDomain": "Expand domain",
+    "collapseDomain": "Collapse domain",
+    "inferredEdge": "Inferred from block diagram (dashed)",
+    "pinsPrefix": "Pins"
   },
   "caseStudy": {
     "title": "One car, one complaint, start to finish.",
@@ -1803,5 +2086,1101 @@
     "features": "All features",
     "caseStudy": "One session, start to finish",
     "network": "The CMA network, mapped"
+  },
+  "sampleSession": {
+    "titleIdle": "No car connected",
+    "freshIdle": "Sample session · nothing read yet",
+    "freshRunning": "Reading · {step}",
+    "freshDone": "Checked just now · {answered} of {total} modules answered",
+    "steps": {
+      "find": "Find the car",
+      "routing": "Open routing",
+      "session": "Start session",
+      "battery": "Read battery",
+      "faults": "Read faults"
+    },
+    "stepsLabel": "Connection progress",
+    "stepDone": "done",
+    "stepLive": "in progress",
+    "figSoh": "Battery health",
+    "figVoltage": "Pack voltage",
+    "notRead": "{label}, not read yet",
+    "reading": "{label}, reading",
+    "kvModules": "Modules answered",
+    "kvSpread": "Cell spread",
+    "kvTemp": "Pack temperature",
+    "kvFaults": "Faults reported",
+    "connect": "Connect the sample car",
+    "readAgain": "Read again",
+    "waiting": "Waiting for the car",
+    "disconnect": "Disconnect",
+    "note": "Sample session · sample data, not a vehicle reading",
+    "computer": "Computer",
+    "cable": "ENET cable",
+    "port": "Vehicle port",
+    "sessionOpen": "Session open",
+    "linkIdle": "Not connected",
+    "linkLive": "Connecting",
+    "linkUp": "Connected",
+    "noCar": "No car",
+    "carSample": "{model} · sample",
+    "cellGroups": "cell groups measured on the reference pack",
+    "rigAria": "A computer on the left and the car's OBD-II port on the right, joined by a loose ENET cable. Drag the plug into the port to start a sample session.",
+    "rigHint": "Drag the plug into the port. Throw it, it has weight.",
+    "rigHintBusy": "Pull the plug out at any time to see a lost link.",
+    "rigHintAuto": "Running the sample on its own. Pull the plug out to stop it.",
+    "plugIn": "Plug in the cable",
+    "unplug": "Unplug the cable",
+    "dragHere": "Drag the plug here",
+    "portLabel": "Car · OBD-II port, under the dash",
+    "computerLabel": "Computer · Ethernet",
+    "ethernetPins": "Ethernet on pins 3, 11, 12 and 13",
+    "pins": {
+      "3": "Ethernet RX+",
+      "4": "Chassis ground",
+      "5": "Signal ground",
+      "6": "CAN high",
+      "8": "Wake-up",
+      "11": "Ethernet RX−",
+      "12": "Ethernet TX+",
+      "13": "Ethernet TX−",
+      "14": "CAN low",
+      "16": "Battery +12 V"
+    },
+    "titleLost": "Read interrupted",
+    "freshLostDuring": "Sample session · the cable came out",
+    "freshLostAfter": "Last known readings · connection lost after {time}",
+    "noticeLostTag": "Link lost",
+    "noticeLostDuring": "Lost during “{step}”. Check the cable is pushed in at both ends, then try again.",
+    "noticeLostAfter": "These are the last values the car sent. Plug the cable back in to read again.",
+    "linkLost": "Link lost",
+    "statusSample": "Sample data",
+    "statusWrites": "Writes ask first"
+  },
+  "batteryPage": {
+    "crumbFeatures": "Features",
+    "crumbLabel": "Breadcrumb",
+    "sampleNote": "Sample data from the site's reference Polestar 2. Not a reading from a car.",
+    "sohLabel": "State of health",
+    "car": "{model} · {year} · {odometer}",
+    "good": "Good",
+    "reportedBy": "Reported by the battery controller",
+    "levelLabel": "Detail level",
+    "levels": {
+      "simple": "Simple",
+      "detailed": "Detailed",
+      "engineering": "Engineering"
+    },
+    "rows": {
+      "soc": "State of charge",
+      "condition": "Condition",
+      "packVoltage": "Pack voltage",
+      "packCurrent": "Pack current",
+      "cellDelta": "Cell delta",
+      "capacity": "Usable capacity",
+      "capacityValue": "{now} of {ref} kWh",
+      "temp": "Pack temperature",
+      "tempValue": "{min} to {max} °C",
+      "module": "Control module",
+      "transport": "Transport",
+      "protocol": "Protocol",
+      "service": "Service",
+      "serviceValue": "Read by identifier"
+    },
+    "engNote": "Identifiers are representative of the CMA battery. The exact identifiers are in the <docs>ECU reference</docs>.",
+    "provTitle": "How this value is read",
+    "prov": [
+      {
+        "k": "Reported by",
+        "t": "Battery management system",
+        "d": ""
+      },
+      {
+        "k": "Read via",
+        "t": "UDS over DoIP",
+        "d": "Extended diagnostic session, read by identifier"
+      },
+      {
+        "k": "Decoded against",
+        "t": "CMA battery map",
+        "d": "Not scaled from one field"
+      },
+      {
+        "k": "Refresh",
+        "t": "On demand",
+        "d": "Polled while the view is open"
+      }
+    ],
+    "provNote": "Where supported, Hanterill also reads learned cell capacity and compares it with the reference for your battery, to show capacity loss.",
+    "readsTitle": "What Hanterill reads.",
+    "readsLead": "Seven readings from one battery controller. Each one is shown further down this page with the sample data.",
+    "reads": [
+      {
+        "t": "State of health and state of charge",
+        "to": "top"
+      },
+      {
+        "t": "Pack voltage and pack current",
+        "to": "top"
+      },
+      {
+        "t": "Every cell-group potential on the active pack layout: 108 on CMA, 27 modules of 4",
+        "to": "map"
+      },
+      {
+        "t": "Minimum, maximum and delta across cell groups",
+        "to": "map"
+      },
+      {
+        "t": "Pack and module temperatures, as a thermal grid",
+        "to": "temp"
+      },
+      {
+        "t": "Learned cell capacity against the battery's reference, where available",
+        "to": "capacity"
+      },
+      {
+        "t": "Cross-signal checks: pack voltage against the cell sum, reported power against calculated",
+        "to": "checks"
+      }
+    ],
+    "readsTo": {
+      "top": "Above ↑",
+      "map": "Cell map ↓",
+      "temp": "Temperature ↓",
+      "capacity": "Capacity ↓",
+      "checks": "Checks ↓"
+    },
+    "mapTitle": "Every cell group in the pack.",
+    "mapLead": "27 modules, four cell groups each. Point at one to compare it with the pack. An imbalanced module stands out in the deviation view.",
+    "viewLabel": "Map view",
+    "views": {
+      "volt": "Voltage",
+      "dev": "Deviation",
+      "temp": "Temperature"
+    },
+    "mapHint": "Arrow keys move between cell groups",
+    "mapAria": "Battery cell-group potentials, 27 modules by 4 groups",
+    "cellAria": "Module {module}, group {group}, {volts} volts",
+    "cellLive": "Module {module}, group {group}, {volts} volts, {mv} millivolts {dir} the pack mean",
+    "above": "above",
+    "below": "below",
+    "selLabel": "Module {module}, group {group}",
+    "fromMean": "from pack mean",
+    "moduleTemp": "module temperature",
+    "groupByGroup": "This module, group by group",
+    "packMean": "Pack mean",
+    "lowest": "Lowest",
+    "highest": "Highest",
+    "spread": "Spread",
+    "atModule": "{volts} V · module {module}",
+    "within": "within 2 mV",
+    "drift": "2 to 4 mV",
+    "over": "over 4 mV",
+    "onePerModule": "One temperature per module",
+    "capTitle": "Capacity, and readings that must agree.",
+    "capLead": "A number that disagrees with related readings is easier to spot when Hanterill puts them side by side.",
+    "capH": "Learned capacity against the reference",
+    "capP": "Where the car reports it, learned cell capacity is compared with the reference for your battery. The gap is the capacity it has lost.",
+    "capNow": "usable now",
+    "capRef": "reference",
+    "capAria": "{now} of {ref} kWh usable",
+    "checksH": "Cross-signal checks",
+    "shouldMatch": "should match",
+    "checks": [
+      {
+        "a": "Pack voltage, as reported",
+        "b": "Sum of the 108 cell groups",
+        "p": "If they drift apart, one of the readings is wrong, or a group is not being read."
+      },
+      {
+        "a": "Power, as reported",
+        "b": "Voltage × current",
+        "p": "Catches a scaling or sign error before it reaches a verdict."
+      }
+    ],
+    "layoutsTitle": "One pack is not every pack.",
+    "layoutsLead": "Battery layouts differ between models. Hanterill picks the matching layout, so an expected gap is not mistaken for a missing cell group. CMA has the most real-car checking; the others still need testing on more cars, and SEA1 work is in progress.",
+    "cellGroups": "cell groups",
+    "layouts": [
+      {
+        "who": "Polestar 2, XC40, C40",
+        "how": "Under-floor, 27 modules of 4"
+      },
+      {
+        "who": "Polestar 2 standard range",
+        "how": "LFP, single-motor cars from 2024"
+      },
+      {
+        "who": "XC60, S60, V60, S90, V90, XC90 · Lynk & Co",
+        "how": "Centre-tunnel hybrid pack, or 102 on extended range"
+      },
+      {
+        "who": "EX30",
+        "how": "LFP pack"
+      },
+      {
+        "who": "EX30",
+        "how": "NMC pack"
+      },
+      {
+        "who": "Polestar 4",
+        "how": "100 kWh under-floor pack"
+      }
+    ],
+    "status": {
+      "supported": "Supported",
+      "testing": "Testing",
+      "progress": "In progress"
+    },
+    "shotsTitle": "In the app.",
+    "shotsLead": "The same readings as Hanterill shows them. Choose Engineering in the app for more detail about the controller and each reading.",
+    "docsLink": "How state of health is read, in the docs",
+    "title": "The percentage, and the numbers behind it.",
+    "lede": "Hanterill reads the high-voltage battery data the car reports: state of health and charge, pack voltage, every cell group, the spread between them, and the temperatures.",
+    "shotsOpen": "{title}, open full size"
+  },
+  "featureNav": {
+    "next": "Next feature",
+    "all": "All features",
+    "docs": "Docs",
+    "crumbLabel": "Breadcrumb",
+    "crumbFeatures": "Features",
+    "first": "Back to the first feature",
+    "openShot": "{title}, open full size",
+    "screensTitle": "In the app.",
+    "screensLead": "Captures of this feature from the reference car."
+  },
+  "landing": {
+    "hero": {
+      "title": "Read your Volvo or Polestar directly.",
+      "lede": "Plug a supported car into your computer with an ENET cable, then read its battery, fault codes and live measurements. The session stays on your machine.",
+      "download": "Download Hanterill",
+      "check": "Check your vehicle",
+      "meta": [
+        "Windows, macOS, Linux",
+        "Local only, no telemetry",
+        "Free for private use"
+      ]
+    },
+    "bench": {
+      "readingTitle": "Reading the car",
+      "freshAsking": "Sample session · asking the gateway",
+      "freshStep": "Sample session · {step}",
+      "doneTitle": "{model}, sample",
+      "sohRead": "Battery health, reported by the car",
+      "voltRead": "Pack voltage",
+      "kvFaults": "Faults reported",
+      "kvFaultModules": "Modules with faults",
+      "kvModules": "Modules answered",
+      "kvSpread": "Cell spread",
+      "ofTotal": "{n} of {total}",
+      "noticeTag": "Check",
+      "noticeDone": "{faults} faults in {modules} modules: {stored} stored, {pending} pending, {historical} historical. Nothing active.",
+      "simulated": "Simulated session · sample data, not a vehicle reading.",
+      "carSample": "Sample car · CMA"
+    },
+    "hardware": {
+      "title": "A passive cable is all the hardware you need.",
+      "lede": "An ENET cable and any wired Ethernet interface reach a supported car. No dongle, no driver, nothing in between.",
+      "chain": [
+        {
+          "n": "Car",
+          "l": "OBD-II port",
+          "items": [
+            "Diagnostic gateway",
+            "DoIP, port 13400"
+          ]
+        },
+        {
+          "n": "ENET cable",
+          "l": "OBD-II to RJ45",
+          "items": [
+            "No electronics",
+            "No driver"
+          ]
+        },
+        {
+          "n": "Computer",
+          "l": "Ethernet interface",
+          "items": [
+            "Built-in or USB-C adapter",
+            "Windows, macOS, Linux"
+          ]
+        },
+        {
+          "n": "Hanterill",
+          "l": "Runs locally",
+          "items": [
+            "Speaks DoIP and UDS",
+            "Writes to your disk only"
+          ]
+        }
+      ],
+      "works": "Works",
+      "worksList": [
+        "A passive ENET cable: OBD-II on one end, RJ45 on the other.",
+        "The built-in Ethernet port on a laptop.",
+        "A USB-C or Thunderbolt Ethernet adapter.",
+        "A USB-A adapter with an ASIX AX88179 or Realtek RTL8153 chipset."
+      ],
+      "notWorks": "Does not work",
+      "notWorksList": [
+        "ELM327 and other OBD-II dongles. They speak serial, not DoIP.",
+        "J2534 pass-through interfaces.",
+        "Any adapter that shows up as a serial port.",
+        "A router or switch between the laptop and the car."
+      ]
+    },
+    "battery": {
+      "title": "Every cell group in the pack, measured.",
+      "lede": "27 modules, four cell groups each. Move across the map to feel the pack, press to send a read through it, or use the arrow keys to step from cell to cell.",
+      "viewLabel": "Map view",
+      "volt": "Voltage",
+      "dev": "Deviation",
+      "mapAria": "Battery cell groups, 27 modules by 4 groups. Arrow keys move between cells.",
+      "cellAria": "Module {module}, group {group}, {volts} volts",
+      "cellLive": "Module {module}, group {group}, {volts} volts, {mv} millivolts {dir} pack mean",
+      "above": "above",
+      "below": "below",
+      "select": "Select a cell group",
+      "selLabel": "Module {module}, group {group}",
+      "fromMean": "From pack mean",
+      "mean": "Pack mean",
+      "spread": "Spread",
+      "lowest": "Lowest",
+      "highest": "Highest",
+      "temp": "Pack temperature",
+      "atModule": "{volts} V · module {module}",
+      "within": "within 2 mV",
+      "drift": "2 to 4 mV",
+      "over": "over 4 mV",
+      "note": "Lowest and highest are outlined. Sample data, not a vehicle reading. On a supported CMA car these come from the battery management system over UDS.",
+      "more": "Everything Hanterill reads from the battery →"
+    },
+    "screens": {
+      "title": "The app, reading a real car.",
+      "lede": "Drag, flick or swipe sideways through the screens, or use the arrow keys. Select one to see it full size, then click it to read the fine print.",
+      "aria": "App screens",
+      "slide": "{n} of {total}: {title}",
+      "view": "{title}, view full size",
+      "alt": "{title} screen in Hanterill",
+      "prev": "Previous screen",
+      "next": "Next screen",
+      "count": "{n} of {total}",
+      "captured": "Captured from Hanterill v0.3.2 (Spec Grammar) in mock mode with recorded sample data.",
+      "lbAria": "Screen, full size",
+      "lbHint": "Click to zoom. Arrow keys for other screens. Esc or drag down to close.",
+      "close": "Close",
+      "goTo": "Show {title}",
+      "lbHintZoomed": "Drag to look around. Click to zoom out."
+    },
+    "vehicles": {
+      "title": "CMA tested. SPA partly. SEA1 in progress.",
+      "lede": "Reaching a car is not the same as supporting it. Each status says what has been checked on a real car.",
+      "filterLabel": "Filter vehicles",
+      "filters": {
+        "all": "All",
+        "tested": "Tested",
+        "progress": "In progress",
+        "exploring": "Exploring"
+      },
+      "rows": [
+        {
+          "g": "tested",
+          "p": "CMA",
+          "m": "Polestar 2, XC40 and EX40, C40 and EC40",
+          "d": "Battery, faults, module identification and live data are exercised regularly.",
+          "s": "ok"
+        },
+        {
+          "g": "tested",
+          "p": "CMA",
+          "m": "Combustion and hybrid XC40",
+          "d": "Read through the engine reference lane. Some functions are not covered yet.",
+          "s": "part"
+        },
+        {
+          "g": "tested",
+          "p": "SPA",
+          "m": "XC90, XC60, S90, V90, V60",
+          "d": "Connection, module inventory and fault scans checked on a live V90 T6. Hybrid battery reads need more cars.",
+          "s": "part"
+        },
+        {
+          "g": "progress",
+          "p": "SEA1",
+          "m": "Polestar 4, Zeekr 001",
+          "d": "Work is happening on these two cars now. Gateway connection verified on a Zeekr 001; readings are incomplete. The EX30 is in testing.",
+          "s": "prog"
+        },
+        {
+          "g": "exploring",
+          "p": "SPA2",
+          "m": "EX90, Polestar 3",
+          "d": "Different gateway and security model. Not usable for diagnostics yet.",
+          "s": "none"
+        }
+      ],
+      "status": {
+        "ok": "Supported",
+        "part": "Partial",
+        "prog": "In progress",
+        "none": "Research"
+      },
+      "note": "Compatibility is not a claim of manufacturer support.",
+      "noteLink": "Check your car, function by function"
+    },
+    "safety": {
+      "title": "Read by default. Writes ask first.",
+      "lede": "Ordinary checks only read the car. Clearing codes, resetting a module and running a service routine each need their own confirmation.",
+      "readsH": "Reads only",
+      "reads": [
+        [
+          "Battery data",
+          "Read"
+        ],
+        [
+          "Fault codes",
+          "Read"
+        ],
+        [
+          "Module identification",
+          "Read"
+        ],
+        [
+          "Live measurements",
+          "Read"
+        ],
+        [
+          "Inspection report and export",
+          "Local file"
+        ]
+      ],
+      "writesH": "Changes the car",
+      "writes": [
+        "Clear stored faults",
+        "Service routines",
+        "Adaptations",
+        "Write by identifier",
+        "Module reset"
+      ],
+      "asks": "Asks first",
+      "tryH": "Clear stored faults",
+      "tryP": "Try the confirmation here. This writes to the car in the real app, so it asks first and you hold to confirm.",
+      "clear": "Clear stored faults…",
+      "waiting": "Waiting for your confirmation",
+      "checkTag": "Check",
+      "checkText": "Clears stored codes in every module that answered. Active faults come back if the cause is still there.",
+      "hold": "Hold to clear",
+      "keep": "Keep holding",
+      "cleared": "Cleared",
+      "cancel": "Cancel",
+      "result": "Cleared in this sample. Nothing was sent to a car. In the app, the faults list reads again right after.",
+      "hvTag": "High voltage",
+      "hvText": "Reading data over a cable does not make an electric car safe to work on. Follow the maker's service procedures."
+    },
+    "privacy": {
+      "title": "Your car's data stays with you.",
+      "lede": "Hanterill talks to the car and writes to your disk. The VIN is kept out of logs and exports that do not need it.",
+      "car": "Car",
+      "computer": "Your computer",
+      "absent": [
+        "Cloud backend",
+        "Account",
+        "Analytics",
+        "Telemetry",
+        "Data upload"
+      ],
+      "none": "None"
+    },
+    "download": {
+      "title": "Works on macOS, Windows and Linux.",
+      "lede": "One application, built natively for each platform. No download starts on its own.",
+      "detected": "Matches this machine",
+      "noRelease": "Every release is on GitHub",
+      "note": "Free for private use. Version {version}, with every release on GitHub.",
+      "noteNoVersion": "Free for private use, with every release on GitHub."
+    },
+    "faq": {
+      "title": "Questions people ask",
+      "items": [
+        {
+          "q": "Do I need a special diagnostic tool or dongle?",
+          "a": "No. A passive ENET cable (OBD-II to RJ45) and any Ethernet interface on your computer are enough on supported cars. OBD dongles are not involved."
+        },
+        {
+          "q": "Does Hanterill send any data anywhere?",
+          "a": "No. It talks only to the car and writes results to your disk. There is no account, backend, analytics or telemetry."
+        },
+        {
+          "q": "Can Hanterill damage my car?",
+          "a": "Ordinary scans only read. A service action can move a part or change a setting, so each one asks you to confirm separately. Follow the car's service instructions, especially around high voltage."
+        },
+        {
+          "q": "Is this an official Volvo or Polestar tool?",
+          "a": "No. Hanterill is independent and not affiliated with, maintained by or authorised by Volvo Cars, Polestar or Geely."
+        },
+        {
+          "q": "Can I use it without a car?",
+          "a": "No. Released builds talk to real cars only. The examples on this site use fixed sample data."
+        }
+      ]
+    },
+    "proof": {
+      "eyebrow": "ISO 13400 · ISO 14229 · LIVE PROTOCOL",
+      "title": "Direct DoIP, zero black boxes.",
+      "lede": "Every reading traces back to a real ECU address and UDS service identifier. Inspect the wire exchange or launch the full browser workbench.",
+      "ctaWorkbench": "Launch Web Workbench",
+      "ctaInspect": "Pre-purchase inspection",
+      "cards": [
+        {
+          "tag": "01 · WORKBENCH",
+          "h": "Try the desktop instrument in your browser",
+          "p": "Switch between Polestar 2, Volvo XC40 and Zeekr 001 sample sessions. Inspect the physical 27-module pack, scan stored faults and toggle raw UDS frames before downloading.",
+          "link": "Open Web Workbench",
+          "href": "/sandbox"
+        },
+        {
+          "tag": "02 · USED-EV INSPECTION",
+          "h": "Ten-minute pre-purchase battery check",
+          "p": "Compare a healthy 11 mV pack against a weak module at 68 mV spread, verify DC fast-charge ratio and 12 V sleep draw, and export a local signed report.",
+          "link": "Explore inspection guide",
+          "href": "/inspect"
+        },
+        {
+          "tag": "03 · VEHICLE ARCHITECTURE",
+          "h": "49-ECU CMA Network Explorer",
+          "p": "Trace any module signal path from the OBD-II port through the CEM gateway across Ethernet, CAN, FlexRay and LIN with 622 documented pins.",
+          "link": "Open Network Explorer",
+          "href": "/network"
+        }
+      ]
+    }
+  },
+  "featurePages": {
+    "systems": {
+      "readoutsTitle": "Nine readouts, one per system.",
+      "readoutsLead": "Each opens on its own and shows which readings the car returned, and which it did not.",
+      "rulesTitle": "How the readings stay honest.",
+      "docs": "System telemetry, in the docs"
+    },
+    "reports": {
+      "domainsLead": "One grade, built from four domains. Open any finding to see the readings it used.",
+      "howTitle": "How a report is put together.",
+      "docs": "How the report is assessed, in the docs"
+    },
+    "sessions": {
+      "howTitle": "Every session is kept.",
+      "diffsTitle": "Four ways to compare two sessions.",
+      "diffsLead": "Pick two saved sessions of the same car. Gaps stay gaps; nothing missing is shown as zero.",
+      "before": "Before repair",
+      "after": "After repair",
+      "faults": "fault codes",
+      "sample": "Sample sessions, not a reading from a car.",
+      "docs": "Sessions and evidence, in the docs"
+    },
+    "service": {
+      "routinesTitle": "What it can change.",
+      "routinesLead": "Six routines, each behind a confirmation. Which ones appear depends on the car and the installed version.",
+      "tryTitle": "Try the confirmation.",
+      "tryLead": "This is the sample flow from the homepage. Nothing here talks to a car.",
+      "notesTitle": "Clearing and availability.",
+      "docs": "Service functions, in the docs"
+    },
+    "walkthrough": {
+      "indexTitle": "Eight features, each with its own page.",
+      "indexLead": "Every page has a working sample instrument, the readings it covers, and captures from the app.",
+      "open": "Open"
+    }
+  },
+  "inspectPage": {
+    "title": "Pre-purchase inspection",
+    "lede": "Check a used Volvo or Polestar EV in ten minutes with a laptop and an ENET cable. Compare a healthy sample report against one that needs follow-up.",
+    "tagline": [
+      "Sample data, not a live vehicle reading",
+      "Read-only session",
+      "No account or cloud upload"
+    ],
+    "toggleLabel": "Sample pack state",
+    "healthy": "Healthy sample",
+    "degraded": "Needs investigation",
+    "framesShow": "Show UDS frames",
+    "framesHide": "Hide UDS frames",
+    "framesNote": "Sample DoIP / UDS ReadDataByIdentifier (0x22) exchange for BECM (0x7E4).",
+    "verdictLabel": "Inspection outcome",
+    "verdictPass": "Pass · within normal spread",
+    "verdictWarn": "Investigate · cell spread and sleep draw elevated",
+    "sohLabel": "State of health (BECM)",
+    "spreadLabel": "Cell group spread",
+    "dcLabel": "DC fast-charge share",
+    "sleepLabel": "12 V sleep draw",
+    "faultsLabel": "Stored faults",
+    "faultsZero": "0 active · 0 stored",
+    "faultsSome": "0 active · 2 stored (BECM, TCAM)",
+    "capacityLabel": "Estimated usable capacity",
+    "sampleFoot": "Sample data · 2023 Polestar 2 Long Range Dual Motor · Not a live vehicle reading",
+    "checksTitle": "What to verify before you buy",
+    "checksLead": "Six measurements that separate a healthy battery and electrical system from a costly surprise.",
+    "checks": [
+      {
+        "n": "Battery state of health and usable kWh",
+        "m": "BECM",
+        "d": "Compare the reported SoH percentage against estimated usable capacity to catch reset or inconsistent counters."
+      },
+      {
+        "n": "Cell-group voltage spread at rest",
+        "m": "108 groups",
+        "d": "A healthy pack sits within 10 to 25 mV at rest. A single low module group stands out immediately on the cell map."
+      },
+      {
+        "n": "DC fast-charge history",
+        "m": "BECM",
+        "d": "Check the share of DC rapid charging versus AC home charging alongside total energy throughput."
+      },
+      {
+        "n": "12 V battery level and sleep draw",
+        "m": "BMS",
+        "d": "Confirm the vehicle enters sleep below 25 mA instead of waking repeatedly on a stuck telematics or infotainment module."
+      },
+      {
+        "n": "Current and historical fault codes",
+        "m": "All ECUs",
+        "d": "Scan every responding module for active, pending and stored fault codes with freeze-frame mileage."
+      },
+      {
+        "n": "Signed local inspection report",
+        "m": "Export",
+        "d": "Export a timestamped local report with VIN, mileage and raw measurements to keep or share with the seller."
+      }
+    ],
+    "nextTitle": "Ready to run an inspection?",
+    "nextDownload": "Download Hanterill",
+    "nextBattery": "Battery health details",
+    "nextAdapters": "ENET cable setup"
+  },
+  "adaptersPage": {
+    "title": "Cable and adapter setup",
+    "lede": "Hanterill talks directly to the vehicle gateway over Ethernet (DoIP). Pick your laptop and platform to see the exact hardware and network setup.",
+    "tagline": [
+      "Standard BMW-style ENET cable",
+      "No Bluetooth or Wi-Fi dongles",
+      "Link-local 169.254.x.x"
+    ],
+    "osLabel": "Operating system",
+    "portLabel": "Laptop port",
+    "platformLabel": "Vehicle platform",
+    "portUsbc": "USB-C / Thunderbolt",
+    "portRj45": "Built-in Ethernet (RJ45)",
+    "chainTitle": "Your hardware path",
+    "specTitle": "Connection checklist",
+    "cableKey": "OBD-II cable",
+    "cableVal": "ENET (OBD-II to RJ45, Ethernet pins 3/11/12/13, 511 ohm activation resistor)",
+    "adapterKey": "Laptop adapter",
+    "adapterUsbc": "USB-C to Gigabit Ethernet adapter (ASIX or Realtek chipset)",
+    "adapterRj45": "None needed (plug RJ45 straight into the laptop)",
+    "ipKey": "IPv4 addressing",
+    "ipVal": "Automatic link-local (169.254.x.x / 255.255.0.0) · no static IP required",
+    "gatewayKey": "Target gateway",
+    "gatewayCma": "CMA gateway (CEM · DoIP UDP 13400 discovery, TCP 13400 diagnostics)",
+    "gatewaySpa": "SPA gateway (CEM · DoIP UDP 13400 discovery, partial support)",
+    "gatewaySea": "SEA1 direct gateway (DoIP · testing status)",
+    "osNoteTitle": "Operating system note",
+    "osNotes": {
+      "macos": "Allow Local Network access for Hanterill when macOS prompts on first launch. Leave the USB-C Ethernet interface on DHCP; macOS assigns a 169.254.x.x address automatically after a few seconds.",
+      "windows": "Allow Hanterill through Windows Defender Firewall on Private and Public networks for UDP/TCP port 13400. If VPN software is running, pause it so link-local discovery stays on the Ethernet adapter.",
+      "linux": "Set the Ethernet connection to Link-Local Only in NetworkManager (or configure ipv4.method link-local) so discovery packets reach the vehicle gateway without waiting for DHCP."
+    },
+    "notSupportedTitle": "Will not work",
+    "notSupportedBody": "ELM327, OBDLink, Carista and other Bluetooth or Wi-Fi CAN dongles cannot carry DoIP Ethernet frames. A wired ENET cable is required.",
+    "linkTroubleshoot": "Connection troubleshooting",
+    "linkDocs": "Hardware and adapters reference",
+    "linkVehicles": "Check vehicle support"
+  },
+  "sandboxPage": {
+    "title": "Diagnostic workbench",
+    "lede": "Explore how Hanterill reads vehicle identity, fault codes, battery health and live channels in Spec Grammar before downloading the desktop app.",
+    "tagline": [
+      "Sample data, not a live vehicle reading",
+      "Interactive browser preview",
+      "No car or cable needed"
+    ],
+    "vehicleLabel": "Sample vehicle",
+    "viewLabel": "Workbench view",
+    "views": {
+      "overview": "Overview",
+      "faults": "Fault scan",
+      "live": "Live data",
+      "safety": "Writes"
+    },
+    "framesShow": "Show UDS frames",
+    "framesHide": "Hide UDS frames",
+    "framesLabel": "Sample DoIP / UDS exchange",
+    "ecusAnswered": "Modules answered",
+    "primaryMetric": "Primary reading",
+    "statusLabel": "Session state",
+    "statusReady": "Connected · sample session",
+    "faultsEmpty": "0 active fault codes in this sample.",
+    "sampleFoot": "Sample data · Simulated DoIP/UDS session · Not a live vehicle reading",
+    "ctaDownload": "Download desktop app",
+    "ctaNetwork": "Open CMA Network Explorer"
+  },
+  "dtcPage": {
+    "title": "Fault code explorer",
+    "lede": "Look up common Volvo and Polestar diagnostic trouble codes by code, ECU or symptom. Plain-language meaning first, protocol code second.",
+    "tagline": [
+      "UDS service 0x19",
+      "Freeze-frame metadata",
+      "Sample reference catalogue"
+    ],
+    "searchLabel": "Filter by code, ECU or keyword",
+    "searchPlaceholder": "Search P0A80, BECM, 12 V, TCAM...",
+    "moduleLabel": "Filter by module",
+    "allModules": "All modules",
+    "count": "{n} codes shown",
+    "empty": "No matching fault codes in this reference set.",
+    "thCode": "Code",
+    "thModule": "Module",
+    "thMeaning": "Meaning",
+    "thSeverity": "Severity",
+    "thAction": "Hanterill",
+    "sevHigh": "High",
+    "sevMed": "Warning",
+    "sevLow": "Info",
+    "actReadFreeze": "Read + freeze-frame",
+    "actReadClear": "Read + ask to clear",
+    "docsLink": "Read DTC scanning guide"
+  },
+  "comparePage": {
+    "title": "Compare diagnostic tools",
+    "lede": "A factual ledger comparing Hanterill over wired ENET against generic Bluetooth OBD-II dongles and official workshop software.",
+    "tagline": [
+      "No marketing claims",
+      "Verified capabilities only",
+      "Free for private use"
+    ],
+    "thAxis": "Capability",
+    "thHanterill": "Hanterill (ENET)",
+    "thDongle": "Bluetooth OBD-II",
+    "thOem": "OEM VIDA",
+    "rows": [
+      [
+        "Transport",
+        "Direct DoIP Ethernet (ISO 13400)",
+        "CAN over ELM327 / Bluetooth",
+        "DoIP Ethernet / DiCE"
+      ],
+      [
+        "108-cell HV battery",
+        "Per-cell voltage + SoH + spread",
+        "Rarely exposed on CMA/SPA",
+        "Full workshop access"
+      ],
+      [
+        "ECU coverage",
+        "49 CMA modules catalogued",
+        "Powertrain / basic OBD only",
+        "Full OEM catalogue"
+      ],
+      [
+        "Privacy and network",
+        "100% local, zero cloud calls",
+        "Often app account + telemetry",
+        "Online OEM account required"
+      ],
+      [
+        "Operating systems",
+        "macOS, Windows, Linux",
+        "iOS / Android apps",
+        "Windows only"
+      ],
+      [
+        "Cost",
+        "Free for private use (CC BY-NC-ND 4.0)",
+        "App + adapter purchase",
+        "Paid workshop subscription"
+      ],
+      [
+        "Write boundaries",
+        "Read-only default, hold-to-confirm",
+        "Varies by app",
+        "Full programming & flashing"
+      ],
+      [
+        "Hardware needed",
+        "ENET cable (~$15)",
+        "Bluetooth / Wi-Fi dongle",
+        "VOE / ENET adapter"
+      ]
+    ],
+    "notesTitle": "When to choose each tool",
+    "notes": [
+      {
+        "h": "Choose Hanterill for inspection and ownership",
+        "p": "Ideal for checking battery health, 108-cell balance, 12 V sleep draw, fault codes and live telemetry locally without subscriptions."
+      },
+      {
+        "h": "Choose an OEM workshop for software updates",
+        "p": "Hanterill deliberately refuses ECU flashing, immobiliser coding and security-critical programming. Use an authorised workshop for factory software downloads."
+      }
+    ],
+    "linkVehicles": "Check vehicle support",
+    "linkDownload": "Download Hanterill"
+  },
+  "roadmapPage": {
+    "title": "Platform roadmap",
+    "lede": "Verified vehicle support grows from real ENET captures, never assumptions. Here is the honest status of every platform.",
+    "tagline": [
+      "Evidence-based status",
+      "No guessed percentages",
+      "Community captures welcome"
+    ],
+    "platformsTitle": "Platform status",
+    "platformsLead": "Platform compatibility over DoIP does not mean every module is verified. Each platform lists the actual vehicles tested.",
+    "testedPrefix": "Tested on:",
+    "notTested": "No verified test vehicle yet",
+    "contribTitle": "Help verify a new model",
+    "contribLead": "If you own a Volvo, Polestar or Zeekr on CMA, SPA, SEA1 or SPA2 and have an ENET cable, an anonymous read-only discovery capture helps expand verified support.",
+    "contribSteps": [
+      {
+        "n": "Connect with an ENET cable",
+        "m": "Step 01",
+        "d": "Run Hanterill in read-only mode on your vehicle to record responding ECU addresses and DIDs."
+      },
+      {
+        "n": "Export a redacted discovery bundle",
+        "m": "Step 02",
+        "d": "Use the built-in export with VIN redaction enabled so no personal identifier leaves your computer."
+      },
+      {
+        "n": "Share on GitHub Discussions",
+        "m": "Step 03",
+        "d": "Attach the model year, powertrain and redacted bundle to help verify module mapping."
+      }
+    ],
+    "linkVehicles": "Full vehicle compatibility matrix",
+    "linkAdapters": "ENET cable setup"
+  },
+  "diagPage": {
+    "title": "Every unit that answers, and what it remembers.",
+    "lede": "Hanterill finds the car through the cable, checks which control units answer, and reads their fault codes, identity, software versions and data.",
+    "tagline": "Simulated session on the site's reference Polestar 2. Fixed sample data, not a vehicle reading.",
+    "answering": "Control units answering",
+    "vehicle": "Polestar 2 · CMA",
+    "stage": {
+      "idle": "Idle",
+      "discovering": "Discovering vehicle",
+      "detected": "Vehicle detected",
+      "routing": "Activating diagnostic route",
+      "scanning": "Scanning control units",
+      "complete": "Scan complete"
+    },
+    "subIdle": "Press Start scan to run the sample session.",
+    "subRun": "Simulated, at a watchable speed.",
+    "subDone": "{answered} answered, {silent} not fitted and remembered for next time.",
+    "domains": {
+      "gateway": "Gateway",
+      "energy": "Energy",
+      "chassis": "Chassis",
+      "cabin": "Cabin"
+    },
+    "legAnswered": "Answered",
+    "legStored": "Stored fault",
+    "legPending": "Pending fault",
+    "legNf": "Not fitted, remembered",
+    "pointHint": "Point at a unit to see what it is.",
+    "notReached": "Not reached yet",
+    "notFitted": "Not fitted on this car, remembered",
+    "noFaults": "Answered, no faults",
+    "faultOn": "{state} fault {code}",
+    "refRow": "reference row",
+    "sAnswered": "Answered",
+    "sWith": "With faults",
+    "sFaults": "Faults",
+    "start": "Start scan",
+    "scanning": "Scanning…",
+    "again": "Scan again",
+    "resume": "Resume",
+    "pause": "Pause",
+    "paused": "Paused",
+    "howTitle": "How a scan runs",
+    "steps": {
+      "discovering": "A broadcast on the cable asks the gateway to announce itself.",
+      "detected": "The gateway answers with the car's identity and address.",
+      "routing": "A diagnostic connection is opened through the gateway.",
+      "scanning": "Each unit in the registry is asked whether it is present, and for its faults.",
+      "complete": "Units that are not fitted are remembered, so the next scan does not wait for them."
+    },
+    "silentNote": "The five silent units are the combustion and hybrid reference rows. On an electric car they stay quiet, and that is expected rather than a fault.",
+    "readsTitle": "What it reads.",
+    "readsLead": "Six views on the same connection. Each one starts from the units that answered the scan.",
+    "reads": [
+      "Discovery: which control units answer, and which are not fitted",
+      "Fault codes, opening on the ones that need attention",
+      "Snapshots the car saved when a fault was set",
+      "Changes between two scans, before and after a repair",
+      "Hardware and software versions for every responding unit",
+      "A chosen set of data values across units, with the DID scanner"
+    ],
+    "goAbove": "Above",
+    "goFaults": "Faults",
+    "goCompare": "Compare",
+    "goInventory": "Inventory",
+    "goDocs": "Docs",
+    "faultsTitle": "The list opens on what needs attention.",
+    "faultsLead": "A code is a clue about the system that noticed a problem. It does not, by itself, name the part to replace.",
+    "show": "Show",
+    "attn": "Needs attention",
+    "all": "All codes",
+    "noneAttn": "No codes need attention.",
+    "status": "Status",
+    "lastSeen": "Last observed",
+    "snapshot": "Snapshot",
+    "snapYes": "Available",
+    "snapNo": "None saved",
+    "unit": "Unit",
+    "snapHint": "A snapshot belongs to this code and this unit. Not every unit saves one, and they do not all record the same values.",
+    "faultDetails": {
+      "B1C15-13": "Seen once this drive cycle. Not yet matured to a confirmed fault.",
+      "U110B-87": "Cleared earlier and kept in the historical log."
+    },
+    "cmpTitle": "Before the repair, and after.",
+    "cmpLead": "Save a session before a repair and another afterward. The comparison shows which codes cleared, which remain and whether their status changed. Make sure both scans are from the same car.",
+    "compare": "Compare",
+    "beforeOnly": "Before only",
+    "beforeAfter": "Before and after",
+    "before": "Before",
+    "after": "After",
+    "beforeHead": "Before · saved session",
+    "afterHead": "After · saved session",
+    "change": "Change",
+    "codes": "{n} codes",
+    "changed": "Status changed",
+    "cleared": "Cleared",
+    "still": "Still there",
+    "notReported": "Not reported",
+    "cmpNote": "Illustration with the sample codes. A code missing from an incomplete scan is not proof the problem is gone.",
+    "invTitle": "The registry behind the scan.",
+    "invLead": "The CMA registry has {total} units, {dtc} of them able to report fault codes. The inventory lists the hardware and software versions each responding unit reports; compare two saved inventories to see what a workshop visit changed.",
+    "domain": "Domain",
+    "domCount": "{n} units · {dtc} report fault codes",
+    "thCode": "Code",
+    "thUnit": "Unit",
+    "thAddr": "Address",
+    "thDtc": "Fault codes",
+    "yes": "Yes",
+    "no": "No",
+    "reference": "reference",
+    "invNote": "Addresses are DoIP logical addresses from the registry. Rows marked reference come from vendor data and still need testing on more cars."
+  },
+  "vehiclePage": {
+    "title": "Will it work on my car?",
+    "lede": "Pick your car to see which functions have been checked on it. A label says what has been verified on that car, not just which platform it is built on.",
+    "yourCar": "Your car",
+    "cars": "{n} cars",
+    "carsOf": "{n} of {total} cars",
+    "placeholder": "Model, like XC40 or Polestar 2",
+    "clear": "Clear",
+    "make": "Make",
+    "all": "All",
+    "notListedQ": "Car not in the list?",
+    "notListedBtn": "See what that means",
+    "noMatch": "No car matches “{q}”. Check the spelling, or",
+    "showAll": "show all {n}",
+    "emptyBig": "Choose a car to see what Hanterill can read on it.",
+    "emptySteps": [
+      "Search, or pick a make",
+      "Select your model",
+      "Read what is verified, and what is not yet"
+    ],
+    "say": {
+      "supported": "Yes. Hanterill reads this car, and the readings have been checked on a real one.",
+      "partial": "Partly. Some functions are checked on this car, others are not yet.",
+      "testing": "Not yet for anything you rely on. The code is in the app, but it needs testing on more cars.",
+      "wip": "Not yet. Hanterill connects to this car and is being built out on it now. Readings are incomplete and change between releases.",
+      "research": "No. Hanterill is still working out how this car's network behaves.",
+      "planned": "Not yet. It is on the roadmap, with no implementation so far."
+    },
+    "notListedYet": "Not listed yet",
+    "functions": "Functions on this car",
+    "testedAgainst": "Tested against",
+    "beingWorked": "Being worked on",
+    "warnWipTag": "Work in progress",
+    "warnWip": "Readings are incomplete and can change between releases. Do not run a service routine on this car yet.",
+    "warnTestingTag": "Treat readings as provisional",
+    "warnTesting": "Check the label for each function before you rely on a result, and do not run a service routine that is not verified on this car.",
+    "warnResearchTag": "Not for diagnostics yet",
+    "warnResearch": "You may be able to connect and read the car's identity, but battery and fault results are not verified.",
+    "download": "Download Hanterill",
+    "gettingStarted": "Getting started",
+    "howVerified": "How cars get verified",
+    "offerCar": "Offer your car for testing",
+    "nlCar": "Not in the list",
+    "nlWord": "Not yet",
+    "nlSay": "Hanterill only talks to the platforms on this page. Older Volvos, other makes and cars without a diagnostic Ethernet connection are not supported, and the app will not find them.",
+    "nlNote": "If your car shares a platform with one listed here but is missing, it may still connect. It has not been checked, so treat every reading as unverified.",
+    "nlAsk": "Ask about your car",
+    "nlPlatforms": "See the platforms",
+    "platformOf": "{p} platform",
+    "pt": {
+      "BEV": "Electric",
+      "PHEV": "Plug-in hybrid"
+    },
+    "matrixTitle": "Every car, every function.",
+    "matrixLead": "The same data as the checker, side by side. Select a row to open it above. A dash means the function is not listed for that car yet.",
+    "car": "Car",
+    "status": "Status",
+    "openRow": "{car}, {status}. Open in the checker.",
+    "notListed": "Not listed",
+    "platformsTitle": "Four platforms, four different answers.",
+    "platformsLead": "Volvo, Polestar, Zeekr and Lynk & Co share platforms, so cars on the same one usually behave alike. Reaching a car is not the same as supporting it.",
+    "noCarYet": "No car yet",
+    "carsOnPage": "Cars on this page",
+    "serviceTitle": "Service modes and procedures.",
+    "serviceLead": "What the app can drive on a car, per service family. Reading is exercised on every supported car. Routines change the car, so each one asks first, and you run them at your own risk.",
+    "serviceGroups": {
+      "beta": "Available, each run asks first",
+      "unrecovered": "Read-outs only. The routine is not recovered",
+      "refused": "Refused on purpose"
+    },
+    "serviceWarnTag": "Before you run a routine",
+    "labelsTitle": "What the labels mean.",
+    "faqTitle": "Compatibility questions."
+  },
+  "contributorsPage": {
+    "title": "Contributors",
+    "lede": "Hanterill is built and verified through real vehicle sessions, documentation improvements, Swedish workshop terminology and GitHub contributions.",
+    "tagline": [
+      "Real vehicle evidence",
+      "Bilingual EN / SV docs",
+      "Community captures welcome"
+    ],
+    "countLabel": "GitHub contributors",
+    "maintainer": "Maintainer",
+    "contributor": "Contributor",
+    "commits": "{n} commits",
+    "profile": "GitHub profile",
+    "waysTitle": "Ways to contribute",
+    "waysLead": "You do not need app source access to improve Hanterill. Real vehicle captures and clear documentation move platform support forward fastest.",
+    "ways": [
+      {
+        "n": "Vehicle discovery captures",
+        "m": "ENET + DoIP",
+        "d": "Share a VIN-redacted read-only capture from a CMA, SPA, SEA1 or SPA2 vehicle to verify module addresses and DIDs."
+      },
+      {
+        "n": "Documentation & guides",
+        "m": "MDX · EN / SV",
+        "d": "Open a pull request on the website and docs repository to improve troubleshooting, hardware notes or Swedish workshop terms."
+      },
+      {
+        "n": "Bug reports & testing",
+        "m": "GitHub Issues",
+        "d": "Report connection edge cases, adapter chipsets or platform discrepancies with your OS and vehicle model year."
+      }
+    ],
+    "ctaRepo": "Open repository on GitHub",
+    "ctaRoadmap": "View platform roadmap",
+    "ctaProjects": "Other projects"
   }
 }

@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { LocalizedPageHeader } from "@/components/ui/PageHeader";
-import { Section, MoreLink } from "@/components/ui/layout";
-import { Prose } from "@/components/ui/Prose";
-import { site } from "@/lib/site";
+import { Hero, Ledger, MoreLinks, Notes, RedesignPage, Sec } from "@/components/redesign/Page";
+import { HoldConfirm } from "@/components/home/LandingControls";
+import { ScopedMessages } from "@/components/i18n/ScopedMessages";
+import { ContributorsSection } from "@/components/about/ContributorsSection";
+import { otherProjects, site } from "@/lib/site";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -16,42 +17,53 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("body.about");
+  const tp = await getTranslations("pages");
   return (
-    <>
-      <LocalizedPageHeader id="about" />
+    <RedesignPage>
+      <Hero title={tp("aboutTitle")} lede={tp("aboutLead")} solo />
 
-      <Section>
-        <Prose>
-          <h2>{t("hIndependence")}</h2>
-          <p>{t("pIndependence")}</p>
+      <Sec id="contract" title="Engineering contract">
+        <Ledger
+          rows={[
+            { n: "Read-only by default", m: "0 writes", d: "Connecting and scanning never alters vehicle configuration or clears memory without explicit confirmation." },
+            { n: "Hold-to-confirm write guard", m: "1.1 s hold", d: "Every service routine or fault clear requires a continuous 1.1-second hold; releasing early cancels immediately." },
+            { n: "100% local execution", m: "0 cloud", d: "Your VIN, battery measurements, and inspection reports stay strictly on your laptop disk." },
+            { n: "Free for private use", m: site.license.short, d: site.license.line },
+          ]}
+        />
+        <ScopedMessages namespaces={["landing.safety"]}>
+          <HoldConfirm />
+        </ScopedMessages>
+      </Sec>
 
-          <h2>{t("hLicense")}</h2>
-          <p>
-            {t.rich("pLicense", {
-              link: (chunks) => <Link href="/docs/license">{chunks}</Link>,
-            })}
-          </p>
+      <Sec id="contributors" title={t("hContrib")}>
+        <ContributorsSection />
+      </Sec>
 
-          <h2>{t("hWhy")}</h2>
-          <p>{t("pWhy")}</p>
-
-          <h2>{t("hFree")}</h2>
-          <p>{t("pFree")}</p>
-
-          <h2>{t("hHow")}</h2>
-          <p>{t("pHow")}</p>
-
-          <h2>{t("hContrib")}</h2>
-          <p>{t("pContrib")}</p>
-        </Prose>
-
-        <div className="mt-8 flex flex-wrap gap-6">
-          <MoreLink href={site.repoUrl} external>
-            {t("moreRepo")}
-          </MoreLink>
-          <MoreLink href="/docs/architecture">{t("moreArch")}</MoreLink>
-        </div>
-      </Section>
-    </>
+      <Sec id="project" title={t("hWhy")}>
+        <Notes
+          items={[
+            { h: t("hIndependence"), p: t("pIndependence") },
+            {
+              h: t("hLicense"),
+              p: t.rich("pLicense", {
+                link: (chunks) => <Link href="/docs/license">{chunks}</Link>,
+              }),
+            },
+            { h: t("hWhy"), p: t("pWhy") },
+            { h: t("hFree"), p: t("pFree") },
+            { h: t("hHow"), p: t("pHow") },
+            { h: t("hContrib"), p: t("pContrib") },
+          ]}
+        />
+        <MoreLinks
+          links={[
+            { href: site.repoUrl, label: t("moreRepo"), external: true },
+            { href: "/docs/architecture", label: t("moreArch") },
+            ...otherProjects.map((p) => ({ href: p.repoUrl, label: `${p.name} (${p.platform})`, external: true })),
+          ]}
+        />
+      </Sec>
+    </RedesignPage>
   );
 }

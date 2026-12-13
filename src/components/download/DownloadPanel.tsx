@@ -42,7 +42,7 @@ export function DownloadPanel({ release }: { release: Release | null }) {
   }, []);
 
   return (
-    <div className="rounded-sm border border-line bg-surface">
+    <div className="border border-line bg-surface">
       <div className="flex flex-col gap-1 border-b border-line px-5 py-4 sm:flex-row sm:items-baseline sm:justify-between">
         <span className="text-[15px] font-medium text-text-primary">{t("heading")}</span>
         <span className="font-mono text-[12px] text-text-muted">
@@ -72,7 +72,7 @@ export function DownloadPanel({ release }: { release: Release | null }) {
                 {p.label}
                 <span className="font-mono text-[12px] text-text-muted">{p.note}</span>
                 {isDetected ? (
-                  <span className="rounded-sm border border-accent/40 px-1.5 py-0.5 font-mono text-[length:var(--text-micro)] uppercase tracking-wider text-accent">
+                  <span className="border border-accent/40 px-1.5 py-0.5 text-[length:var(--text-micro)] text-accent">
                     {t("detected")}
                   </span>
                 ) : null}
@@ -97,7 +97,7 @@ export function DownloadPanel({ release }: { release: Release | null }) {
                               {archLabel ?? asset.name}
                             </span>
                             {likely ? (
-                              <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-status-ok">
+                              <span className=" text-[11px] text-status-ok">
                                 {t("forThisMachine")}
                               </span>
                             ) : null}
@@ -111,7 +111,7 @@ export function DownloadPanel({ release }: { release: Release | null }) {
                           href={asset.downloadUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="press inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-sm border border-line-strong px-4 text-[14px] font-medium text-text-primary transition-colors hover:bg-bg-secondary"
+                          className="press inline-flex h-11 shrink-0 items-center justify-center gap-2 border border-line-strong px-4 text-[14px] font-medium text-text-primary transition-colors hover:bg-bg-secondary"
                         >
                           <Download className="h-4 w-4" strokeWidth={1.75} />
                           {t("downloadFormat", { format: assetFormat(asset.name) })}
@@ -130,7 +130,7 @@ export function DownloadPanel({ release }: { release: Release | null }) {
                     href={site.releasesUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="press inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-sm border border-line-strong px-4 text-[14px] font-medium text-text-primary transition-colors hover:bg-bg-secondary"
+                    className="press inline-flex h-11 shrink-0 items-center justify-center gap-2 border border-line-strong px-4 text-[14px] font-medium text-text-primary transition-colors hover:bg-bg-secondary"
                   >
                     <Download className="h-4 w-4" strokeWidth={1.75} />
                     {t("releases")}
@@ -167,7 +167,7 @@ export function DownloadPanel({ release }: { release: Release | null }) {
       </div>
 
       <div className="flex items-start gap-3 border-t border-line px-5 py-4">
-        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-status-ok" aria-hidden />
+        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-none bg-status-ok" aria-hidden />
         <p className="text-[13.5px] leading-relaxed text-text-secondary">
           <span className="font-medium text-text-primary">{tp("promise")}</span> {tp("detail")}
         </p>

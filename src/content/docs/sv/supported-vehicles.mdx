@@ -33,9 +33,18 @@ Stödet i Hanterill varierar mellan bilmodeller. En bil kan gå att ansluta äve
 fordon.
 
 - **Modeller**: Volvo EX30, Polestar 4 och Zeekr 001 / 009 / X.
-- **Styrmodulregister**: 25 katalogiserade styrenheter i ett eget SEA1-register.
+- **Styrmodulregister**: Katalogiserade styrenheter i ett eget SEA1-register.
 - **Batterilayouter**: Katalogen innehåller EX30 Standard Range med LFP (litiumjärnfosfat, 51 kWh och 120 cellgrupper) och Extended Range med NMC (nickel, mangan och kobolt, 69 kWh och 107 cellgrupper). Appen väljer layout från bilens värden. Det är inte ett direkt test av batteriets kemi, och avläsningar på denna plattform är fortfarande preliminära.
 - **Vad som testats på bil**: Direkt anslutning till gatewayen på en Zeekr 001 från 2024. Styrenhets- och batterikatalogerna finns i appen, men övriga avläsningar behöver testas vidare.
+
+### Polestar 4
+
+Stödet för Polestar 4 byggs med hjälp av bidragsgivaren Kyle Gordon, vars skrivskyddade kartläggning av hans egen Polestar 4 (Storbritannien, 2026) är källan till appens Polestar 4-avläsningar.
+
+- **Identifiering (sedan 0.3.2)**: En Polestar 4 skickar ett VIN med bara nollor som platshållare vid upptäckt i nätverket. Hanterill bortser från det, läser det riktiga VIN-numret från fordonet, känner igen Polestar 4-modellkoden och väljer Polestar 4-profilen automatiskt. Identifieringen är verifierad på en Polestar 4.
+- **Batteri**: Cellmatrisen med 110 cellgrupper, packspänning och ström, celltemperaturer, laddnings- och urladdningsräknare och 12 V-skenorna avkodas i Polestar 4-profilen. Avkodningarna kommer från forskningskällan och har ännu inte bekräftats i en insamling gjord med Hanterill. Batteriets avläsningar av hälsotillstånd visar fasta värden i detta fordon, så Hanterill ger ingen bedömning av batterihälsan för en Polestar 4.
+- **Kaross, chassi och parkeringsbroms**: Dörrar, fönster, speglar, lampor, säten, fjädring, styrning och bromsar är kartlagda från samma källa. Avkodningen av parkeringsbromsens läge har kontrollerats mot fem registrerade cykler där bromsen ansattes och släpptes.
+- **Status**: Testas. Se Polestar 4-avläsningarna som preliminära tills de har återskapats i Hanterills egna insamlingar.
 
 ## Plattformar som ännu inte är kartlagda (SPA2)
 

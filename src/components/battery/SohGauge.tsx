@@ -33,7 +33,7 @@ export function SohGauge({ value, size = 124 }: { value: number; size?: number }
         <Popover.Trigger asChild>
           <button
             type="button"
-            className="press group flex flex-col items-center rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+            className="press group flex flex-col items-center outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
           >
             <span className="relative block" style={{ width: size, height: size }}>
               <svg viewBox="0 0 120 120" className="h-full w-full" role="img" aria-hidden>
@@ -78,7 +78,7 @@ export function SohGauge({ value, size = 124 }: { value: number; size?: number }
                 </span>
               </span>
             </span>
-            <span className="-mt-2 font-mono text-[length:var(--text-micro)] uppercase tracking-wider text-text-muted transition-colors group-hover:text-text-secondary">
+            <span className="-mt-2 text-[length:var(--text-micro)] text-text-muted transition-colors group-hover:text-text-secondary">
               {t("howRead")}
             </span>
           </button>
@@ -87,7 +87,7 @@ export function SohGauge({ value, size = 124 }: { value: number; size?: number }
           <Popover.Content
             sideOffset={10}
             align="center"
-            className="z-50 w-64 rounded-sm border border-line-strong bg-surface p-3.5 shadow-[0_4px_16px_rgba(0,0,0,0.12)]"
+            className="z-50 w-64 border border-line-strong bg-surface p-3.5 "
             asChild
           >
             <motion.div
@@ -95,7 +95,7 @@ export function SohGauge({ value, size = 124 }: { value: number; size?: number }
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: DUR.fast, ease: EASE.out }}
             >
-              <div className="mb-2 font-mono text-[length:var(--text-micro)] uppercase tracking-wider text-text-muted">
+              <div className="mb-2 text-[length:var(--text-micro)] text-text-muted">
                 {t("howRead")}
               </div>
               <Provenance t={t} />
@@ -138,7 +138,7 @@ function ProvenanceStep({
   return (
     <li className="flex gap-3 py-1.5">
       <span aria-hidden className="mt-1 flex flex-col items-center">
-        <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+        <span className="h-1.5 w-1.5 rounded-none bg-accent" />
         {!last ? <span className="mt-0.5 h-4 w-px bg-line-strong" /> : null}
       </span>
       <span>

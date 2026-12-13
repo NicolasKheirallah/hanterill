@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useSyncExternalStore } from "react";
-import { useReducedMotion } from "motion/react";
 
 
 /**
@@ -32,8 +31,8 @@ function useMounted(): boolean {
 }
 
 export function useReducedMotionSafe(): boolean {
-  const reduce = useReducedMotion();
-  return useMounted() && !!reduce;
+  const reduce = useMediaQuerySafe("(prefers-reduced-motion: reduce)");
+  return useMounted() && reduce;
 }
 
 /**

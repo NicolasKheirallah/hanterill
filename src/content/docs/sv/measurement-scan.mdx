@@ -1,0 +1,110 @@
+**Skanna mätvärden** läser de tillgängliga mätvärdena från de moduler du väljer och sparar varje svar på datorn. Använd vyn när du vill ha en bredare bild än en vanlig vy läser, se hur ett värde förändras eller samla in data som hjälper till att lägga till stöd för ditt fordon. Öppna den via **Verktyg -> Diagnostik -> Skanna mätvärden**, eller tryck `G` och sedan `I`.
+
+Skanningen gör bara avläsningar. Ingenting i fordonet skrivs, raderas eller låses upp.
+
+## Flikarna
+
+| Flik | Vad den är till för |
+| :--- | :--- |
+| **Skanna** | Välj moduler och djup, kör skanningen och granska resultatet. |
+| **Upprepa** | Läs valda mätvärden om och om igen för att se värdet och hur det förändras. |
+| **Körloggning** | Logga varje avläsning under en körning, även de utan namn, till mappen med sparade avläsningar. |
+| **Historik** | Jämför skanningen med en tidigare och se vad som har ändrats. |
+| **Granska** | Öppna en sparad skanning utan att kontakta fordonet. |
+| **Referens** | Bläddra bland beskrivningar av mätvärden en modul kan ha och läs dem i det här fordonet. |
+
+## Steg 1: Välj moduler
+
+Klicka på **Hitta moduler**. Hanterill frågar fordonet vilka moduler det har och delar in dem i två grupper:
+
+- **Svarade**: moduler som svarade. De är markerade från början.
+- **Sover eller svarar inte**: moduler som fordonet listar men som inte svarade just nu. De lämnas omarkerade. Du kan ändå välja en, och skanningen noterar då att den förblev tyst.
+
+Sök på namn för att hitta en modul och använd **Markera alla** eller **Avmarkera alla** för att ändra urvalet. En modul som sover eller inte är tillgänglig i fordonets nuvarande läge kan ändå missas. Svarar ingen modul alls, slå på tändningen, kontrollera kabeln och klicka på **Hitta moduler** igen.
+
+## Steg 2: Välj hur noggrant
+
+| Djup | Vad det gör | Hur lång tid |
+| :--- | :--- | :--- |
+| **Snabb** | Läser mätvärden som Hanterill redan känner till från de valda modulerna. | Några minuter. |
+| **Standard** | Kända mätvärden plus en sökning efter sådana Hanterill ännu inte känner till. Stannar vid gränserna under **Avancerade alternativ**. | Längre, beroende på gränserna. |
+| **Fullständig** | Frågar de valda modulerna om varje avläsning de kan ha. Fortsätter medan du använder andra vyer. | Ofta 20–40 minuter, och en timme eller mer vid ett stort urval. |
+
+Under **Avancerade alternativ** anger du största antal förfrågningar och antal mätvärden per modul. **Förhandsgranska skanning** visar hur många moduler och förfrågningar som planeras innan något skickas.
+
+## Steg 3: Kontrollera fordonet
+
+Före en skanning med Standard eller Fullständig kontrollerar Hanterill två saker:
+
+- **Driftläge**: en skanning kan inte starta medan fordonet rapporterar att det är i körläge. Sover fordonet, slå på det, annars kanske modulerna inte svarar.
+- **12 V-försörjning**: är 12 V-batteriet lågt eller går det inte att läsa, anslut en laddare före en lång skanning.
+
+Låt fordonet stå parkerat med tändningen på och håll kabeln ansluten medan skanningen pågår. En lång skanning håller modulerna vakna, vilket tömmer 12 V-batteriet.
+
+## Medan skanningen pågår
+
+Förloppet visar aktuellt steg, hur många mätvärden som har besvarats och en uppskattning av återstående tid. En fullständig skanning fortsätter om du öppnar en annan vy.
+
+- **Pausa**, **Återuppta** och **Stopp** är tillgängliga hela tiden. Avläsningar som redan gjorts sparas.
+- Bryts länken, somnar fordonet, blir 12 V-batteriet lågt eller nås en tids- eller läsgräns, stannar skanningen där och noterar orsaken för varje modul.
+- Går 12 V-spänningen inte att läsa tre gånger i rad fortsätter skanningen inte förrän du bekräftar **Fortsätt utan spänningsmätning** för just den skanningen. En bekräftat låg spänning stoppar den ändå.
+
+## Fortsätt eller försök igen
+
+En stoppad fullständig skanning behåller sitt resultat. Du kan fortsätta den eller läsa om bara de obesvarade mätvärdena, för alla moduler eller de valda. Oftast går det även efter att appen har startats om. När en skanning bara kan fortsättas medan appen är öppen står det i vyn.
+
+Innan skanningen fortsätter läser Hanterill fordonets identitet igen. Svarar ett annat fordon stoppas skanningen så att resultat från två fordon inte blandas.
+
+### Andra omgången i utökad session
+
+Vissa avläsningar svarar bara när en modul hålls i ett särskilt diagnostikläge, den utökade sessionen. Efter en fullständig skanning kan du köra en valfri andra omgång som bara läser om de avläsningar som nekades i den vanliga sessionen. Varje modul återgår till den vanliga sessionen efteråt.
+
+Omgången är avstängd från början och gör skanningen längre. Den kräver en läsbar 12 V-spänning och körs inte när spänningen är för låg. Den låser inte upp skyddad information. Omgången har ännu inte verifierats i ett fordon.
+
+## Läsa resultatet
+
+Resultatet visar modulnamn och kända mätvärden med enheter. Du kan söka, sortera och filtrera:
+
+- **Avläsningar med värde**: svar som Hanterill kan tolka.
+- **Svarade, betydelse ännu okänd**: modulen svarade, men Hanterill kan ännu inte tolka avläsningen säkert. Det betyder inte att något är fel.
+- **Inte besvarade**: modulen tillfrågades men svarade inte.
+
+Öppna en avläsning för att se svarstid, antal försök och om den klarade mätkontrollerna. För en avläsning utan känd betydelse ber **Kontrollera hur avläsningen skalas** modulen beskriva avläsningen. Hanterill visar vad modulen rapporterar men använder det ännu inte för att räkna fram värden. Se [Dataidentifierare](/docs/did-catalogue).
+
+**Upprepa den här avläsningen** skickar avläsningen direkt till fliken **Upprepa**.
+
+## Upprepa och Historik
+
+**Upprepa** läser valda mätvärden med ett fast intervall och visar senaste värdet, lägsta och högsta värdet, förändringen och en trend för vart och ett. Det fungerar för mätvärden som har validerats i en skanning.
+
+**Historik** jämför den aktuella skanningen med en tidigare för samma fordon. Den listar avläsningarna som har ändrats och hur många av de avläsningar som besvarades i båda skanningarna som har ändrats. Använd den för att jämföra sparade skanningar före och efter arbete på fordonet. Ett ändrat värde visar vad modulen rapporterar nu. Det bevisar inte vad som gjordes med fordonet.
+
+## Körloggning
+
+**Körloggning** sparar varje avläsning under en körning i mappen med sparade avläsningar, även avläsningar utan namn så att de kan tolkas efteråt. Starta den medan fordonet står parkerat. Den går av sig själv tills tiden är slut eller du stoppar den. En passagerare kan lägga till markeringar, till exempel *jämn 50* eller *regenerering till stopp*. Medan loggningen pågår väntar andra avläsningar från fordonet tills den har stoppats. Loggar kan spelas upp i vyn **Mätvärden i realtid**. Se [Realtidstelemetri](/docs/live-telemetry).
+
+## Spara och dela
+
+Skanningens resultat sparas automatiskt i en mapp för det här fordonet. Under **Inställningar** väljer du var nya skanningar sparas, och mappen öppnar du från slutskärmen med **Öppna mappen med sparade avläsningar**.
+
+| Fil | Vad den innehåller |
+| :--- | :--- |
+| **Mappen med sparade avläsningar** | Varje svar, även nekanden och uteblivna svar, sorterat per modul. Kan innehålla omaskerade fordonsuppgifter. |
+| **Kalkylblad** | Det läsbara resultatet från **Spara avläsningar som kalkylblad**. |
+| **Supportpaket** | En maskerad kopia att använda när du ber om hjälp, skapad med **Skapa supportpaket**. |
+
+Väljer du att hålla inne VIN lämnas det utanför skanningsfilerna, även kopior som förekommer på andra ställen i en skanning. Läs integritetsbeskrivningen innan du delar en fil. Se [Integritetsskydd](/docs/privacy).
+
+## Undersök bilen
+
+Har ditt fordon inte fullt stöd är en modulundersökning ett snabbt sätt att hjälpa till. Öppna **Verktyg -> Diagnostik -> Styrmoduler** och klicka på **Undersök bilen**. Undersökningen frågar varje adress i fordonet om en modul svarar och frågar sedan varje modul vad den är. Den gör bara avläsningar och kan ta flera minuter.
+
+Undersökningen listar moduler som hittades, identifierades, sover eller saknar ström och ännu inte är kända, och anger vilken känd modullista fordonet stämmer bäst med. Den sparade filen utelämnar VIN och modulernas serienummer, behåller artikel- och programvarunummer och sparar aldrig inloggningsuppgifter.
+
+När du skickar en undersökning eller skanning, ange fordonets modell och årsmodell och vad du försökte läsa eller vad som inte fungerade. Se [Få hjälp](/docs/get-help). Att skicka en garanterar inte stöd för varje modul, men ger mer att arbeta med.
+
+## Relaterade sidor
+
+- [Insamlingar och svep](/docs/captures-and-sweeps): hur bredare insamlingar fungerar och hur du läser deras täckning.
+- [Sessioner och bevis](/docs/sessions-and-evidence): sparade besök och jämförelser.
+- [Säkerhet](/docs/safety): 12 V-försörjningen och vad den utökade sessionen gör.

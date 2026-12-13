@@ -127,7 +127,7 @@ export function ScanSimulator({ compact = false }: { compact?: boolean }) {
                 setPaused((p) => !p);
               }}
               aria-label={paused ? t("resumeScanAria") : t("pauseScanAria")}
-              className="press inline-flex h-8 items-center gap-1.5 rounded-sm border border-line-strong px-2.5 font-mono text-[length:var(--text-meta)] text-text-secondary transition-colors hover:bg-bg-secondary hover:text-text-primary"
+              className="press inline-flex h-8 items-center gap-1.5 border border-line-strong px-2.5 text-[length:var(--text-meta)] font-medium text-text-secondary transition-colors hover:bg-bg-secondary hover:text-text-primary"
             >
               {paused ? (
                 <Play className="h-3.5 w-3.5" strokeWidth={1.75} />
@@ -142,7 +142,7 @@ export function ScanSimulator({ compact = false }: { compact?: boolean }) {
               type="button"
               aria-label={t("replayScanAria")}
               onClick={replay}
-              className="press inline-flex h-8 items-center gap-1.5 rounded-sm border border-line-strong px-2.5 font-mono text-[length:var(--text-meta)] text-text-secondary transition-colors hover:bg-bg-secondary hover:text-text-primary"
+              className="press inline-flex h-8 items-center gap-1.5 border border-line-strong px-2.5 text-[length:var(--text-meta)] font-medium text-text-secondary transition-colors hover:bg-bg-secondary hover:text-text-primary"
             >
               <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.75} /> {t("replay")}
             </button>
@@ -215,7 +215,7 @@ export function ScanSimulator({ compact = false }: { compact?: boolean }) {
                         <div key={f.code} className="border-t border-line bg-bg-secondary/50 px-4 py-3">
                           <div className="flex items-center justify-between font-mono text-[12px]">
                             <span className="text-text-primary">{f.code}</span>
-                            <span className={cn("text-[11px] uppercase tracking-wider", statusClass[f.status])}>
+                            <span className={cn("text-[11px]", statusClass[f.status])}>
                               {t(statusKey[f.status])}
                             </span>
                           </div>
@@ -237,7 +237,7 @@ export function ScanSimulator({ compact = false }: { compact?: boolean }) {
         </AnimatePresence>
       </ul>
 
-      <p className="border-t border-line px-4 py-2 font-mono text-[length:var(--text-micro)] uppercase tracking-wider text-text-muted">
+      <p className="border-t border-line px-4 py-2 text-[length:var(--text-micro)] text-text-muted">
         {t("footerNote")}
       </p>
     </div>
@@ -257,7 +257,7 @@ function Stat({
 }) {
   return (
     <div className="px-4 py-3">
-      <div className="uppercase tracking-wider text-text-muted">{label}</div>
+      <div className="text-text-muted">{label}</div>
       <div className="tnum mt-1 text-text-primary">
         {placeholder ? (
           <span className="text-text-secondary">{placeholder}</span>

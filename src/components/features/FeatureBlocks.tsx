@@ -107,7 +107,7 @@ function ServiceRoutines() {
   ];
   return (
     <div className="border border-line bg-surface p-6">
-      <div className="inline-flex items-center gap-2 rounded-sm border border-status-warning/40 px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-status-warning">
+      <div className="inline-flex items-center gap-2 border border-status-warning/40 px-2.5 py-1 text-[11px] text-status-warning">
         <ShieldAlert className="h-3.5 w-3.5" strokeWidth={1.75} />
         {t("writeAccess")}
       </div>
@@ -134,7 +134,7 @@ function EvidenceCompare() {
     <div className="grid grid-cols-2">
       {cols.map((c, i) => (
         <div key={c.label} className={cn("border border-line bg-surface p-5", i === 1 && "border-l-0")}>
-          <div className="font-mono text-[11px] uppercase tracking-wider text-text-muted">{c.label}</div>
+          <div className=" text-[11px] text-text-muted">{c.label}</div>
           <div className="tnum mt-3 font-mono text-[2rem] leading-none text-text-primary">{c.d.total}</div>
           <div className="text-[12px] text-text-secondary">{t("totalDtcs")}</div>
           <dl className="mt-4 space-y-1 border-t border-line pt-3 font-mono text-[12px]">
@@ -160,10 +160,10 @@ function ReportScore() {
     <div className="border border-line bg-surface">
       <div className="flex items-baseline justify-between border-b border-line px-5 py-4">
         <div>
-          <div className="font-mono text-[11px] uppercase tracking-wider text-text-muted">{t("scoreLabel")}</div>
+          <div className=" text-[11px] text-text-muted">{t("scoreLabel")}</div>
           <div className="tnum mt-1 font-mono text-[2.4rem] leading-none text-text-primary">91<span className="text-[1.1rem] text-text-muted">/100</span></div>
         </div>
-        <div className="rounded-sm border border-status-warning/40 px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-status-warning">{t("advisoriesTag")}</div>
+        <div className="border border-status-warning/40 px-2.5 py-1 text-[11px] text-status-warning">{t("advisoriesTag")}</div>
       </div>
       <ul className="divide-y divide-line">
         {rows.map(([label, note, tone]) => (
@@ -204,7 +204,7 @@ export function ShellCard() {
   const items = t.raw("paletteItems") as string[];
   return (
     <div className="border border-line bg-surface p-6">
-      <div className="rounded-sm border border-line-strong bg-bg-primary px-4 py-3">
+      <div className="border border-line-strong bg-bg-primary px-4 py-3">
         <div className="font-mono text-[12px] text-text-muted">{t("paletteKbd")}</div>
         <ul className="mt-2 divide-y divide-line font-mono text-[12px]">
           {items.map((item, i) => (
@@ -216,15 +216,15 @@ export function ShellCard() {
       </div>
       <dl className="mt-5 grid gap-x-8 gap-y-2 sm:grid-cols-3">
         <div>
-          <dt className="font-mono text-[11px] uppercase tracking-wider text-text-muted">{t("shellThemesLabel")}</dt>
+          <dt className=" text-[11px] text-text-muted">{t("shellThemesLabel")}</dt>
           <dd className="text-[14px] text-text-primary">{t("shellThemes")}</dd>
         </div>
         <div>
-          <dt className="font-mono text-[11px] uppercase tracking-wider text-text-muted">{t("shellDensityLabel")}</dt>
+          <dt className=" text-[11px] text-text-muted">{t("shellDensityLabel")}</dt>
           <dd className="text-[14px] text-text-primary">{t("shellDensity")}</dd>
         </div>
         <div>
-          <dt className="font-mono text-[11px] uppercase tracking-wider text-text-muted">{t("shellLanguagesLabel")}</dt>
+          <dt className=" text-[11px] text-text-muted">{t("shellLanguagesLabel")}</dt>
           <dd className="text-[14px] text-text-primary">{t("shellLanguages")}</dd>
         </div>
       </dl>

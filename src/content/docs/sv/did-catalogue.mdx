@@ -42,7 +42,9 @@ råa svaret och markerar betydelsen som obekräftad i stället för att dölja d
 
 För datapunkter som inte finns färdigavkodade i katalogen kan Hanterill även fråga styrenheten om
 den själv rapporterar en skalningsbeskrivning. Om modulen stöder den skrivskyddade frågan sparas
-skalningsinformationen tillsammans med svaret.
+beskrivningen tillsammans med svaret, och Hanterill anger den första typen och, när modulen anger
+någon, den bredd den rapporterar. Beskrivningen används ännu inte för att räkna om värdet, och en modul som svarar att den
+saknar skalningsinformation rapporteras som det i stället för som en utebliven anslutning.
 
 Inne i **DID-utforskaren** kan du dessutom granska varje råsvar med inbyggda tolkningshjälpmedel
 (exempelvis ren text, heltal, millivolt till volt eller tiondels grader) för att se hur värdet

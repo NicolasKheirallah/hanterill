@@ -12,6 +12,16 @@ Ordinary scans ask the car for information. Service functions send a command tha
 
 ## How confirmation works
 
+<Checklist
+  id="service-functions-safety"
+  title="Pre-write safety check"
+  items={[
+    { id: "parked", title: "Vehicle parked on level ground", detail: "Apply the parking brake and place wheel chocks if any brake or chassis routine is planned." },
+    { id: "power", title: "12 V battery supported", detail: "Ensure the 12 V battery is healthy or on a maintainer before running pumps, calibrations, or resets." },
+    { id: "support", title: "Routine support label checked", detail: "Confirm the action is verified for your platform and follow the manufacturer's physical service procedure." },
+  ]}
+/>
+
 Before a service action runs, Hanterill shows the car, the affected control unit and the action. You must acknowledge the safety checks before you can continue. Only one service action runs at a time. The session record keeps the response from the car, because sending a command does not prove that it succeeded.
 
 You are responsible for checking the conditions around the car. Park on level ground, apply the parking brake and follow any instruction about wheel chocks or support for the 12 V battery. The app cannot verify all physical conditions. Read the prerequisite shown for the specific action before confirming it.

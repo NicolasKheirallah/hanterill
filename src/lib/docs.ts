@@ -113,3 +113,55 @@ export async function getDocToc(slug: string, locale = "en"): Promise<DocHeading
   const headings = locale !== "en" && entry.headingsSv?.length ? entry.headingsSv : entry.headings;
   return headings.filter((h) => h.level >= 2);
 }
+
+export type DocSafetyClass = "read-only" | "writes" | "high-voltage";
+
+const WRITE_SLUGS = new Set(["service-functions", "dtc-scanning", "vehicle-configuration"]);
+const HV_SLUGS = new Set(["battery-diagnostics", "charging", "safety"]);
+
+export function getDocSafetyClass(slug: string): DocSafetyClass {
+  if (HV_SLUGS.has(slug)) return "high-voltage";
+  if (WRITE_SLUGS.has(slug)) return "writes";
+  return "read-only";
+}
+
+export type DocLiveLinkKey =
+  | "network"
+  | "battery"
+  | "dtc"
+  | "inspect"
+  | "sandbox"
+  | "vehicles"
+  | "adapters";
+
+const DOC_LIVE_LINKS: Record<string, { key: DocLiveLinkKey; href: string }> = {
+  "ecu-reference": { key: "network", href: "/network" },
+  "network-explorer": { key: "network", href: "/network" },
+  architecture: { key: "network", href: "/network" },
+  "battery-diagnostics": { key: "battery", href: "/features/battery-health" },
+  charging: { key: "battery", href: "/features/battery-health" },
+  "dtc-scanning": { key: "dtc", href: "/dtc" },
+  "inspection-reports": { key: "inspect", href: "/inspect" },
+  "live-telemetry": { key: "sandbox", href: "/sandbox" },
+  "measurement-scan": { key: "sandbox", href: "/sandbox" },
+  "captures-and-sweeps": { key: "sandbox", href: "/sandbox" },
+  "supported-vehicles": { key: "vehicles", href: "/vehicles" },
+  "hardware-and-adapters": { key: "adapters", href: "/adapters" },
+  connection: { key: "adapters", href: "/adapters" },
+};
+
+export function getDocLiveLink(slug: string): { key: DocLiveLinkKey; href: string } | null {
+  return DOC_LIVE_LINKS[slug] ?? null;
+}
+
+export async function getDocStats(
+  slug: string,
+  locale = "en",
+): Promise<{ minutes: number; text: string }> {
+  const entry = (await getDocsIndex()).find((e) => e.slug === slug);
+  if (!entry) return { minutes: 2, text: "" };
+  const text = locale !== "en" && entry.textSv ? entry.textSv : entry.text;
+  const words = text.trim().split(/\s+/).filter(Boolean).length;
+  const minutes = Math.max(1, Math.round(words / 210));
+  return { minutes, text };
+}

@@ -7,7 +7,7 @@ import { routing, type Locale } from "@/i18n/routing";
 import { cn } from "@/lib/cn";
 
 /**
- * EN / SV. Switching keeps the current page and records the choice (next-intl
+ * English / Svenska. Switching keeps the current page and records the choice (next-intl
  * writes the locale cookie), so the site does not re-detect on the next visit.
  */
 export function LocaleSwitcher() {
@@ -24,35 +24,25 @@ export function LocaleSwitcher() {
     });
   }
 
+  const other = routing.locales.find((l) => l !== active) ?? active;
+
+  // One text control naming the other language in its own words, the way a
+  // reader looks for it ("Svenska" on an English page).
   return (
-    <div
+    <button
+      type="button"
+      lang={other}
+      onClick={() => set(other)}
+      disabled={pending}
+      aria-busy={pending}
+      aria-label={t("otherLocaleAria")}
+      data-pending={pending ? "" : undefined}
       className={cn(
-        "press inline-flex h-11 overflow-hidden rounded-sm border border-line-strong font-mono text-[length:var(--text-micro)]",
+        "press inline-flex h-11 items-center px-2 text-[length:var(--text-body)] font-medium text-text-muted transition-colors hover:text-text-primary",
         pending && "opacity-70",
       )}
-      role="group"
-      aria-label={t("language")}
-      aria-busy={pending}
-      data-pending={pending ? "" : undefined}
     >
-      {routing.locales.map((l) => (
-        <button
-          key={l}
-          type="button"
-          onClick={() => set(l)}
-          disabled={pending}
-          aria-pressed={l === active}
-          aria-label={l === "sv" ? "Svenska" : "English"}
-          className={cn(
-            "min-w-11 px-3 uppercase transition-colors",
-            l === active
-              ? "bg-text-primary text-bg-primary"
-              : "text-text-secondary hover:bg-bg-secondary hover:text-text-primary",
-          )}
-        >
-          {l}
-        </button>
-      ))}
-    </div>
+      {t("otherLocale")}
+    </button>
   );
 }

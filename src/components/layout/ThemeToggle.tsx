@@ -2,16 +2,16 @@
 
 import { useCallback, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
-import { Monitor, Moon, Sun } from "lucide-react";
+import { Choice } from "@/components/ui/Choice";
 
 type Mode = "light" | "dark" | "system";
 const KEY = "hanterill-theme";
 const EVENT = "hanterill-theme-change";
 const order: Mode[] = ["system", "light", "dark"];
-const MODE_KEY: Record<Mode, "themeSystem" | "themeLight" | "themeDark"> = {
-  system: "themeSystem",
-  light: "themeLight",
-  dark: "themeDark",
+const MODE_KEY: Record<Mode, "appearanceSystem" | "appearanceLight" | "appearanceDark"> = {
+  system: "appearanceSystem",
+  light: "appearanceLight",
+  dark: "appearanceDark",
 };
 
 function read(): Mode {
@@ -63,18 +63,36 @@ export function ThemeToggle() {
     apply(order[(order.indexOf(mode) + 1) % order.length]);
   }, [mode]);
 
-  const Icon = mode === "system" ? Monitor : mode === "dark" ? Moon : Sun;
-  const label = t("themeAria", { mode: t(MODE_KEY[mode]) });
+  const word = t(MODE_KEY[mode]);
+  const label = t("appearanceAria", { mode: word });
 
+  // A text button, as the app's header sets Settings: the word is the
+  // current appearance, activating it steps System -> Light -> Dark.
   return (
     <button
       type="button"
       onClick={cycle}
       aria-label={label}
       title={label}
-      className="press inline-flex h-11 w-11 items-center justify-center rounded-sm border border-line-strong text-text-secondary transition-colors hover:bg-bg-secondary hover:text-text-primary"
+      className="press inline-flex h-11 min-w-[4.5rem] items-center justify-center px-2 text-[length:var(--text-body)] font-medium text-text-muted transition-colors hover:text-text-primary"
     >
-      <Icon className="h-4 w-4" strokeWidth={1.75} />
+      {word}
     </button>
+  );
+}
+
+/** The footer's Appearance row: System, Light, Dark, with the gliding underline. */
+export function AppearanceChoice({ label }: { label: string }) {
+  const mode = useSyncExternalStore(subscribe, read, () => "system" as Mode);
+  const t = useTranslations("common");
+  return (
+    <Choice
+      kind="toggle"
+      label={label}
+      value={mode}
+      onChange={(m) => apply(m)}
+      options={order.map((m) => ({ id: m, label: t(MODE_KEY[m]) }))}
+      className="gap-4"
+    />
   );
 }

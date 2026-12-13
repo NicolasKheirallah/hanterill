@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
-import { pageMeta } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { LocalizedPageHeader } from "@/components/ui/PageHeader";
-import { Section, MoreLink } from "@/components/ui/layout";
-import { Prose } from "@/components/ui/Prose";
-import { FeatureShots } from "@/components/features/FeatureShots";
+import { pageMeta } from "@/lib/seo";
+import { FeatureNext, Hero, Ledger, MoreLinks, Notes, RedesignPage, Sec, ShotStrip } from "@/components/redesign/Page";
+import { SleepDrawSimulator } from "@/components/telemetry/SleepDrawSimulator";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -15,38 +13,39 @@ export default async function SystemTelemetryPage({ params }: { params: Promise<
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("body.systemTelemetry");
-  const pages = t.raw("pages") as string[][];
+  const tf = await getTranslations("featurePages.systems");
+  const tp = await getTranslations("pages");
+  const tNav = await getTranslations("featureNav");
+  const tHub = await getTranslations("features.hub");
+  const views = t.raw("pages") as string[][];
   return (
-    <>
-      <LocalizedPageHeader id="systemTelemetry" />
-
-      <Section>
-        <FeatureShots href="/features/system-telemetry" />
-
-        <div className="grid items-start gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
-          <Prose>
-            <h2>{t("hMeasured")}</h2>
-            <p>{t("pMeasured")}</p>
-            <h2>{t("hChecks")}</h2>
-            <p>{t("pChecks")}</p>
-            <h2>{t("hBoundaries")}</h2>
-            <p>{t("pBoundaries")}</p>
-            <div className="mt-6">
-              <MoreLink href="/docs/battery-diagnostics">{t("thermalDocs")}</MoreLink>
-            </div>
-          </Prose>
-          <ul className="divide-y divide-line border-y border-line">
-            {pages.map(([name, desc]) => (
-              <li key={name} className="py-4">
-                <div className="flex items-baseline justify-between gap-4">
-                  <span className="text-[15px] font-medium text-text-primary">{name}</span>
-                </div>
-                <p className="mt-1 text-[13.5px] leading-relaxed text-text-secondary">{desc}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </Section>
-    </>
+    <RedesignPage>
+      <Hero
+        crumbs={[{ href: "/features", label: tNav("crumbFeatures") }, { label: tHub("systems.title") }]}
+        title={tp("systemTelemetryTitle")}
+        lede={tp("systemTelemetryLead")}
+        solo
+      />
+      <Sec id="readouts" title={tf("readoutsTitle")} lead={tf("readoutsLead")}>
+        <Ledger rows={views.map(([n, d]) => ({ n, d }))} />
+      </Sec>
+      <Sec id="sleep-draw">
+        <SleepDrawSimulator />
+      </Sec>
+      <Sec id="rules" title={tf("rulesTitle")}>
+        <Notes
+          items={[
+            { h: t("hMeasured"), p: t("pMeasured") },
+            { h: t("hChecks"), p: t("pChecks") },
+            { h: t("hBoundaries"), p: t("pBoundaries") },
+          ]}
+        />
+        <MoreLinks links={[{ href: "/docs/battery-diagnostics", label: t("thermalDocs") }]} />
+      </Sec>
+      <Sec id="screens" title={tNav("screensTitle")} lead={tNav("screensLead")}>
+        <ShotStrip href="/features/system-telemetry" />
+      </Sec>
+      <FeatureNext current="systems" docsLabel={tf("docs")} />
+    </RedesignPage>
   );
 }

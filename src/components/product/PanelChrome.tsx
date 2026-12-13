@@ -59,7 +59,7 @@ export function PanelChrome({
   };
 
   return (
-    <div className="overflow-hidden rounded-sm border border-line-strong bg-surface [--panel-fg:var(--text-secondary)]">
+    <div className="overflow-hidden border border-line-strong bg-surface [--panel-fg:var(--text-secondary)]">
       <div className="flex items-center justify-between border-b border-line bg-bg-secondary px-3.5 py-2.5">
         <div className="flex items-center gap-2 font-mono text-[12px] text-text-secondary">
           <Gauge className="h-3.5 w-3.5 text-accent" strokeWidth={1.75} />
@@ -133,7 +133,7 @@ export function Field({ label, value, mono = true, tone }: { label: string; valu
 export function Metric({ label, value, unit }: { label: string; value: string; unit?: string }) {
   return (
     <div>
-      <div className="font-mono text-[length:var(--text-micro)] uppercase tracking-wider text-text-muted">{label}</div>
+      <div className=" text-[length:var(--text-micro)] text-text-muted">{label}</div>
       <div className="tnum mt-1 font-mono text-[18px] text-text-primary">
         {value}
         {unit ? <span className="ml-1 text-[12px] text-text-secondary">{unit}</span> : null}

@@ -1,29 +1,30 @@
 import type { Metadata, Viewport } from "next";
-import Script from "next/script";
 import { notFound } from "next/navigation";
-import { Inter, IBM_Plex_Mono, Geist } from "next/font/google";
+import { Instrument_Sans, IBM_Plex_Mono } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ScrollSentinel } from "@/components/layout/ScrollSentinel";
 import { CommandProvider } from "@/components/command/SiteCommand";
+import { GLOBAL_CLIENT_MESSAGES, pickMessages } from "@/components/i18n/ScopedMessages";
 import { site } from "@/lib/site";
-import "../globals.css";
 
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
-const geist = Geist({
-  variable: "--font-geist",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+// Spec Grammar: one face, Instrument Sans (variable, wght 400-700, wdth
+// 75-100), self-hosted by next/font at build time. Plex Mono is kept for
+// plate-like values only (VIN, DTC codes, DIDs, addresses).
+const instrument = Instrument_Sans({
+  variable: "--font-instrument",
+  subsets: ["latin", "latin-ext"],
   display: "swap",
 });
 const plexMono = IBM_Plex_Mono({
   variable: "--font-plex-mono",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500"],
   display: "swap",
+  preload: false,
 });
 
 export function generateStaticParams() {
@@ -52,7 +53,7 @@ export async function generateMetadata({
       "ISO 14229",
       "BECM",
       "ENET cable",
-      "source-available vehicle diagnostics",
+      "offline vehicle diagnostics",
     ],
     openGraph: {
       type: "website",
@@ -69,7 +70,7 @@ export async function generateMetadata({
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#292929" },
+    { media: "(prefers-color-scheme: dark)", color: "#171717" },
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
   ],
 };
@@ -102,15 +103,6 @@ const ldJson = {
       isAccessibleForFree: true,
       license: "https://creativecommons.org/licenses/by-nc-nd/4.0/",
     },
-    {
-      "@type": "SoftwareSourceCode",
-      name: "Hanterill",
-      codeRepository: site.repoUrl,
-      programmingLanguage: ["Rust", "TypeScript"],
-      runtimePlatform: "Tauri",
-      license: "https://creativecommons.org/licenses/by-nc-nd/4.0/",
-      about: "DoIP and UDS vehicle diagnostics for Volvo and Polestar",
-    },
   ],
 };
 
@@ -124,30 +116,35 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
-  const t = await getTranslations({ locale, namespace: "common" });
+  const [t, allMessages] = await Promise.all([
+    getTranslations({ locale, namespace: "common" }),
+    getMessages(),
+  ]);
+  const shellMessages = pickMessages(
+    allMessages as Record<string, unknown>,
+    GLOBAL_CLIENT_MESSAGES,
+  );
 
   return (
     <html
       lang={locale}
-      className={`${inter.variable} ${geist.variable} ${plexMono.variable} h-full`}
+      className={`${instrument.variable} ${plexMono.variable} h-full`}
       suppressHydrationWarning
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(ldJson).replace(/</g, "\\u003c") }}
         />
       </head>
       <body className="flex min-h-full flex-col bg-bg-primary text-text-primary antialiased">
-        <Script id="theme-init" strategy="beforeInteractive">
-          {themeScript}
-        </Script>
-        <NextIntlClientProvider>
+        <NextIntlClientProvider messages={shellMessages}>
           <CommandProvider>
             <ScrollSentinel />
             <a
               href="#main-content"
-              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-sm focus:bg-text-primary focus:px-4 focus:py-2 focus:text-bg-primary"
+              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:focus:bg-text-primary focus:px-4 focus:py-2 focus:text-bg-primary"
             >
               {t("skipToContent")}
             </a>

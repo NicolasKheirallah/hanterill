@@ -1,5 +1,7 @@
 import Link from "next/link";
 import "./globals.css";
+import "@/components/redesign/base.css";
+import "@/components/redesign/page.css";
 
 /**
  * The one 404 the static export emits. Every unmatched path on the host lands
@@ -49,7 +51,8 @@ const linkScript = `
     var p = a.getAttribute('data-404-path');
     var label = a.getAttribute('data-404-' + loc);
     a.setAttribute('href', '/' + loc + (p ? '/' + p : '/'));
-    if (label) a.textContent = label;
+    var span = a.querySelector('[data-404-label]');
+    if (label && span) span.textContent = label;
   });
   document.querySelectorAll('[data-404-locale-link]').forEach(function (a) {
     var p = a.getAttribute('data-404-path');
@@ -68,53 +71,47 @@ export default function GlobalNotFound() {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="flex min-h-screen flex-col bg-bg-primary text-text-primary antialiased">
+      <body className="bg-bg-primary text-text-primary antialiased">
         <script dangerouslySetInnerHTML={{ __html: linkScript }} />
-        <main className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col justify-center px-5 py-2xl sm:px-8">
-          <p className="font-mono text-[length:var(--text-micro)] uppercase tracking-[length:var(--track-label)] text-text-muted">
-            Error 404
-          </p>
-          <h1 className="mt-4 max-w-[16ch] text-[length:var(--text-display)] leading-[1.03]">
-            No route to that page.
-          </h1>
-          <p className="mt-5 max-w-[52ch] text-[length:var(--text-prose)] leading-relaxed text-text-secondary">
-            The address did not resolve. The page may have moved with a release.
-          </p>
-
-          <nav aria-label="Useful pages" className="mt-10">
-            <ul className="flex flex-wrap gap-x-8 gap-y-3">
-              {DESTINATIONS.map((d) => (
-                <li key={d.path}>
-                  <Link
-                    href={`/en${d.path ? `/${d.path}` : ""}/`}
-                    data-404-link
-                    data-404-path={d.path}
-                    data-404-en={d.en}
-                    data-404-sv={d.sv}
-                    className="group inline-flex items-center gap-1 text-[length:var(--text-body)] font-medium text-accent transition-colors hover:text-accent-hover"
-                  >
-                    <span className="rule-link">{d.en}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <p className="mt-12 border-t border-line pt-6 font-mono text-[length:var(--text-micro)] uppercase tracking-[length:var(--track-label)] text-text-muted">
-            {/* A raw anchor on purpose: this file renders outside the locale
-                segment, so there is no next-intl Link context to use, and the
-                href is rewritten client-side from the visitor's own path
-                prefix. The lint rule cannot see that. */}
-            {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-            <a
-              href="/sv/"
-              data-404-locale-link="sv"
-              data-404-path=""
-              className="rule-link text-text-secondary hover:text-text-primary"
-            >
-              <span data-404-other-locale>Svenska</span>
-            </a>
-          </p>
+        <main className="hx pg nf">
+          <section className="hero solo">
+            <div className="wrap">
+              <p className="nf-code" aria-hidden>404</p>
+              <div className="pg-hero-top">
+                <h1 className="pg-h1">No route to that page.</h1>
+                <p className="lede">The address did not resolve. The page may have moved with a release.</p>
+              </div>
+              <nav aria-label="Useful pages" className="nf-nav">
+                <ol className="pg-feat">
+                  {DESTINATIONS.map((d, k) => (
+                    <li key={d.path}>
+                      <Link
+                        href={`/en${d.path ? `/${d.path}` : ""}/`}
+                        data-404-link
+                        data-404-path={d.path}
+                        data-404-en={d.en}
+                        data-404-sv={d.sv}
+                      >
+                        <span className="i">{k + 1}</span>
+                        <span data-404-label>{d.en}</span>
+                        <span className="ch" aria-hidden>→</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+              <p className="nf-lang">
+                {/* A raw anchor on purpose: this file renders outside the locale
+                    segment, so there is no next-intl Link context to use, and the
+                    href is rewritten client-side from the visitor's own path
+                    prefix. The lint rule cannot see that. */}
+                {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+                <a href="/sv/" data-404-locale-link="sv" data-404-path="">
+                  <span data-404-other-locale>Svenska</span>
+                </a>
+              </p>
+            </div>
+          </section>
         </main>
       </body>
     </html>

@@ -1,0 +1,121 @@
+/* Battery health, ported 1:1 from design/redesign/battery-health.html.
+   The page root is `.hx.pg.bh`: the base comes from redesign/base.css and the
+   shared template (hero, lists, screens, next) from redesign/page.css; only
+   the battery instruments are here, prefixed bh-. */
+
+
+/* ---------- the instrument ---------- */
+.bh .bh-inst { margin-top: 56px; border-top: 1px solid var(--ink); display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+@media (max-width: 960px) { .bh .bh-inst { grid-template-columns: 1fr; } }
+.bh .bh-inst > * { min-width: 0; }
+.bh .bh-gauge { padding: 26px 40px 32px 0; border-right: 1px solid var(--hair); }
+@media (max-width: 960px) { .bh .bh-gauge { padding: 24px 0 28px; border-right: 0; border-bottom: 1px solid var(--hair); } }
+.bh .bh-g-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+.bh .bh-g-num { font-size: clamp(80px, 11vw, 148px); line-height: .85; letter-spacing: -0.055em; font-variant-numeric: tabular-nums; }
+.bh .bh-g-num small { font-size: .38em; letter-spacing: -0.02em; margin-left: 6px; }
+.bh .bh-g-l { margin-top: 12px; display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap; }
+.bh .bh-g-l .ok { color: var(--ok); font-weight: 500; display: inline-flex; align-items: center; gap: 8px; }
+.bh .bh-g-l .ok i { width: 9px; height: 9px; background: var(--ok); }
+/* 100 ticks, one per percent; the reading fills them one by one */
+.bh .bh-ticks { display: grid; grid-template-columns: repeat(100, 1fr); gap: 2px; height: 34px; margin-top: 28px; align-items: end; }
+.bh .bh-ticks i { background: var(--hair); height: 60%; }
+.bh .bh-ticks i:nth-child(10n) { height: 100%; }
+.bh .bh-ticks i.on { background: var(--ink); }
+.bh .bh-ticks i { position: relative; }
+/* the partly filled tick: an ink bar scaled to the fraction, not a gradient */
+.bh .bh-ticks i.part::after { content: ""; position: absolute; inset: 0; background: var(--ink); transform-origin: 0 50%; transform: scaleX(var(--f, 0)); }
+.bh .bh-scale { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 6px; font-variant-numeric: tabular-nums; }
+.bh .bh-level { margin-top: 32px; }
+.bh .bh-lv-body { overflow: hidden; }
+.bh .bh-lv-rows { list-style: none; margin-top: 4px; }
+.bh .bh-lv-rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--hair); align-items: baseline; }
+.bh .bh-lv-rows .k { color: var(--muted); }
+.bh .bh-lv-rows .val { text-align: right; font-variant-numeric: tabular-nums; }
+.bh .bh-lv-rows .val.mono { font-size: 13.5px; }
+.bh .bh-lv-note { font-size: 13.5px; color: var(--muted); margin-top: 12px; }
+
+.bh .bh-prov { padding: 26px 0 32px 40px; }
+@media (max-width: 960px) { .bh .bh-prov { padding: 24px 0 8px; } }
+.bh .bh-prov h2 { font-size: 22px; letter-spacing: var(--track-display); font-weight: 400; }
+.bh .bh-prov ol { list-style: none; margin-top: 18px; position: relative; }
+.bh .bh-prov ol::before { content: ""; position: absolute; left: 5px; top: 10px; bottom: 24px; width: 2px; background: var(--hair); }
+.bh .bh-prov li { position: relative; padding: 0 0 18px 28px; }
+.bh .bh-prov li::before { content: ""; position: absolute; left: 0; top: 6px; width: 12px; height: 12px; background: var(--canvas); border: 2px solid var(--ink); box-sizing: border-box; }
+.bh .bh-prov li:first-child::before { background: var(--live); border-color: var(--live); }
+.bh .bh-prov .k { font-size: 13.5px; color: var(--muted); display: block; }
+.bh .bh-prov .t { display: block; margin-top: 2px; }
+.bh .bh-prov .d { display: block; color: var(--muted); font-size: 13.5px; }
+.bh .bh-prov .sample { margin-top: 6px; font-size: 12.5px; color: var(--muted); }
+
+/* ---------- the pack: map + readout ---------- */
+.bh .bh-pack { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 48px; }
+@media (max-width: 960px) { .bh .bh-pack { grid-template-columns: 1fr; } }
+.bh .bh-pack > * { min-width: 0; }
+.bh .bh-map-tools { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; }
+@media (hover: none) { .bh .bh-map-hint { display: none; } }
+.bh .bh-map { display: grid; grid-template-columns: repeat(9, 1fr); gap: 24px 10px; padding-top: 22px; outline-offset: 6px; user-select: none; -webkit-user-select: none; }
+@media (max-width: 640px) { .bh .bh-map { grid-template-columns: repeat(3, 1fr); gap: 28px 14px; } }
+.bh .bh-mod { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; padding-top: 6px; border-top: 2px solid var(--hair-strong); position: relative; transition: border-color var(--std) var(--ease); }
+.bh .bh-mod .mn { position: absolute; top: -20px; left: 0; font-size: 12px; color: var(--muted); font-family: var(--mono); letter-spacing: 0; }
+.bh .bh-mod.on { border-top-color: var(--live); }
+.bh .bh-cell { aspect-ratio: 1; background: var(--studio); transition: background-color 380ms var(--ease) calc(var(--d, 0) * 1ms), transform var(--std) var(--spring); }
+.bh .bh-cell.sel { outline: 2px solid var(--live); outline-offset: 1px; position: relative; z-index: 2; transform: scale(1.08); }
+.bh .bh-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 22px; font-size: 12.5px; color: var(--muted); }
+.bh .bh-legend .ramp { flex: 1; min-width: 120px; max-width: 220px; height: 8px; }
+.bh .bh-legend i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; vertical-align: -1px; }
+.bh .bh-read { display: grid; gap: 22px; align-content: start; }
+.bh .bh-sel-v { font-size: 56px; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.bh .bh-sel-v small { font-size: 26px; margin-left: 4px; letter-spacing: -0.02em; }
+.bh .bh-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.bh .bh-pair .n { font-size: 28px; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.bh .bh-pair .n small { font-size: 15px; margin-left: 3px; }
+.bh .kv li { padding: 11px 0; }
+/* diverging bars: up is above the pack mean, down is below; the line is the mean */
+.bh .bh-modbars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; height: 72px; position: relative; }
+.bh .bh-modbars::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--hair-strong); }
+.bh .bh-modbars i { position: relative; height: 100%; }
+.bh .bh-modbars b { position: absolute; left: 0; right: 0; bottom: 50%; height: 50%; background: var(--ink); transform-origin: 50% 100%; transform: scaleY(0); transition: transform 480ms var(--spring), background-color var(--fast) var(--ease); }
+.bh .bh-modbars b.neg { bottom: auto; top: 50%; transform-origin: 50% 0; }
+.bh .bh-modbars-l { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; font-size: 12px; color: var(--muted); text-align: center; margin-top: 4px; font-variant-numeric: tabular-nums; }
+
+/* ---------- capacity + checks ---------- */
+.bh .bh-cap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px 64px; align-items: start; }
+@media (max-width: 900px) { .bh .bh-cap { grid-template-columns: 1fr; } }
+.bh .bh-capbar { margin-top: 20px; }
+.bh .bh-capbar .track { position: relative; height: 48px; background: var(--studio); }
+.bh .bh-capbar .fill { position: absolute; inset: 0; background: var(--ink); transform-origin: 0 50%; transform: scaleX(0); }
+.bh .bh-capbar .ref { position: absolute; top: -8px; bottom: -8px; right: 0; width: 2px; background: var(--ink); }
+.bh .bh-capbar .lost { position: absolute; top: 0; bottom: 0; right: 0; border: 1px solid var(--hair-strong); border-left: 0; box-sizing: border-box; }
+.bh .bh-capbar .row { display: flex; justify-content: space-between; margin-top: 10px; font-size: 13.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.bh .bh-capbar .row b { color: var(--ink); font-weight: 400; }
+.bh .bh-checks { list-style: none; border-top: 1px solid var(--ink); margin-top: 16px; }
+.bh .bh-checks li { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 12px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--hair); }
+.bh .bh-checks .a, .bh .bh-checks .b { font-size: 15px; }
+.bh .bh-checks .b { text-align: right; }
+.bh .bh-checks .eq { font-family: var(--mono); color: var(--muted); letter-spacing: 0; font-size: 13.5px; text-align: center; min-width: 76px; }
+.bh .bh-checks .eq b { display: block; font-family: inherit; font-weight: 400; font-size: 12px; }
+.bh .bh-checks p { grid-column: 1 / -1; color: var(--muted); font-size: 13.5px; margin-top: 2px; }
+
+/* ---------- pack layouts ---------- */
+.bh .bh-topos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
+@media (max-width: 960px) { .bh .bh-topos { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .bh .bh-topos { grid-template-columns: 1fr; } }
+.bh .bh-topo { padding: 20px 24px 26px 0; border-bottom: 1px solid var(--hair); border-right: 1px solid var(--hair); }
+.bh .bh-topo:nth-child(3n) { border-right: 0; }
+.bh .bh-topo:not(:nth-child(3n+1)) { padding-left: 24px; }
+@media (max-width: 960px) {
+  .bh .bh-topo, .bh .bh-topo:nth-child(3n) { padding: 20px 20px 24px 0; border-right: 1px solid var(--hair); }
+  .bh .bh-topo:nth-child(2n) { border-right: 0; padding-left: 20px; }
+}
+@media (max-width: 600px) { .bh .bh-topo, .bh .bh-topo:nth-child(n) { padding: 20px 0 24px; border-right: 0; } }
+.bh .bh-topo .n { font-size: 40px; letter-spacing: -0.045em; line-height: 1; font-variant-numeric: tabular-nums; }
+.bh .bh-topo .n small { font-size: 13.5px; letter-spacing: var(--track); color: var(--muted); margin-left: 8px; }
+.bh .bh-topo .who { margin-top: 8px; }
+.bh .bh-topo .how { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+.bh .bh-dots { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 16px; max-width: 100%; }
+.bh .bh-dots i { width: 7px; height: 7px; background: var(--hair-strong); transform: scale(0); transition: transform 300ms var(--spring) calc(var(--k) * 4ms); }
+.bh .in .bh-dots i { transform: none; }
+.bh .bh-topo .st { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 500; margin-top: 14px; }
+.bh .bh-topo .st i { width: 9px; height: 9px; }
+
+@media (prefers-reduced-motion: reduce) { .bh .bh-dots i { transition: none; transform: none; } }

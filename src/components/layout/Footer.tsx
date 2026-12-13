@@ -1,97 +1,74 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { footerNav, site } from "@/lib/site";
-import { Wordmark } from "./Wordmark";
+import { footerNav } from "@/lib/site";
 import { FooterYear } from "./FooterYear";
+import { AppearanceChoice } from "./ThemeToggle";
 
 /**
- * Statement footer. One large grotesk closing line, then a hairline, then a
- * mono spec plate laid as columns (repository, licence, platforms, year) - no
- * bar-chained separator strip. The independence disclaimer in small print,
- * then a flat link nav of the masthead destinations. Nothing becomes a link
- * grid.
+ * Site footer (design.md, Web shell): one closing line at section-heading
+ * scale, the route index as four plain columns under muted headings, then
+ * the independence disclaimer in muted small print. No boxes, no mono plate.
  */
 export function Footer() {
   const t = useTranslations("footer");
-  const tm = useTranslations("footer.meta");
-  const tc = useTranslations("common");
-  const th = useTranslations("hero");
-
-  const meta = [
-    {
-      label: tm("repository"),
-      value: (
-        <a
-          href={site.repoUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="rule-link text-text-primary"
-        >
-          {site.repoUrl.replace("https://", "")}
-        </a>
-      ),
-    },
-    { label: tm("license"), value: tc("privateUse") },
-    { label: tm("platforms"), value: th("platforms") },
-    { label: tm("year"), value: <FooterYear /> },
-  ];
 
   return (
-    <footer data-statement-footer className="border-t border-line-strong bg-bg-primary">
-      <div className="mx-auto max-w-[1200px] px-5 py-14 sm:px-8 sm:py-16">
-        <div className="flex items-start justify-between gap-6">
-          <p className="max-w-[24ch] font-[family-name:var(--font-display)] text-[clamp(1.9rem,2vw+1rem,2.4rem)] font-medium leading-[1.05]">
-            {t("tagline")}
-          </p>
-          <Wordmark className="mt-1 shrink-0 text-[15px]" />
-        </div>
-
-        <p className="mt-5 max-w-[60ch] font-mono text-[12.5px] leading-relaxed text-text-secondary">
-          {t("blurb")}
+    <footer data-statement-footer className="border-t border-line bg-bg-primary">
+      <div className="mx-auto max-w-[var(--page-max)] px-5 pb-12 pt-16 xl:px-8">
+        <p className="max-w-[22ch] text-[clamp(2rem,1.2rem+2.6vw,3.25rem)] leading-[1.04] tracking-[var(--track-display)]">
+          {t("tagline")}
         </p>
 
-        <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-line pt-6 sm:grid-cols-4">
-          {meta.map((m) => (
-            <div key={m.label}>
-              <dt className="font-mono text-[length:var(--text-micro)] uppercase tracking-[0.14em] text-text-muted">
-                {m.label}
-              </dt>
-              <dd className="mt-1.5 break-words font-mono text-[12.5px] text-text-secondary">{m.value}</dd>
+        <nav
+          aria-label={t("navLabel")}
+          className="mt-14 grid grid-cols-2 gap-x-8 gap-y-10 border-t border-line pt-6 md:grid-cols-4"
+        >
+          {footerNav.map((col) => (
+            <div key={col.heading}>
+              <h2 className="text-[length:var(--text-ui)] tracking-[var(--track-text)] text-text-muted">
+                {t(col.heading)}
+              </h2>
+              <ul className="mt-3 space-y-0.5">
+                {col.links.map((l) => (
+                  <li key={l.key}>
+                    {"external" in l && l.external ? (
+                      <a
+                        href={l.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex min-h-9 items-center text-[length:var(--text-body)] text-text-primary underline-offset-4 hover:underline"
+                      >
+                        {t(`links.${l.key}`)}
+                      </a>
+                    ) : (
+                      <Link
+                        href={l.href}
+                        className="inline-flex min-h-9 items-center text-[length:var(--text-body)] text-text-primary underline-offset-4 hover:underline"
+                      >
+                        {t(`links.${l.key}`)}
+                      </Link>
+                    )}
+                  </li>
+                ))}
+              </ul>
             </div>
           ))}
-        </dl>
-
-        <p className="mt-8 max-w-[78ch] text-[12.5px] leading-relaxed text-text-muted">
-          {t("disclaimer")}
-        </p>
-
-        <nav aria-label={t("navLabel")} className="mt-10 border-t border-line pt-6">
-          <ul className="flex flex-wrap gap-x-6 gap-y-2">
-            {footerNav.flatMap((col) =>
-              col.links.map((l) => (
-                <li key={l.key}>
-                  {"external" in l && l.external ? (
-                    <a
-                      href={l.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-[13px] text-text-secondary transition-colors hover:text-text-primary"
-                    >
-                      {t(`links.${l.key}`)}
-                    </a>
-                  ) : (
-                    <Link
-                      href={l.href}
-                      className="text-[13px] text-text-secondary transition-colors hover:text-text-primary"
-                    >
-                      {t(`links.${l.key}`)}
-                    </Link>
-                  )}
-                </li>
-              )),
-            )}
-          </ul>
+          <div>
+            <h2 className="text-[length:var(--text-ui)] tracking-[var(--track-text)] text-text-muted">
+              {t("appearance")}
+            </h2>
+            <div className="mt-3">
+              <AppearanceChoice label={t("appearance")} />
+            </div>
+          </div>
         </nav>
+
+        <div className="mt-14 flex flex-col gap-3 border-t border-line pt-6 text-[length:var(--text-meta)] text-text-muted md:flex-row md:justify-between">
+          <p className="max-w-[78ch]">{t("disclaimer")}</p>
+          <p className="shrink-0">
+            Hanterill · <FooterYear />
+          </p>
+        </div>
       </div>
     </footer>
   );

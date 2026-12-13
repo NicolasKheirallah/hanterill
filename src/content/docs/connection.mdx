@@ -23,6 +23,15 @@ When you plug an ENET cable between your car's OBD-II port and your computer's E
 
 ## Step-by-step connection in the app
 
+<StepRail
+  steps={[
+    { title: "Plug in the ENET cable", body: "Seat the 16-pin OBD-II connector under the driver's dashboard and plug the RJ45 end into your computer's wired Ethernet adapter." },
+    { title: "Wake the vehicle", body: "Sit in the driver's seat or press the brake pedal so the instrument cluster lights up and the central gateway powers on." },
+    { title: "Select the wired Ethernet interface", body: "Hanterill ranks wired adapters with a link-local address at the top and filters out Wi-Fi, VPN, and virtual adapters.", code: "169.254.x.x" },
+    { title: "Find vehicle and activate routing", body: "Hanterill broadcasts discovery on the cable and falls back automatically to direct gateway addresses when a platform stays silent.", code: "169.254.19.1 · 169.254.1.1 (TCP 13400)" },
+  ]}
+/>
+
 1. **Plug in**: Connect the OBD-II plug under the driver's dashboard and the RJ45 plug to your computer.
 2. **Wake the car**: Sit in the driver's seat or press the brake pedal so the dashboard wakes up.
 3. **Pick your Ethernet adapter**: On the **Connection** screen in Hanterill, select your wired Ethernet adapter. The app automatically ranks wired adapters with a `169.254.x.x` address at the top and filters out Wi-Fi, VPN, and virtual adapters.

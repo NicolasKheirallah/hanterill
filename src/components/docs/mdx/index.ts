@@ -15,3 +15,5 @@ export { AdapterList } from "./AdapterList";
 export { GlossaryList } from "./GlossaryList";
 export { TaskRouter } from "./TaskRouter";
 export { ScreenShot } from "./ScreenShot";
+export { Checklist } from "./Checklist";
+export { StepRail } from "./StepRail";

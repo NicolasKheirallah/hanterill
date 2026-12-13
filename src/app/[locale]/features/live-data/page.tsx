@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { LocalizedPageHeader } from "@/components/ui/PageHeader";
-import { Section, MoreLink } from "@/components/ui/layout";
-import { Prose } from "@/components/ui/Prose";
-import { FeatureShots } from "@/components/features/FeatureShots";
+import { FeatureNext, Hero, MoreLinks, Notes, RedesignPage, Sec, ShotStrip } from "@/components/redesign/Page";
 import { LiveTelemetryChart } from "@/components/telemetry/LiveTelemetryChart";
+import { LiveCsvExport } from "@/components/telemetry/LiveCsvExport";
+import { ScopedMessages } from "@/components/i18n/ScopedMessages";
 import { liveChannels } from "@/lib/demo-data";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -17,42 +16,56 @@ export default async function LiveDataPage({ params }: { params: Promise<{ local
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("body.liveData");
+  const tp = await getTranslations("pages");
+  const tNav = await getTranslations("featureNav");
+  const tHub = await getTranslations("features.hub");
   const tc = await getTranslations("telemetry.channelNames");
+
   return (
-    <>
-      <LocalizedPageHeader id="liveData" />
+    <RedesignPage>
+      <Hero
+        crumbs={[{ href: "/features", label: tNav("crumbFeatures") }, { label: tHub("live.title") }]}
+        title={tp("liveDataTitle")}
+        lede={tp("liveDataLead")}
+      >
+        <ScopedMessages namespaces={["telemetry"]}>
+          <LiveTelemetryChart />
+        </ScopedMessages>
+      </Hero>
 
-      <Section>
-        <FeatureShots href="/features/live-data" />
+      <Sec id="channels" title={t("hChannels")}>
+        <ul className="kv rv" style={{ borderTop: "1px solid var(--ink)" }}>
+          {liveChannels.map((c) => (
+            <li key={c.id}>
+              <span className="k">{tc(c.id)}</span>
+              <span className="val">
+                {c.value} {c.unit}
+              </span>
+            </li>
+          ))}
+        </ul>
+        <LiveCsvExport />
+      </Sec>
 
-        <LiveTelemetryChart />
+      <Sec id="notes" title={t("hReading")}>
+        <Notes
+          items={[
+            { h: t("hChannels"), p: t("pChannels") },
+            {
+              h: t("hReading"),
+              p: t.rich("pReading", { strong: (chunks) => <strong style={{ fontWeight: 500, color: "var(--ink)" }}>{chunks}</strong> }),
+            },
+            { h: t("hExport"), p: t("pExport") },
+          ]}
+        />
+        <MoreLinks links={[{ href: "/docs/architecture", label: t("archDocs") }]} />
+      </Sec>
 
-        <div className="mt-10 grid items-start gap-8 lg:grid-cols-[1fr_1fr] lg:gap-16">
-          <Prose>
-            <h2>{t("hChannels")}</h2>
-            <p>{t("pChannels")}</p>
-            <h2>{t("hReading")}</h2>
-            <p>
-              {t.rich("pReading", { strong: (chunks) => <strong>{chunks}</strong> })}
-            </p>
-            <h2>{t("hExport")}</h2>
-            <p>{t("pExport")}</p>
-          </Prose>
-          <ul className="divide-y divide-line border-y border-line">
-            {liveChannels.map((c) => (
-              <li key={c.id} className="flex items-baseline justify-between py-3">
-                <span className="text-[14px] text-text-secondary">{tc(c.id)}</span>
-                <span className="tnum font-mono text-[13px] text-text-primary">
-                  {c.value} {c.unit}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="mt-6">
-          <MoreLink href="/docs/architecture">{t("archDocs")}</MoreLink>
-        </div>
-      </Section>
-    </>
+      <Sec id="screens" title={tNav("screensTitle")} lead={tNav("screensLead")}>
+        <ShotStrip href="/features/live-data" />
+      </Sec>
+
+      <FeatureNext current="live" docsLabel={t("archDocs")} />
+    </RedesignPage>
   );
 }

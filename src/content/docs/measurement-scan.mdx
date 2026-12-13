@@ -1,0 +1,110 @@
+The **Measurement scan** reads the available measurements from the modules you choose and saves every answer on your computer. Use it to get a wider snapshot than an ordinary screen reads, to see how a reading changes, or to collect data that helps add support for your car. Open it from **Tools -> Diagnostics -> Measurement scan**, or press `G` then `I`.
+
+The scan only reads. Nothing on the car is written, cleared or unlocked.
+
+## The tabs
+
+| Tab | What it is for |
+| :--- | :--- |
+| **Scan** | Choose modules and a depth, run the scan and review the results. |
+| **Repeat** | Read chosen measurements again and again to see their value and how it changes. |
+| **Drive recording** | Record every reading of a drive, including unnamed ones, to the capture folder. |
+| **History** | Compare this scan with an earlier one and see what changed. |
+| **Review** | Open a saved scan without contacting the car. |
+| **Reference** | Browse descriptions of the measurements a module could have, and read them on this car. |
+
+## Step 1: Choose the modules
+
+Click **Find modules**. Hanterill asks the car which modules it has and sorts them into two groups:
+
+- **Answered**: modules that replied. These are selected by default.
+- **Asleep or not answering**: modules the car lists but that gave no answer just now. They stay unselected. You can still pick one, and the scan then records that it stayed silent.
+
+Search by name to find a module, and use **Select all** or **Clear selection** to change the selection. A module that is asleep or unavailable in the car's current state can still be missed. If no module answers at all, turn the ignition on, check the cable and click **Find modules** again.
+
+## Step 2: Choose how thorough
+
+| Depth | What it does | How long |
+| :--- | :--- | :--- |
+| **Quick** | Reads measurements Hanterill already knows from the selected modules. | A few minutes. |
+| **Standard** | Known measurements plus a search for ones Hanterill does not know yet. It stops at the limits under **Advanced options**. | Longer, depending on the limits. |
+| **Complete** | Asks the chosen modules about every reading they could have. It keeps running while you use other pages. | Often 20–40 minutes, and an hour or more on a large selection. |
+
+**Advanced options** sets the maximum number of requests and the number of measurements per module. **Preview scan** shows how many modules and requests are planned before anything is sent.
+
+## Step 3: Check the car
+
+Before a Standard or Complete scan, Hanterill checks two things:
+
+- **Operating mode**: a scan cannot start while the car reports it is in drive. If the car is asleep, switch it on, or modules may not answer.
+- **12 V supply**: if the 12 V battery is low or cannot be read, connect a charger before a long scan.
+
+Keep the car parked with the ignition on, and keep the cable connected while the scan runs. A long scan holds modules awake, which drains the 12 V battery.
+
+## While it runs
+
+Progress shows the current stage, how many measurements have been answered and an estimate of the time left. A Complete scan keeps running if you open another page.
+
+- **Pause**, **Resume** and **Stop** are available at any time. Readings already taken are kept.
+- If the link drops, the car goes to sleep, the 12 V battery runs low or a time or read limit is reached, the scan stops at that point and notes why for each module.
+- If the 12 V voltage cannot be read three times in a row, the scan does not go on until you confirm **Continue without a voltage reading** for this scan. A confirmed low reading still stops it.
+
+## Continue or retry
+
+A stopped Complete scan keeps its results. You can continue it or read only the unanswered measurements again, for all modules or the selected ones. In most cases this works after restarting the app. When a scan can only be continued while the app stays open, the screen says so.
+
+Before continuing, Hanterill reads the car's identity again. If a different car answers, the scan stops so results are not mixed between two cars.
+
+### Second pass in the extended session
+
+Some readings only answer while a module is held in a special diagnostic mode, called the extended session. After a Complete scan you can run an optional second pass that reads again only the readings that refused the normal session. Each module returns to the normal session afterwards.
+
+This pass is off by default and makes the scan take longer. It needs a readable live 12 V voltage and does not run when the voltage is too low. It does not unlock protected information. This pass has not yet been verified on a car.
+
+## Reading the results
+
+Results show module names and recognised measurements with their units. You can search, sort and filter them:
+
+- **Readings with a value**: answers Hanterill can interpret.
+- **Answered, meaning not yet known**: the module answered, but Hanterill cannot yet interpret the reading reliably. This is not a fault.
+- **Not answered**: the module was asked but did not answer.
+
+Open a reading for its answer time, number of attempts and whether it passed the measurement checks. For a reading without a known meaning, **Check how this reading is scaled** asks the module to describe the reading. Hanterill shows what the module reports but does not yet use it to calculate values. See [DID catalogue](/docs/did-catalogue).
+
+**Repeat this reading** sends a reading straight to the **Repeat** tab.
+
+## Repeat and History
+
+**Repeat** reads chosen measurements at a set interval and shows the latest value, the lowest and highest values, the change and a trend for each one. It works on measurements that were validated in a scan.
+
+**History** compares the current scan with an earlier one for this car. It lists the readings that changed and how many of the readings answered in both scans changed. Use it to compare saved scans before and after work on the car. A changed value shows what the module reports now. It does not prove what was done to the car.
+
+## Drive recording
+
+**Drive recording** keeps every reading of a drive in the capture folder, including unnamed readings so they can be worked out afterwards. Start it while parked. It runs on its own until the time is up or you stop it. A passenger can add markers, such as *steady 50* or *regen stop*. While a recording runs, other readings from the car wait until it stops. Recordings can be replayed on the **Live measurements** screen. See [Live telemetry](/docs/live-telemetry).
+
+## Saving and sharing
+
+Scan results are saved automatically to a capture folder for this car. You can choose where new scans are saved in **Settings**, and open the folder from the completion screen with **Open capture folder**.
+
+| File | What it contains |
+| :--- | :--- |
+| **Capture folder** | Every answer, including refusals and silences, sorted by module. It may contain unmasked vehicle details. |
+| **Spreadsheet** | The readable results from **Save readings as a spreadsheet**. |
+| **Support bundle** | A masked copy for asking for help, created with **Create support bundle**. |
+
+If you choose to withhold the VIN, it is left out of the scan files, including copies that appear elsewhere in a scan. Check the privacy description before sharing any file. See [Privacy](/docs/privacy).
+
+## Survey this car
+
+If your car is not fully supported, a module survey is a quick way to help. Open **Tools -> Diagnostics -> Control units** and click **Survey this car**. The survey asks every address on the car whether a module answers, then asks each module what it is. It only reads, and it can take several minutes.
+
+The survey lists modules found, identified, asleep or unpowered, and not yet known, and says which known module list the car matches best. The saved survey file leaves out the VIN and module serial numbers, keeps part and software numbers, and never stores credentials.
+
+When you send a survey or a scan, include the car's model and model year, and what you were trying to read or what did not work. See [Get help](/docs/get-help). Sending one does not guarantee support for every module, but it gives more to work with.
+
+## Related pages
+
+- [Captures and sweeps](/docs/captures-and-sweeps): how broader captures work and how to read their coverage.
+- [Sessions and evidence](/docs/sessions-and-evidence): saved visits and comparisons.
+- [Safety](/docs/safety): the 12 V supply and what the extended session does.

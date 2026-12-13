@@ -1,13 +1,15 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { motion, AnimatePresence } from 'motion/react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { useTranslations } from 'next-intl'
 import { useReducedMotionSafe } from '@/lib/use-motion-prefs'
 import {
-  X, Search, MapPin, Hash, Share2, ArrowLeft, Route, Waypoints,
-  ChevronDown, ChevronRight, Radio,
+  X, ArrowLeft, Route, ChevronDown, ChevronRight, Crosshair,
 } from 'lucide-react'
+import { Link } from '@/i18n/navigation'
+import { Choice } from '@/components/ui/Choice'
 import {
-  BUSES, RAW_EDGES, UNIT_BY_ID, UNITS, WIRE_COLORS,
-  type Bus, type BusMessage, type ModuleDetail, type PinRow, type Segment, type Unit,
+  BUSES, RAIL_SEGMENTS, RAW_EDGES, UNIT_BY_ID, UNITS, WIRE_COLORS,
+  busStroke, formatUnitName, shortestPath,
+  type Bus, type BusMessage, type ColorMode, type ModuleDetail, type PinRow, type Segment, type Unit,
 } from '../graph'
 import modulesJson from '../data/modules.json'
 import busesJson from '../data/buses.json'
@@ -15,15 +17,17 @@ import busesJson from '../data/buses.json'
 const MODULES = modulesJson as unknown as Record<string, ModuleDetail>
 const BUS_MESSAGES = busesJson as unknown as Record<string, BusMessage[]>
 const REF_TO_UNIT = new Map(UNITS.filter((u) => u.ref).map((u) => [u.ref, u]))
+const GATEWAY_ID = UNITS.find((u) => /\bCEM\b/i.test(u.name) || u.id === 'cem')?.id ?? null
+const QUICK_UNIT_IDS = ['cem', 'vcu1', 'becm', 'ihu', 'obc', 'u-4-184']
 
 export type DrawerSel =
   | { kind: 'unit'; unit: Unit }
   | { kind: 'segment'; segment: Segment }
 
 function WireSwatch({ code }: { code: string }) {
-  if (!code || code === '-') return <>{code}</>
+  if (!code || code === '-') return <span className="text-(--ink-3)">{code || '–'}</span>
   const parts = code.split('/').map((s) => s.trim())
-  if (!parts.every((p) => WIRE_COLORS[p])) return <>{code}</>
+  if (!parts.every((p) => WIRE_COLORS[p])) return <span className="font-mono text-[11.5px] text-(--ink-3)">{code}</span>
   return (
     <span className="wire">
       <span className="sw">
@@ -43,15 +47,16 @@ function PinTable({
   onRowClick: (targetUnitId: string | null) => void
   onNetClick: (net: string) => void
 }) {
+  const t = useTranslations('network')
   const [q, setQ] = useState(initialFilter ?? '')
   const bodyRef = useRef<HTMLTableSectionElement>(null)
   const reduce = useReducedMotionSafe()
 
-  // Global pin search: apply initial filter after mount
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (initialFilter !== undefined) setQ(initialFilter)
   }, [initialFilter])
+
   const rows = useMemo(() => {
     const needle = q.trim().toLowerCase()
     if (!needle) return pins
@@ -75,48 +80,55 @@ function PinTable({
 
   return (
     <div>
-      <div className="flex items-center gap-2 border border-(--line) bg-(--surface-2) h-11 px-2.5 mb-2.5">
-        <Search size={12} className="text-(--ink-2) shrink-0" />
-        <input
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-          placeholder="Filter pins, nets, targets…"
-          className="w-full bg-transparent text-xs outline-none text-(--ink) placeholder:text-(--ink-3)"
-        />
-      </div>
+      <input
+        value={q}
+        onChange={(e) => setQ(e.target.value)}
+        placeholder={t('filterPinsPlaceholder')}
+        aria-label={t('filterPinsPlaceholder')}
+        type="search"
+        className="nw-idx-input w-full mb-2.5"
+      />
       <table className="pins">
         <thead>
-          <tr><th>Target</th><th>Net</th><th>Pin</th><th>Wire</th><th>Notes</th></tr>
+          <tr>
+            <th>{t('colTarget')}</th>
+            <th>{t('colNet')}</th>
+            <th>{t('colPin')}</th>
+            <th>{t('colWire')}</th>
+          </tr>
         </thead>
         <tbody ref={bodyRef}>
           {rows.map((p, i) => {
-            if (p.sep) return q ? null : <tr key={i}><td colSpan={5} style={{ height: 4, padding: 0 }} /></tr>
-            if (p.section) return q ? null : <tr key={i} className="sec"><td colSpan={5}>{p.section}</td></tr>
+            if (p.sep) return q ? null : <tr key={i}><td colSpan={4} style={{ height: 4, padding: 0, border: 0 }} /></tr>
+            if (p.section) return q ? null : <tr key={i} className="sec"><td colSpan={4}>{p.section}</td></tr>
             const tref = (p.target?.match(/^\d+\/\d+/) || [''])[0]
             const targetUnit = tref ? REF_TO_UNIT.get(tref) ?? null : null
             return (
               <tr
                 key={i}
-                className={`b-${p.bus ?? ''} ${targetUnit ? 'clickable' : ''}`}
+                className={targetUnit ? 'clickable' : undefined}
                 data-text={`${p.target} ${p.net} ${p.note}`.toLowerCase()}
-                title={targetUnit ? 'Highlight this connection on the diagram' : undefined}
+                title={targetUnit ? t('highlightPartnerTitle') : undefined}
                 onClick={() => onRowClick(targetUnit?.id ?? null)}
               >
-                <td>{p.target}</td>
+                <td>
+                  <div>{p.target || '–'}</div>
+                  {p.note && <div className="text-[11.5px] text-(--ink-3) mt-0.5">{p.note}</div>}
+                </td>
                 <td className="mut">
                   {p.net ? (
                     <button
+                      type="button"
                       className="netlink"
-                      title={`Trace net ${p.net} across the whole harness`}
+                      title={t('traceNetTitle', { net: p.net })}
                       onClick={(ev) => { ev.stopPropagation(); onNetClick(p.net!) }}
                     >
                       {p.net}
                     </button>
-                  ) : null}
+                  ) : '–'}
                 </td>
-                <td className="pin">{p.pin}</td>
+                <td className="pin">{p.pin || '–'}</td>
                 <td><WireSwatch code={p.color ?? ''} /></td>
-                <td className="mut">{p.note}</td>
               </tr>
             )
           })}
@@ -126,26 +138,21 @@ function PinTable({
   )
 }
 
-function Section({ title, icon, children }: { title: string; icon?: ReactNode; children: ReactNode }) {
-  return (
-    <div className="mt-7">
-      <div className="micro mb-2.5 flex items-center gap-1.5">{icon}{title}</div>
-      {children}
-    </div>
-  )
-}
-
 function UnitBody({
-  unit, pinFilterInit, pinFocus, onSelect, onPinHighlight, onNetClick,
+  unit, colorMode, pinFilterInit, pinFocus, onSelect, onPinHighlight, onNetClick,
 }: {
   unit: Unit
+  colorMode: ColorMode
   pinFilterInit?: string
   pinFocus?: string | null
   onSelect: (id: string) => void
   onPinHighlight: (unitId: string | null) => void
   onNetClick: (net: string) => void
 }) {
+  const t = useTranslations('network')
+  const [tab, setTab] = useState<'pins' | 'links' | 'mix'>('pins')
   const detail = unit.hasDetail ? MODULES[unit.id] : null
+  const pinCount = detail ? detail.pins.filter((p) => !p.sep && !p.section).length : 0
 
   const links = useMemo(() => RAW_EDGES
     .filter((e) => e.source === unit.id || e.target === unit.id)
@@ -161,29 +168,90 @@ function UnitBody({
     return [...m.entries()].sort((a, b) => b[1] - a[1])
   }, [links])
 
+  /* Unified speed-weighted Dijkstra gateway path (matches canvas trace) */
+  const gwPath = useMemo(() => {
+    if (!GATEWAY_ID || unit.id === GATEWAY_ID) return []
+    const res = shortestPath(GATEWAY_ID, unit.id)
+    if (!res) return []
+    return res.unitOrder.map((id) => UNIT_BY_ID.get(id)).filter((u): u is Unit => !!u)
+  }, [unit.id])
+
+  const uniqueLinks = useMemo(
+    () => [...new Map(links.map((l) => [l.other.id, l])).values()],
+    [links],
+  )
+
   return (
     <>
-      {busMix.length > 0 && (
-        <Section title={`Network mix · ${links.length} links`} icon={<Share2 size={11} />}>
-          <div className="flex h-2 w-full overflow-hidden border border-(--line)">
-            {busMix.map(([bus, n]) => (
-              <div key={bus} title={`${BUSES[bus].label}: ${n}`}
-                style={{ width: `${(n / links.length) * 100}%`, background: BUSES[bus].color }} />
-            ))}
+      {gwPath.length > 1 && (
+        <div className="nw-sec">
+          <div className="nw-sec-t">
+            <span>{t('gatewayPath')}</span>
+            <span>{gwPath.length - 1} {gwPath.length - 1 === 1 ? t('hopSingular') : t('hopPlural')}</span>
           </div>
-          <div className="flex flex-wrap gap-x-4 gap-y-1 mt-2">
-            {busMix.map(([bus, n]) => (
-              <span key={bus} className="inline-flex items-center gap-1.5 text-[11px] text-(--ink-2)">
-                <i className="size-2 inline-block" style={{ background: BUSES[bus].color }} />
-                {BUSES[bus].label} · {n}
+          <div className="nw-hops">
+            {gwPath.map((hop, idx) => (
+              <span key={hop.id} className="inline-flex items-center gap-1.5">
+                {idx > 0 && <span className="text-(--ink-3) text-[12px]" aria-hidden="true">→</span>}
+                <button
+                  type="button"
+                  onClick={() => onSelect(hop.id)}
+                  className={`nw-hop${hop.id === unit.id ? ' end' : ''}`}
+                >
+                  {hop.id === unit.id && <i aria-hidden="true" />}
+                  <span>{hop.ref || hop.id.toUpperCase()}</span>
+                </button>
               </span>
             ))}
           </div>
-        </Section>
+          <div className="mt-2.5">
+            <Link href="/docs/ecu-reference" className="text-[12.5px] font-medium text-(--ink) underline underline-offset-4">
+              {t('openEcuDocs')} →
+            </Link>
+          </div>
+        </div>
       )}
 
-      {detail ? (
-        <Section title={`Pin-out · ${detail.pins.filter((p) => !p.sep && !p.section).length} connections`}>
+      <div className="nw-sec">
+        <ul className="nw-kv">
+          <li>
+            <span className="k">{t('kvReference')}</span>
+            <span className="v font-mono">{unit.ref || '–'}</span>
+          </li>
+          <li>
+            <span className="k">{t('kvLinks')}</span>
+            <span className="v">{links.length} {t('connectionsLabel')}</span>
+          </li>
+          {detail?.partNumber && (
+            <li>
+              <span className="k">{t('kvPartNumber')}</span>
+              <span className="v font-mono">{detail.partNumber}</span>
+            </li>
+          )}
+          {detail?.location && (
+            <li>
+              <span className="k">{t('kvLocation')}</span>
+              <span className="v">{detail.location.replace(/-$/, '')}</span>
+            </li>
+          )}
+        </ul>
+      </div>
+
+      <Choice
+        kind="toggle"
+        value={tab}
+        onChange={setTab}
+        label={t('inspectorTabsAria')}
+        className="nw-choice-dock"
+        options={[
+          { id: 'pins', label: `${t('tabPinout')} (${pinCount})` },
+          { id: 'links', label: `${t('tabConnected')} (${uniqueLinks.length})` },
+          { id: 'mix', label: t('tabBusMix') },
+        ]}
+      />
+
+      {tab === 'pins' && (
+        detail ? (
           <PinTable
             pins={detail.pins}
             initialFilter={pinFilterInit}
@@ -191,49 +259,58 @@ function UnitBody({
             onRowClick={onPinHighlight}
             onNetClick={onNetClick}
           />
-        </Section>
-      ) : (
-        <Section title="Pin-out">
-          <div className="border border-dashed border-(--line) p-4 text-xs leading-relaxed text-(--ink-2)">
-            Pin-out detail for this unit has not been documented yet. The connections shown are
-            derived from other modules’ pin-outs and the source block diagram.
+        ) : (
+          <div className="border-l-2 border-(--ink-3) bg-(--surface-2) p-3.5 text-[13px] leading-relaxed text-(--ink-3)">
+            <div className="text-[12.5px] font-medium text-(--ink) mb-1">{t('inferredHeading')}</div>
+            {t('inferredBody')}
           </div>
-        </Section>
+        )
       )}
 
-      {links.length > 0 && (
-        <Section title="Connected units">
-          <div className="flex flex-wrap gap-1.5">
-            {[...new Map(links.map((l) => [l.other.id, l])).values()].map((l) => (
-              <button
-                key={l.other.id}
-                onClick={() => onSelect(l.other.id)}
-                className="inline-flex min-h-9 items-center gap-1.5 text-[12px] px-3 border border-(--line)
-                           hover:border-(--accent) hover:text-(--accent) transition-colors text-left"
-              >
-                <i className="size-1.5 rounded-full shrink-0" style={{ background: BUSES[l.bus].color }} />
-                {l.other.ref} {l.other.name}
-              </button>
+      {tab === 'links' && (
+        <div className="nw-bus-drops">
+          {uniqueLinks.map((l) => (
+            <button
+              key={l.other.id}
+              type="button"
+              onClick={() => onSelect(l.other.id)}
+              className="nw-chip"
+            >
+              <span className="font-mono text-[12px] text-(--ink-3)">{l.other.ref || '–'}</span>
+              <span>{formatUnitName(l.other.name)}</span>
+              <span className="text-[11.5px] text-(--ink-3)">{BUSES[l.bus].label}</span>
+            </button>
+          ))}
+        </div>
+      )}
+
+      {tab === 'mix' && busMix.length > 0 && (
+        <div>
+          <div className="flex h-2 w-full overflow-hidden border border-(--line-strong) gap-[1px] bg-(--line)">
+            {busMix.map(([bus, n]) => (
+              <div
+                key={bus}
+                title={`${BUSES[bus].label}: ${n}`}
+                style={{ width: `${(n / links.length) * 100}%`, background: busStroke(bus, colorMode) }}
+              />
             ))}
           </div>
-        </Section>
-      )}
-
-      {detail?.partNumber && (
-        <Section title="Part number" icon={<Hash size={11} />}>
-          <div className="text-sm font-semibold">{detail.partNumber}</div>
-        </Section>
-      )}
-      {detail?.location && (
-        <Section title="Location" icon={<MapPin size={11} />}>
-          <div className="text-[13px] leading-relaxed">{detail.location.replace(/-$/, '')}</div>
-        </Section>
+          <div className="flex flex-wrap gap-x-4 gap-y-1.5 mt-3">
+            {busMix.map(([bus, n]) => (
+              <span key={bus} className="inline-flex items-center gap-1.5 text-[12.5px] text-(--ink-3)">
+                <i className="size-2 inline-block" style={{ background: busStroke(bus, colorMode) }} />
+                {BUSES[bus].label} · {n}
+              </span>
+            ))}
+          </div>
+        </div>
       )}
     </>
   )
 }
 
 function MessageTable({ messages }: { messages: BusMessage[] }) {
+  const t = useTranslations('network')
   const [open, setOpen] = useState<string | null>(null)
   const [q, setQ] = useState('')
   const rows = useMemo(() => {
@@ -241,47 +318,72 @@ function MessageTable({ messages }: { messages: BusMessage[] }) {
     if (!needle) return messages
     return messages.filter((m) => `${m.id} ${m.desc} ${m.extra} ${m.hex}`.toLowerCase().includes(needle))
   }, [messages, q])
+
   return (
     <div>
-      <div className="flex items-center gap-2 border border-(--line) bg-(--surface-2) h-11 px-2.5 mb-2.5">
-        <Search size={12} className="text-(--ink-2) shrink-0" />
-        <input
-          value={q} onChange={(e) => setQ(e.target.value)}
-          placeholder="Filter message IDs, descriptions…"
-          className="w-full bg-transparent text-xs outline-none text-(--ink) placeholder:text-(--ink-3)"
-        />
-      </div>
+      <input
+        value={q}
+        onChange={(e) => setQ(e.target.value)}
+        placeholder={t('filterMessagesPlaceholder')}
+        aria-label={t('filterMessagesPlaceholder')}
+        type="search"
+        className="nw-idx-input w-full mb-2.5"
+      />
       <table className="pins">
-        <thead><tr><th style={{ width: 60 }}>ID</th><th style={{ width: 28 }}>Len</th><th>Description</th><th style={{ width: 30 }} title="Approximate rate / contents">·</th></tr></thead>
+        <thead>
+          <tr>
+            <th style={{ width: 68 }}>ID</th>
+            <th style={{ width: 30 }}>Len</th>
+            <th>{t('colDescription')}</th>
+          </tr>
+        </thead>
         <tbody>
-          {rows.map((m) => (
-            <MsgRow key={m.id} m={m} open={open === m.id} onToggle={() => setOpen(open === m.id ? null : m.id)} />
-          ))}
+          {rows.map((m) => {
+            const expandable = !!m.detail
+            const isOpen = open === m.id
+            return (
+              <MsgRow
+                key={m.id}
+                m={m}
+                open={isOpen}
+                expandable={expandable}
+                onToggle={() => setOpen(isOpen ? null : m.id)}
+              />
+            )
+          })}
         </tbody>
       </table>
     </div>
   )
 }
 
-function MsgRow({ m, open, onToggle }: { m: BusMessage; open: boolean; onToggle: () => void }) {
-  const expandable = !!m.detail
+function MsgRow({
+  m, open, expandable, onToggle,
+}: {
+  m: BusMessage
+  open: boolean
+  expandable: boolean
+  onToggle: () => void
+}) {
   return (
     <>
-      <tr className={expandable ? 'clickable' : ''} onClick={expandable ? onToggle : undefined}>
+      <tr className={expandable ? 'clickable' : undefined} onClick={expandable ? onToggle : undefined}>
         <td className="pin">
           <span className="inline-flex items-center gap-1">
-            {expandable && (open ? <ChevronDown size={10} /> : <ChevronRight size={10} />)}
-            <b className="font-semibold">{m.id}</b>
+            {expandable && (open ? <ChevronDown size={11} /> : <ChevronRight size={11} />)}
+            <span>{m.id}</span>
           </span>
         </td>
         <td className="pin">{m.len}</td>
-        <td className="mut">{m.desc || m.extra}</td>
-        <td className="mut">{m.desc ? m.extra : ''}</td>
+        <td className="mut">
+          {m.desc || m.extra || '–'}
+          {m.desc && m.extra ? <span className="ml-1.5 text-[11px]">({m.extra})</span> : null}
+        </td>
       </tr>
       {open && (
         <tr>
-          <td colSpan={4} style={{ padding: '8px 8px 10px' }}>
-            <div className="text-[11px] text-(--ink-3) mb-1.5 font-mono">{m.hex}</div>
+          <td colSpan={3} style={{ padding: '8px 0 12px' }}>
+            <div className="text-[11.5px] text-(--ink-3) mb-1.5 font-mono">{m.hex}</div>
             <pre className="msg-detail">{m.detail}</pre>
           </td>
         </tr>
@@ -291,68 +393,88 @@ function MsgRow({ m, open, onToggle }: { m: BusMessage; open: boolean; onToggle:
 }
 
 function SegmentBody({ segment, onSelect }: { segment: Segment; onSelect: (id: string) => void }) {
+  const t = useTranslations('network')
   const members = segment.members
     .map((id) => UNIT_BY_ID.get(id))
     .filter((u): u is Unit => !!u)
   const messages = BUS_MESSAGES[segment.id]
+
   return (
     <>
-      <Section title="Bus segment" icon={<Waypoints size={11} />}>
-        <div className="text-xs leading-relaxed text-(--ink-2)">
-          Shared multi-drop {BUSES[segment.bus].label} segment: every unit below talks on the
-          same pair of wires.
-        </div>
-        {(segment.speed || segment.wireH || segment.busModules) && (
-          <div className="mt-3 flex flex-col gap-1.5 text-[11.5px]">
-            {segment.speed && <div><span className="text-(--ink-3)">Speed</span>: <b>{segment.speed}</b></div>}
-            {segment.wireH && (
-              <div className="flex items-center gap-2">
-                <span className="text-(--ink-3)">Wires</span>:
-                <span className="inline-flex items-center gap-1.5">H <WireSwatch code={segment.wireH} /></span>
-                {segment.wireL && <span className="inline-flex items-center gap-1.5">L <WireSwatch code={segment.wireL} /></span>}
-              </div>
-            )}
-            {segment.busModules && <div><span className="text-(--ink-3)">On this bus</span>: {segment.busModules}</div>}
-          </div>
-        )}
-      </Section>
+      <div className="nw-sec">
+        <div className="nw-sec-t"><span>{t('busSpec')}</span></div>
+        <ul className="nw-kv">
+          <li>
+            <span className="k">{t('kvProtocol')}</span>
+            <span className="v">{BUSES[segment.bus].label}</span>
+          </li>
+          <li>
+            <span className="k">{t('kvDrops')}</span>
+            <span className="v">{members.length} {t('unitsLabel')}</span>
+          </li>
+          {segment.speed && (
+            <li>
+              <span className="k">{t('kvSpeed')}</span>
+              <span className="v font-mono">{segment.speed}</span>
+            </li>
+          )}
+          {segment.wireH && (
+            <li>
+              <span className="k">{t('kvWires')}</span>
+              <span className="v inline-flex items-center gap-2">
+                H <WireSwatch code={segment.wireH} />
+                {segment.wireL && <> · L <WireSwatch code={segment.wireL} /></>}
+              </span>
+            </li>
+          )}
+          {messages && (
+            <li>
+              <span className="k">{t('kvFrames')}</span>
+              <span className="v">{messages.length}</span>
+            </li>
+          )}
+        </ul>
+      </div>
+
       {members.length > 0 && (
-        <Section title={`${members.length} drops`}>
-          <div className="flex flex-col gap-1.5">
+        <div className="nw-sec">
+          <div className="nw-sec-t">
+            <span>{t('connectedUnits')}</span>
+            <span>{members.length}</span>
+          </div>
+          <div className="nw-bus-drops">
             {members.map((u) => (
-              <button
-                key={u.id}
-                onClick={() => onSelect(u.id)}
-                className="flex items-center gap-2.5 text-[12px] px-3 py-2 border border-(--line)
-                           hover:border-(--accent) hover:text-(--accent) transition-colors text-left"
-              >
-                <i className="size-1.5 rounded-full shrink-0" style={{ background: BUSES[segment.bus].color }} />
-                <span className="text-(--ink-3) text-[length:var(--text-micro)] min-w-10 tabular-nums">{u.ref || '—'}</span>
-                <span className="uppercase tracking-wide">{u.name}</span>
+              <button key={u.id} type="button" onClick={() => onSelect(u.id)} className="nw-chip">
+                <span className="font-mono text-[12px] text-(--ink-3)">{u.ref || '–'}</span>
+                <span>{formatUnitName(u.name)}</span>
               </button>
             ))}
           </div>
-        </Section>
+        </div>
       )}
+
       {messages && (
-        <Section title={`Message database · ${messages.length} IDs`} icon={<Radio size={11} />}>
-          <div className="text-[11px] text-(--ink-2) mb-2">
-            Live-captured frames with reverse-engineered meanings. Click an ID for byte-level notes.
+        <div className="nw-sec">
+          <div className="nw-sec-t">
+            <span>{t('messageDb')}</span>
+            <span>{messages.length} {t('framesLabel')}</span>
           </div>
           <MessageTable messages={messages} />
-        </Section>
+        </div>
       )}
     </>
   )
 }
 
 export default function DetailDrawer({
-  sel, onClose, onSelect, onBack, canBack, onTrace, pinFilterInit, pinFocus,
-  onPinHighlight, onNetClick,
+  sel, colorMode, onClose, onSelect, onCenter, onBack, canBack, onTrace,
+  pinFilterInit, pinFocus, onPinHighlight, onNetClick,
 }: {
   sel: DrawerSel | null
+  colorMode: ColorMode
   onClose: () => void
   onSelect: (id: string) => void
+  onCenter?: (id: string) => void
   onBack: () => void
   canBack: boolean
   onTrace: (fromId: string) => void
@@ -361,84 +483,138 @@ export default function DetailDrawer({
   onPinHighlight: (unitId: string | null) => void
   onNetClick: (net: string) => void
 }) {
-  const key = sel ? (sel.kind === 'unit' ? sel.unit.id : sel.segment.id) : 'none'
-  const title = sel
-    ? sel.kind === 'unit'
-      ? (sel.unit.hasDetail ? MODULES[sel.unit.id].title.replace(/^\d+\/\d+\s*/, '') : sel.unit.name)
-      : sel.segment.name
-    : ''
-  const eyebrow = sel
-    ? sel.kind === 'unit'
-      ? (sel.unit.ref ? `Unit ${sel.unit.ref}` : 'Module')
-      : `${BUSES[sel.segment.bus].label} segment`
-    : ''
+  const t = useTranslations('network')
+  const quickUnits = useMemo(
+    () => QUICK_UNIT_IDS.map((id) => UNIT_BY_ID.get(id)).filter((u): u is Unit => !!u),
+    [],
+  )
+
+  if (!sel) {
+    return (
+      <aside className="nw-dock" role="region" aria-label={t('inspectorTitle')}>
+        <div className="nw-dock-hd">
+          <div className="nw-dock-top">
+            <div className="nw-dock-eye">{t('inspectorTitle')}</div>
+          </div>
+          <div className="nw-dock-title">{t('architectureTitle')}</div>
+        </div>
+        <div className="nw-dock-body">
+          <div className="nw-sec">
+            <p className="text-[13px] leading-relaxed text-(--ink-3)">
+              {t('inspectorEmpty')}
+            </p>
+          </div>
+          <div className="nw-sec">
+            <div className="nw-sec-t">
+              <span>{t('keyUnits')}</span>
+              <span>{UNITS.length}</span>
+            </div>
+            <ul className="nw-quick">
+              {quickUnits.map((u) => (
+                <li key={u.id}>
+                  <button type="button" onClick={() => onSelect(u.id)}>
+                    <span className="font-mono text-[12.5px] text-(--ink-3)">{u.ref || '–'}</span>
+                    <span>{formatUnitName(u.name)}</span>
+                    <span className="text-(--ink-3)" aria-hidden="true">→</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="nw-sec">
+            <div className="nw-sec-t">
+              <span>{t('primaryRails')}</span>
+              <span>{RAIL_SEGMENTS.length}</span>
+            </div>
+            <ul className="nw-quick">
+              {RAIL_SEGMENTS.slice(0, 5).map((s) => (
+                <li key={s.id}>
+                  <button type="button" onClick={() => onSelect(s.id)}>
+                    <span className="font-mono text-[12px] text-(--ink-3)">{BUSES[s.bus].label}</span>
+                    <span>{s.name}</span>
+                    <span className="text-(--ink-3)" aria-hidden="true">→</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </aside>
+    )
+  }
+
+  const title = sel.kind === 'unit'
+    ? formatUnitName(sel.unit.hasDetail ? MODULES[sel.unit.id].title.replace(/^\d+\/\d+\s*/, '') : sel.unit.name)
+    : sel.segment.name
+  const domainLabel = sel.kind === 'unit' ? t(`dom_${sel.unit.domain}`) : ''
+  const eyebrow = sel.kind === 'unit'
+    ? (sel.unit.ref ? `${sel.unit.ref} · ${domainLabel}` : domainLabel)
+    : `${BUSES[sel.segment.bus].label} · ${t('busRailLabel')}`
 
   return (
-    <AnimatePresence>
-      {sel && (
-        <motion.div
-          key={key}
-          initial={{ x: 40, opacity: 0 }}
-          animate={{ x: 0, opacity: 1 }}
-          exit={{ x: 40, opacity: 0 }}
-          transition={{ type: 'spring', stiffness: 360, damping: 34 }}
-          role="region" aria-label={`${eyebrow}: ${title}`}
-          className="absolute top-3 bottom-3 right-3 w-[480px] max-w-[calc(100vw-24px)] z-40 flex flex-col
-                     border border-(--line) shadow-(--shadow) backdrop-blur-md
-                     max-[880px]:inset-x-2 max-[880px]:top-2 max-[880px]:bottom-2 max-[880px]:w-auto"
-          style={{ background: 'var(--glass)' }}
-        >
-          <div className="relative px-6 pt-5 pb-4 border-b border-(--line) shrink-0">
-            <div className="absolute top-0 left-0 w-11 h-[3px] bg-(--accent)" />
-            <div className="flex items-center gap-2 mb-1">
-              {canBack && (
-                <button onClick={onBack} aria-label="Back"
-                  className="size-8 grid place-items-center border border-(--line) bg-(--surface-2)
-                             hover:border-(--ink) transition-colors -ml-1">
-                  <ArrowLeft size={12} />
-                </button>
-              )}
-              <div className="micro">{eyebrow}</div>
-            </div>
-            <div className="text-lg font-semibold leading-snug pr-10 uppercase tracking-tight">{title}</div>
-            {sel.kind === 'unit' && (
-              <div className="mt-2.5 flex gap-2">
-                <button
-                  onClick={() => onTrace(sel.unit.id)}
-                  className="inline-flex min-h-9 items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.12em]
-                             px-3 border border-(--line) text-(--ink-2)
-                             hover:border-(--accent) hover:text-(--accent) transition-colors"
-                >
-                  <Route size={11} /> Trace path
-                </button>
-              </div>
-            )}
-            <button
-              onClick={onClose}
-              className="absolute top-4 right-4 size-10 grid place-items-center border border-(--line)
-                         bg-(--surface-2) hover:border-(--ink) transition-colors"
-              aria-label="Close"
-            >
-              <X size={15} />
+    <aside
+      className="nw-dock"
+      role="region"
+      aria-label={`${eyebrow}: ${title}`}
+    >
+      <div className="nw-dock-hd">
+        <div className="nw-dock-top">
+          {canBack && (
+            <button type="button" onClick={onBack} aria-label={t('back')} className="nw-sq" style={{ width: 36, height: 36 }}>
+              <ArrowLeft size={14} />
             </button>
+          )}
+          <div className="nw-dock-eye">
+            {sel.kind === 'unit' && sel.unit.ref && (
+              <span className="font-mono text-(--ink)">{sel.unit.ref}</span>
+            )}
+            <span className="truncate">
+              {sel.kind === 'unit' ? domainLabel : `${BUSES[sel.segment.bus].label} · ${t('busRailLabel')}`}
+            </span>
           </div>
+          <button
+            type="button"
+            onClick={onClose}
+            className="nw-sq"
+            style={{ width: 36, height: 36 }}
+            aria-label={t('close')}
+          >
+            <X size={15} />
+          </button>
+        </div>
 
-          <div className="overflow-y-auto px-6 pb-10 grow">
-            {sel.kind === 'unit' ? (
-              <UnitBody
-                unit={sel.unit}
-                pinFilterInit={pinFilterInit}
-                pinFocus={pinFocus}
-                onSelect={onSelect}
-                onPinHighlight={onPinHighlight}
-                onNetClick={onNetClick}
-              />
-            ) : (
-              <SegmentBody segment={sel.segment} onSelect={onSelect} />
+        <div className="nw-dock-title">{title}</div>
+
+        {sel.kind === 'unit' && (
+          <div className="nw-dock-acts">
+            <button type="button" onClick={() => onTrace(sel.unit.id)} className="nw-dock-btn">
+              <Route size={13} /> {t('tracePath')}
+            </button>
+            {onCenter && (
+              <button type="button" onClick={() => onCenter(sel.unit.id)} className="nw-dock-btn">
+                <Crosshair size={13} /> {t('centerUnit')}
+              </button>
             )}
           </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+        )}
+      </div>
+
+      <div className="nw-dock-body">
+        {sel.kind === 'unit' ? (
+          <UnitBody
+            key={sel.unit.id}
+            unit={sel.unit}
+            colorMode={colorMode}
+            pinFilterInit={pinFilterInit}
+            pinFocus={pinFocus}
+            onSelect={onSelect}
+            onPinHighlight={onPinHighlight}
+            onNetClick={onNetClick}
+          />
+        ) : (
+          <SegmentBody key={sel.segment.id} segment={sel.segment} onSelect={onSelect} />
+        )}
+      </div>
+    </aside>
   )
 }

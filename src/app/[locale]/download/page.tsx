@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
-import { LocalizedPageHeader } from "@/components/ui/PageHeader";
-import { Section, MoreLink } from "@/components/ui/layout";
-import { Prose } from "@/components/ui/Prose";
+import { Hero, MoreLinks, Notes, RedesignPage, Sec } from "@/components/redesign/Page";
 import { DownloadPanel } from "@/components/download/DownloadPanel";
-import { Figure } from "@/components/ui/layout";
+import { VerifyCommand } from "@/components/download/VerifyCommand";
+import { AdapterConfigurator } from "@/components/adapters/AdapterConfigurator";
+import { ScopedMessages } from "@/components/i18n/ScopedMessages";
 import { AdapterList } from "@/components/docs/mdx/AdapterList";
 import { getLatestRelease } from "@/lib/github";
 import { site } from "@/lib/site";
@@ -18,7 +18,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 async function Panel() {
   const release = await getLatestRelease();
-  return <DownloadPanel release={release} />;
+  return (
+    <ScopedMessages namespaces={["download", "pricing", "platforms"]}>
+      <DownloadPanel release={release} />
+    </ScopedMessages>
+  );
 }
 
 export default async function DownloadPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -28,67 +32,67 @@ export default async function DownloadPage({ params }: { params: Promise<{ local
   const td = await getTranslations("download");
   const tc = await getTranslations("common");
   const tp = await getTranslations("pricing");
+  const tPages = await getTranslations("pages");
+
   return (
-    <>
-      <LocalizedPageHeader id="download" />
+    <RedesignPage>
+      <Hero title={tPages("downloadTitle")} lede={tPages("downloadLead")}>
+        <Suspense
+          fallback={
+            <div role="status" style={{ height: 280, borderTop: "1px solid var(--ink)", background: "var(--studio)" }}>
+              <span className="sr-only">{tc("loading")}</span>
+            </div>
+          }
+        >
+          <Panel />
+        </Suspense>
+      </Hero>
 
-      <Section>
-        <div className="grid items-start gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
-          <Suspense
-            fallback={
-              <div role="status" className="h-72 rounded-sm border border-line bg-surface">
-                <span className="sr-only">{tc("loading")}</span>
-              </div>
-            }
-          >
-            <Panel />
-          </Suspense>
+      <Sec id="verify" title={t("hVerify")}>
+        <Notes
+          items={[
+            { h: t("hSource"), p: t("pSource") },
+            { h: t("hVerify"), p: t("pVerify") },
+            { h: t("hCadence"), p: t("pCadence") },
+          ]}
+        />
+        <VerifyCommand />
+        <MoreLinks
+          links={[
+            { href: "/changelog", label: t("changelogLink") },
+            { href: "/docs/releases", label: t("releasesDocsLink") },
+            { href: site.releasesUrl, label: t("allReleasesLink"), external: true },
+          ]}
+        />
+      </Sec>
 
-          <Prose>
-            <h2>{t("hSource")}</h2>
-            <p>{t("pSource")}</p>
-            <h2>{t("hVerify")}</h2>
-            <p>{t("pVerify")}</p>
-            <h2>{t("hCadence")}</h2>
-            <p>{t("pCadence")}</p>
-          </Prose>
-        </div>
-
-        <div className="mt-8 flex flex-wrap gap-6">
-          <MoreLink href="/changelog">{t("changelogLink")}</MoreLink>
-          <MoreLink href="/docs/releases">{t("releasesDocsLink")}</MoreLink>
-          <MoreLink href={site.releasesUrl} external>
-            {t("allReleasesLink")}
-          </MoreLink>
-        </div>
-
-        {/* The adapters question is asked before the download, not after it. */}
-        <div className="mt-2xl grid items-start gap-10 border-t border-line pt-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-16">
-          <Prose>
-            <h2>{t("hHardware")}</h2>
+      <Sec id="hardware" title={t("hHardware")} lead={td("adaptersCaption")}>
+        <ScopedMessages namespaces={["adaptersPage"]}>
+          <AdapterConfigurator />
+        </ScopedMessages>
+        <div className="pg-notes" style={{ marginTop: 48 }}>
+          <div className="rv">
+            <h3>{t("hHardware")}</h3>
             <p>{t("pHardware")}</p>
-            <h2>{t("hBudget")}</h2>
+            <h3 style={{ marginTop: 28 }}>{t("hBudget")}</h3>
             <p>{t("pBudget")}</p>
-          </Prose>
-          <Figure caption={td("adaptersCaption")}>
+          </div>
+          <div className="rv">
             <AdapterList />
-          </Figure>
-        </div>
-
-        <div className="mt-2xl max-w-[36rem] border-t border-line-strong pt-6">
-          <h2 className="font-[family-name:var(--font-display)] text-[1.375rem] text-text-primary">
-            {td("licenseHeading")}
-          </h2>
-          <p className="mt-2 text-[15px] font-medium text-text-primary">{site.license.short}</p>
-          <p className="mt-1.5 text-[14px] leading-relaxed text-text-secondary">{site.license.line}</p>
-          <p className="mt-3 text-[14px] leading-relaxed text-text-secondary">
-            <span className="font-medium text-text-primary">{tp("promise")}</span> {tp("commercial")}
-          </p>
-          <div className="mt-4">
-            <MoreLink href="/docs/license">{td("readLicense")}</MoreLink>
           </div>
         </div>
-      </Section>
-    </>
+      </Sec>
+
+      <Sec id="license" title={td("licenseHeading")}>
+        <div className="rv" style={{ borderTop: "1px solid var(--ink)", paddingTop: 20, maxWidth: "60ch" }}>
+          <p className="mono" style={{ fontSize: 13.5, color: "var(--ink)" }}>{site.license.short}</p>
+          <p className="muted" style={{ marginTop: 10, fontSize: 17, lineHeight: 1.55 }}>{site.license.line}</p>
+          <p className="muted" style={{ marginTop: 12, fontSize: 15, lineHeight: 1.5 }}>
+            <span style={{ fontWeight: 500, color: "var(--ink)" }}>{tp("promise")}</span> {tp("commercial")}
+          </p>
+          <MoreLinks links={[{ href: "/docs/license", label: td("readLicense") }]} />
+        </div>
+      </Sec>
+    </RedesignPage>
   );
 }

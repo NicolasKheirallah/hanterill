@@ -18,21 +18,36 @@ export type Release = {
 };
 
 const API = "https://api.github.com";
-const HEADERS = { Accept: "application/vnd.github+json", "User-Agent": "hanterill-website" };
+const HEADERS: Record<string, string> = {
+  Accept: "application/vnd.github+json",
+  "User-Agent": "hanterill-website",
+  ...(process.env.GITHUB_TOKEN ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}),
+};
 
-async function getJson<T>(path: string): Promise<T | null> {
-  try {
-    const res = await fetch(`${API}${path}`, {
-      headers: HEADERS,
-      signal: AbortSignal.timeout(4000),
-    });
-    if (!res.ok) return null;
-    return (await res.json()) as T;
-  } catch {
-    // Network failure, timeout, rate limit, invalid JSON: the site
-    // renders its offline fallback instead of failing.
-    return null;
-  }
+// Deduplicate and memoize build-time GitHub API requests across all static
+// routes and locales so a single `next build` makes at most 1 request per
+// endpoint instead of 80+ (which exceeds GitHub's 60 req/hr unauthenticated cap).
+const jsonCache = new Map<string, Promise<unknown>>();
+
+function getJson<T>(path: string): Promise<T | null> {
+  const cached = jsonCache.get(path);
+  if (cached) return cached as Promise<T | null>;
+  const pending = (async () => {
+    try {
+      const res = await fetch(`${API}${path}`, {
+        headers: HEADERS,
+        signal: AbortSignal.timeout(4000),
+      });
+      if (!res.ok) return null;
+      return (await res.json()) as T;
+    } catch {
+      // Network failure, timeout, rate limit, invalid JSON: the site
+      // renders its offline fallback instead of failing.
+      return null;
+    }
+  })();
+  jsonCache.set(path, pending);
+  return pending;
 }
 
 /**
@@ -112,6 +127,59 @@ export async function getTags(limit = 12): Promise<string[]> {
   );
   if (!data) return [];
   return data.map((d) => d.ref.replace("refs/tags/", "")).reverse();
+}
+
+export type Contributor = {
+  login: string;
+  avatarUrl: string;
+  profileUrl: string;
+  contributions: number;
+};
+
+const KNOWN_CONTRIBUTORS: Contributor[] = [
+  {
+    login: "NicolasKheirallah",
+    avatarUrl: "https://github.com/NicolasKheirallah.png?size=96",
+    profileUrl: "https://github.com/NicolasKheirallah",
+    contributions: 0,
+  },
+  {
+    login: "kylegordon",
+    avatarUrl: "https://github.com/kylegordon.png?size=96",
+    profileUrl: "https://github.com/kylegordon",
+    contributions: 0,
+  },
+];
+
+/** Repository contributors from GitHub, merged with known project contributors. */
+export async function getContributors(limit = 30): Promise<Contributor[]> {
+  const data = await getJson<
+    {
+      login: string;
+      avatar_url: string;
+      html_url: string;
+      contributions: number;
+      type?: string;
+    }[]
+  >(`/repos/${site.repo}/contributors?per_page=${limit}`);
+
+  const byLogin = new Map<string, Contributor>();
+  if (data && Array.isArray(data)) {
+    for (const c of data) {
+      if (c.type === "Bot" || c.login.endsWith("[bot]")) continue;
+      byLogin.set(c.login.toLowerCase(), {
+        login: c.login,
+        avatarUrl: c.avatar_url.includes("?") ? `${c.avatar_url}&s=96` : `${c.avatar_url}?s=96`,
+        profileUrl: c.html_url,
+        contributions: c.contributions,
+      });
+    }
+  }
+  for (const k of KNOWN_CONTRIBUTORS) {
+    const key = k.login.toLowerCase();
+    if (!byLogin.has(key)) byLogin.set(key, k);
+  }
+  return [...byLogin.values()];
 }
 
 export function formatBytes(bytes: number): string {

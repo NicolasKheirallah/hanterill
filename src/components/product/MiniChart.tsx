@@ -1,6 +1,7 @@
 "use client";
 import { useId } from "react";
-import { motion } from "motion/react";
+import { m } from "motion/react";
+import { MotionRoot } from "@/components/ui/MotionRoot";
 import { useReducedMotionSafe } from "@/lib/use-motion-prefs";
 import { cn } from "@/lib/cn";
 import { EASE } from "@/lib/motion";
@@ -52,7 +53,7 @@ export function MiniChart({ data, min, max, unit, label, height = 120, className
     <figure className={cn("relative", className)}>
       {label ? (
         <figcaption className="mb-1.5 flex items-baseline justify-between font-mono text-[length:var(--text-micro)] text-text-muted">
-          <span className="uppercase tracking-[length:var(--track-label)]">{label}</span>
+          <span className="tracking-[length:var(--track-label)]">{label}</span>
           <span className="tnum text-text-secondary">
             {last?.toFixed(1)}
             {unit ? ` ${unit}` : ""}
@@ -96,7 +97,8 @@ export function MiniChart({ data, min, max, unit, label, height = 120, className
                 a static full-length line (identical on the server and the
                 client's first pass, so hydration matches), and the mount-time
                 re-key is what plays the one-off draw. */}
-            <motion.path
+            <MotionRoot>
+            <m.path
               key={animate ? "draw" : "static"}
               d={d}
               fill="none"
@@ -108,12 +110,13 @@ export function MiniChart({ data, min, max, unit, label, height = 120, className
               animate={{ pathLength: 1 }}
               transition={{ duration: animate ? 0.9 : 0, ease: EASE.standard }}
             />
+            </MotionRoot>
           </g>
         </svg>
         <span
           aria-hidden
           className={cn(
-            "pointer-events-none absolute h-[5px] w-[5px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent",
+            "pointer-events-none absolute h-[5px] w-[5px] -translate-x-1/2 -translate-y-1/2 rounded-none bg-accent",
             // `live` is what marks this as a running trace; the pulse class is
             // the extra signal, and it is dropped under reduced motion.
             live && animate && "motion-safe:animate-pulse-dot",

@@ -56,7 +56,7 @@ export function Legend({
   return (
     <p
       className={cn(
-        "font-mono text-[length:var(--text-micro)] uppercase tracking-[length:var(--track-label)] text-text-muted",
+        " text-[length:var(--text-micro)] text-text-muted",
         className,
       )}
     >
@@ -78,9 +78,9 @@ export function SectionHeading({
 }) {
   return (
     <div className={cn("max-w-[46rem]", className)}>
-      <As className="text-[clamp(1.875rem,2.2vw+1rem,2.75rem)] leading-[1.1]">{title}</As>
+      <As className="text-[clamp(1.625rem,1rem+1.6vw,2.5rem)] leading-[1.1]">{title}</As>
       {lead ? (
-        <p className="mt-5 max-w-[60ch] text-[length:var(--text-prose)] leading-relaxed text-text-secondary">
+        <p className="mt-4 max-w-[60ch] text-[length:var(--text-prose)] leading-[1.5] text-text-muted">
           {lead}
         </p>
       ) : null}

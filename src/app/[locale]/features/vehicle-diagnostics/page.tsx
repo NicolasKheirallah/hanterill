@@ -2,12 +2,11 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { LocalizedPageHeader } from "@/components/ui/PageHeader";
-import { Section, MoreLink } from "@/components/ui/layout";
-import { Prose } from "@/components/ui/Prose";
-import { FeatureShots } from "@/components/features/FeatureShots";
-import { ScanSimulator } from "@/components/features/ScanSimulator";
-import { EcuTopology } from "@/components/architecture/EcuTopology";
+import { FeatureNext, Hero, RedesignPage, Sec, ShotStrip } from "@/components/redesign/Page";
+import { BeforeAfter, DiagScan, FaultList, Registry } from "@/components/diagnostics/diag-client";
+import { ScopedMessages } from "@/components/i18n/ScopedMessages";
+import { ecuStats } from "@/lib/ecus";
+import "@/components/diagnostics/diag-page.css";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -17,43 +16,63 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function VehicleDiagnosticsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const t = await getTranslations("body.vehicleDiagnostics");
+  const t = await getTranslations("diagPage");
+  const tb = await getTranslations("body.vehicleDiagnostics");
+  const tNav = await getTranslations("featureNav");
+  const tHub = await getTranslations("features.hub");
+
+  const reads: [string, string, string][] = [
+    [t("reads.0"), "#top", `${t("goAbove")} ↑`],
+    [t("reads.1"), "#faults", `${t("goFaults")} ↓`],
+    [t("reads.2"), "#faults", `${t("goFaults")} ↓`],
+    [t("reads.3"), "#compare", `${t("goCompare")} ↓`],
+    [t("reads.4"), "#inventory", `${t("goInventory")} ↓`],
+    [t("reads.5"), "/docs/dtc-scanning", `${t("goDocs")} →`],
+  ];
+
   return (
-    <>
-      <LocalizedPageHeader id="vehicleDiagnostics" />
+    <ScopedMessages namespaces={["demo", "diagPage"]}>
+    <RedesignPage className="dg">
+      <Hero
+        crumbs={[{ href: "/features", label: tNav("crumbFeatures") }, { label: tHub("diagnostics.title") }]}
+        title={t("title")}
+        lede={t("lede")}
+        tagline={[t("tagline")]}
+      >
+        <DiagScan />
+      </Hero>
 
-      <Section>
-        <FeatureShots href="/features/vehicle-diagnostics" />
+      <Sec id="reads" title={t("readsTitle")} lead={t("readsLead")}>
+        <ol className="pg-list rv">
+          {reads.map(([label, href, go]) => (
+            <li key={label}>
+              <span>{label}</span>
+              {href.startsWith("#") ? <a href={href}>{go}</a> : <Link href={href}>{go}</Link>}
+            </li>
+          ))}
+        </ol>
+      </Sec>
 
-        <div className="grid items-start gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
-          <Prose>
-            <h2>{t("hDiscovery")}</h2>
-            <p>{t("pDiscovery")}</p>
-            <h2>{t("hFaults")}</h2>
-            <p>{t("pFaults")}</p>
-            <h2>{t("hClearing")}</h2>
-            <p>{t("pClearing")}</p>
-            <h2>{t("hDid")}</h2>
-            <p>{t("pDid")}</p>
-            <h2>{t("hInventory")}</h2>
-            <p>{t("pInventory")}</p>
-            <h2>{t("hEvidence")}</h2>
-            <p>
-              {t.rich("pEvidence", {
-                link: (chunks) => <Link href="/features/sessions-and-evidence">{chunks}</Link>,
-              })}
-            </p>
-          </Prose>
-          <div>
-            <ScanSimulator />
-            <div className="mt-4">
-              <MoreLink href="/docs/dtc-scanning">{t("dtcDocs")}</MoreLink>
-            </div>
-          </div>
-        </div>
-      </Section>
+      <Sec id="faults" title={t("faultsTitle")} lead={t("faultsLead")}>
+        <FaultList />
+      </Sec>
 
-      <EcuTopology />
-    </>
+      <Sec id="compare" title={t("cmpTitle")} lead={t("cmpLead")}>
+        <BeforeAfter />
+        <p className="small muted" style={{ marginTop: 14 }}>{t("cmpNote")}</p>
+      </Sec>
+
+      <Sec id="inventory" title={t("invTitle")} lead={t("invLead", { total: ecuStats.registered, dtc: ecuStats.dtc })}>
+        <Registry />
+        <p className="small muted" style={{ marginTop: 14 }}>{t("invNote")}</p>
+      </Sec>
+
+      <Sec id="screens" title={tNav("screensTitle")} lead={tNav("screensLead")}>
+        <ShotStrip href="/features/vehicle-diagnostics" />
+      </Sec>
+
+      <FeatureNext current="diagnostics" docsLabel={tb("dtcDocs")} />
+    </RedesignPage>
+    </ScopedMessages>
   );
 }

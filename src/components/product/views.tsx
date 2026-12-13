@@ -36,7 +36,7 @@ export function OverviewView() {
   return (
     <div className="space-y-5">
       <div>
-        <div className="font-mono text-[length:var(--text-micro)] uppercase tracking-wider text-text-muted">{t("vehicle")}</div>
+        <div className=" text-[length:var(--text-micro)] text-text-muted">{t("vehicle")}</div>
         <div className="mt-1 text-[15px] text-text-primary">{demoVehicle.model}</div>
         <div className="text-[13px] text-text-secondary">{td("vehicleVariant")}</div>
       </div>
@@ -69,7 +69,7 @@ export function BatteryView() {
         <Field label={t("packTemp")} value={`${batteryDemo.tempMin.toFixed(1)} ${tr("rangeTo")} ${batteryDemo.tempMax.toFixed(1)} °C`} />
       </div>
       <div>
-        <div className="mb-1.5 font-mono text-[length:var(--text-micro)] uppercase tracking-[length:var(--track-label)] text-text-muted">
+        <div className="mb-1.5 text-[length:var(--text-micro)] text-text-muted">
           {t("potentialsCaption")}
         </div>
         {/* A miniature of the 108-potential pack. It is a picture of the

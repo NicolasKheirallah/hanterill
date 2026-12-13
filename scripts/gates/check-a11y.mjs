@@ -1,6 +1,7 @@
 // Gate oracle: structural accessibility checks (grep-level assertions).
 // Prints A11Y_PASSED when all pass. Deep a11y judgement stays a manual gate.
 import { readFile } from "node:fs/promises";
+import { existsSync } from "node:fs";
 import { join } from "node:path";
 
 const ROOT = process.cwd();
@@ -12,18 +13,20 @@ function expect(cond, name, detail) {
 }
 const read = (p) => readFile(join(ROOT, p), "utf8");
 
-const gallery = await read("src/components/screenshots/ScreenshotGallery.tsx");
+// The full-size screenshot view (homepage and /screenshots) is a modal dialog
+// that traps Tab among its own buttons and is localized.
+const gallery = await read("src/components/home/Screens.tsx");
 expect(/role="dialog"/.test(gallery) && /aria-modal/.test(gallery), "gallery dialog semantics", "missing");
 expect(
-  /e\.key !== "Tab"|e\.key === "Tab"/.test(gallery) &&
-    /querySelectorAll/.test(gallery) &&
-    /tabIndex >= 0/.test(gallery),
+  /e\.key === "Tab"/.test(gallery) && /querySelectorAll<HTMLButtonElement>\("button:not\(\[disabled\]\)"\)/.test(gallery),
   "gallery focus trap",
-  "no trap, or not filtering to focusable nodes",
+  "no trap, or not filtering to enabled buttons",
 );
-expect(/useTranslations\(/.test(gallery), "gallery localized", "hardcoded strings");
+expect(/useTranslations\("landing\.screens"\)/.test(gallery), "gallery localized", "hardcoded strings");
 
-const search = await read("src/components/command/SiteCommand.tsx");
+// The palette is two files: the always-loaded shell and the lazy dialog.
+const search =
+  (await read("src/components/command/SiteCommand.tsx")) + (await read("src/components/command/CommandDialog.tsx"));
 expect(/role="dialog"/.test(search) && /aria-modal/.test(search), "command palette dialog semantics", "missing");
 expect(/restore|prevActive|lastFocus/.test(search), "command palette focus restore", "no restore");
 // The trap must handle Tab in both directions AND filter to nodes that can
@@ -74,9 +77,9 @@ const rawHook = [];
 for (const f of [
   "src/components/product/MiniChart.tsx",
   "src/components/features/ScanSimulator.tsx",
-  "src/components/battery/BatteryMatrixSection.tsx",
+  "src/components/battery/battery-client.tsx",
+  "src/components/home/landing-client.tsx",
   "src/components/telemetry/LiveTelemetryChart.tsx",
-  "src/components/screenshots/ScreenshotGallery.tsx",
 ]) {
   const src = await read(f);
   if (/import\s*\{[^}]*\buseReducedMotion\b[^}]*\}\s*from\s*"motion\/react"/.test(src)) {
@@ -90,8 +93,9 @@ const sidebar = await read("src/components/docs/DocsSidebar.tsx");
 expect(/aria-current/.test(sidebar), "docs sidebar aria-current", "missing");
 expect(/endsWith\("\/"\)/.test(sidebar), "docs sidebar normalises the trailing slash", "raw comparison");
 
-const packView = await read("src/components/battery/BatteryPackView.tsx");
-expect(/role="status"/.test(packView), "3d loading placeholder announced", "missing role=status");
+// The 3D pack view was removed with the move to Spec Grammar (D-007); the flat
+// cell map carries the same data, so there is no loading placeholder left.
+expect(!existsSync(join(ROOT, "src/components/battery/BatteryPack3D.tsx")), "3d pack view retired", "BatteryPack3D.tsx is back");
 
 const header = await read("src/components/layout/Header.tsx");
 expect(/aria-controls/.test(header) && /Escape/.test(header), "header menu wiring", "missing aria-controls/escape");
@@ -106,8 +110,14 @@ expect(/aria-live/.test(scan), "scan status announced", "missing live region");
 const ecuTopo = await read("src/components/architecture/EcuTopology.tsx");
 expect(/aria-live/.test(ecuTopo) || /role="status"/.test(ecuTopo), "ecu detail announced", "missing live region");
 
-const matrix = await read("src/components/battery/BatteryMatrixSection.tsx");
-expect(/role="row"|role="gridcell"|role="rowheader"|role="columnheader"/.test(matrix), "matrix grid roles", "incomplete grid pattern");
+// The cell maps (homepage and Battery health) are one listbox of 108 options,
+// moved through with the arrow keys; the selected cell is the active descendant.
+for (const f of ["src/components/home/landing-client.tsx", "src/components/battery/battery-client.tsx"]) {
+  const map = await read(f);
+  expect(/role="listbox"/.test(map) && /role="option"/.test(map), `cell map roles (${f})`, "missing listbox/option");
+  expect(/aria-activedescendant/.test(map) && /ArrowDown/.test(map), `cell map keyboard (${f})`, "missing active descendant or arrow keys");
+  expect(/aria-live="polite"/.test(map), `cell map announces (${f})`, "missing live region");
+}
 
 const chart = await read("src/components/telemetry/LiveTelemetryChart.tsx");
 expect(!/getComputedStyle[^]*getComputedStyle/.test(chart) || /themeVars|cachedVars|varsRef/.test(chart), "chart per-frame getComputedStyle", "still computed every frame");

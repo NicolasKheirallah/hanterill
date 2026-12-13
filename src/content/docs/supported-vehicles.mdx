@@ -28,7 +28,16 @@ SPA underpins the larger 60-series and 90-series Volvos (**XC60, S60, V60, S90, 
 SEA underpins the **Volvo EX30**, **Polestar 4**, and **Zeekr 001 / 009 / X**.
 
 - **Direct gateway connection**: Unlike CMA cars that broadcast their presence as soon as you plug in, SEA vehicles often stay silent on UDP broadcast. Hanterill automatically falls back to connecting directly to the SEA gateway (`169.254.19.1`), which has been verified on a live 2024 Zeekr 001.
-- **Battery and module catalogues**: The 25-module SEA1 catalogue and the battery pack layouts for the EX30 (49/51 kWh LFP and 69 kWh NMC) and Polestar 4 / Zeekr 001 (100 kWh NMC) are built into the app and are currently in **Testing**.
+- **Battery and module catalogues**: The SEA1 module catalogue and the battery pack layouts for the EX30 (49/51 kWh LFP and 69 kWh NMC) and Polestar 4 / Zeekr 001 (100 kWh NMC) are built into the app and are currently in **Testing**.
+
+#### Polestar 4
+
+Polestar 4 support is being built with the help of contributor Kyle Gordon, whose read-only research on his own 2026 UK Polestar 4 is the source for the Polestar 4 readings in the app.
+
+- **Detection (since 0.3.2)**: A Polestar 4 announces an all-zero placeholder VIN during network discovery. Hanterill ignores it, reads the real VIN from the car, recognises the Polestar 4 model code and selects the Polestar 4 profile automatically. This detection has been verified on a Polestar 4.
+- **Battery**: The 110-group cell matrix, pack voltage and current, cell temperatures, charge and discharge counters, and the 12 V rails decode from the Polestar 4 profile. These decodes come from the research source and have not yet been confirmed in a Hanterill capture. The battery's state-of-health readings report fixed values on this car, so Hanterill shows no battery health verdict for a Polestar 4.
+- **Body, chassis and parking brake**: Doors, windows, mirrors, lamps, seats, suspension, steering and brake readings are mapped from the same source. Parking-brake state decoding has been checked against five recorded apply-and-release cycles.
+- **Status**: Testing. Treat Polestar 4 readings as provisional until they are reproduced in Hanterill's own captures.
 
 ### SPA2 (Volvo EX90 and Polestar 3) - Research
 

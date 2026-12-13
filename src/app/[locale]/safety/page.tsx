@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { LocalizedPageHeader } from "@/components/ui/PageHeader";
-import { Section } from "@/components/ui/layout";
-import { Prose } from "@/components/ui/Prose";
+import { Hero, Notes, RedesignPage, Sec } from "@/components/redesign/Page";
+import { HoldConfirm } from "@/components/home/LandingControls";
+import { ScopedMessages } from "@/components/i18n/ScopedMessages";
 import { SafetySection } from "@/components/sections/SafetySection";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -15,30 +15,29 @@ export default async function SafetyPage({ params }: { params: Promise<{ locale:
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("body.safety");
+  const tp = await getTranslations("pages");
   return (
-    <>
-      <LocalizedPageHeader id="safety" />
+    <RedesignPage>
+      <Hero title={tp("safetyTitle")} lede={tp("safetyLead")} solo />
 
-      <Section>
-        <Prose>
-          <h2>{t("hReadOnly")}</h2>
-          <p>{t("pReadOnly")}</p>
+      <Sec id="principles" title={t("hReadOnly")}>
+        <Notes
+          items={[
+            { h: t("hReadOnly"), p: t("pReadOnly") },
+            { h: t("hChanges"), p: t("pChanges") },
+            { h: t("hHv"), p: t("pHv") },
+            { h: t("hNoSubstitute"), p: t("pNoSubstitute") },
+            { h: t("hUnverified"), p: t("pUnverified") },
+          ]}
+        />
+        <ScopedMessages namespaces={["landing.safety"]}>
+          <HoldConfirm />
+        </ScopedMessages>
+      </Sec>
 
-          <h2>{t("hChanges")}</h2>
-          <p>{t("pChanges")}</p>
-
-          <h2>{t("hHv")}</h2>
-          <p>{t("pHv")}</p>
-
-          <h2>{t("hNoSubstitute")}</h2>
-          <p>{t("pNoSubstitute")}</p>
-
-          <h2>{t("hUnverified")}</h2>
-          <p>{t("pUnverified")}</p>
-        </Prose>
-      </Section>
-
-      <SafetySection />
-    </>
+      <Sec id="summary">
+        <SafetySection />
+      </Sec>
+    </RedesignPage>
   );
 }

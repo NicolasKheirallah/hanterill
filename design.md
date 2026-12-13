@@ -1,335 +1,258 @@
-# Design - Hanterill website
+# Design - Hanterill website (web profile of Spec Grammar)
 
-A locked design system for this site. Every page reads this file before emitting
-code. Do not regenerate per page - extend or amend this file when the system
-needs to grow.
+**The design contract for this site is the desktop app's
+[`DESIGN.md`](https://github.com/NicolasKheirallah/hanterill-app/blob/master/DESIGN.md),
+"Spec Grammar".** The owner set this on 2026-12-13. Read that file top to
+bottom before any UI work. This file holds only what the web needs on top of
+it: the token mapping onto this codebase, the web extensions, and the page and
+component patterns the redesign added. Where this file and the app contract
+disagree, the app contract wins, unless the entry here is listed under **Web
+extensions**.
 
-Current direction: **dark-tech instrument panel on Fluent 2 colour**. The
-layout, chrome devices, type and motion are the 2026-09-06 instrument-panel
-system; on 2026-09-28 the colour and theming were remapped to Microsoft
-Fluent 2 (the desktop app shipped the same direction in 0.2.2), replacing the
-bronze accent and the warm-ink neutrals. Token names, the dark-base /
-light-remap structure and every consumer are unchanged - only the values
-moved. Every text / surface pair passes WCAG 2.x (4.5:1 normal text, 3:1
-large text and UI) in BOTH themes; the Fluent values were checked with a
-contrast script before landing.
+The previous contract (2026-09 instrument panel, Fluent 2 colour) is retired.
+Its history is in git; its review is in `docs/review/`. Decisions referenced
+as D-nnn are in `docs/review/decision-log.md`.
 
-## Fluent 2 colour anchors (2026-09-28)
+Precedence, highest first: the owner's own words, the app's `DESIGN.md`, this
+profile, `docs/review/creative-direction.md`, the prototypes in
+`design/redesign/`, existing code.
 
-Dark is Fluent's dark theme: page `#292929`, inset bands `#1F1F1F`, cards
-`#2C2C2C`, flyouts `#313131`, text `#FFFFFF / #E0E0E0 / #AEAEAE`, hairlines
-`#3D3D3D` / `#5C5C5C`. Light is Fluent's light theme: page `#FFFFFF`, inset
-bands `#F5F5F5`, text `#242424 / #424242 / #616161`, hairlines `#E0E0E0` /
-`#D1D1D1`. Brand is communication blue: `#0F6CBD` (light links and filled
-CTAs, white label) and `#479EF5` (dark links and focus, near-black
-brand-10 `#061724` label on filled CTAs - the WinUI accent-button pairing).
-Accent tint: `#EBF3FC` light, `#082338` dark. Status, lifted for dark text
-usage: green `#0E700E` / `#54B054`, amber `#BC5006` / `#F9AE45`, red
-`#C50F1F` / `#F1707B` (Fluent's own `#C50F1F` is 2.4:1 on `#292929`), info
-blue `#0F6CBD` / `#6CB8F6`. Telemetry series (readable ≥3:1 on both
-canvases): `#3D96E8`, `#21A19A`, `#F7630C`. Canvas / 3D scene background and
-theme-color meta: `#292929` dark, `#FFFFFF` light. Print keeps a deepened
-accent (`#0F548C`) on white paper.
+## Carried from the app contract (summary, not a restatement)
 
-Where this file's older rules conflict with Fluent's published neutrals -
-"never pure white" (Fluent light background and dark foreground are
-`#FFFFFF`), the warm-hue neutrals (hue 265/85), and the bronze accent - the
-Fluent values win as of this amendment. "Never pure black" still holds: no
-surface or text in either system ships `#000000`.
+- One palette, Monochrome, System / Light / Dark (System is the default,
+  D-010). Ink selects, live amber waits, fault / warning / OK always travel
+  with a word.
+- Instrument Sans for everything; IBM Plex Mono only for plate-like values
+  (VIN, DTC codes, DIDs, addresses, file names, checksums, module numbers,
+  release formats). No uppercase mono labels.
+- Regular weight (400) for displays, figures, headings and body; Medium (500)
+  only for nav labels, button labels, status words and text below 12px.
+  Headings are never bold.
+- Nothing rounds, casts a shadow or uses a gradient, except a legend that
+  encodes a value (cell-voltage ramp).
+- Figure over muted label; hairline rows; a chosen place is marked by a 2px
+  underline the width of its label.
+- Brand boundary: no maker wordmark, badge, typeface or identity colour.
 
-## Genre
+## Token mapping (`src/app/globals.css`)
 
-Dark-tech instrument panel. Deep ink base, precision grotesk display, IBM Plex
-Mono for every identifier and number, hairline rules, tick marks, mono channel
-legends, bezel frames around the live diagnostic instruments. One desaturated
-bronze accent that reads as a warm instrument backlight. No glow, no gradient,
-no SaaS gloss. This is not an official design system - it is a web treatment
-inspired by oscilloscope and ECU-tool chrome, and `globals.css` says so in its
-stamp. Dark is the base; light is a deliberate re-map, not an inversion.
+Existing token names are kept so every consumer migrates at once; their values
+come from the app's **Surfaces and palette** table.
 
-## Macrostructure family
+| Site token | App role | Light | Dark |
+| --- | --- | --- | --- |
+| `--bg-primary`, `--surface`, `--surface-raised`, `--canvas` | Canvas | `#FFFFFF` | `#171717` |
+| `--bg-secondary`, `--studio`, `--accent-tint` | Studio | `#EFEFEF` | `#242424` |
+| `--text-primary`, `--text-secondary`, `--accent`, `--ink` | Ink | `#000000` | `#FFFFFF` |
+| `--text-muted`, `--muted`, `--status-info` | Muted | `#666666` | `#A6A6A6` |
+| `--line`, `--hair` | Hairline | `rgba(0,0,0,.12)` | `rgba(255,255,255,.14)` |
+| `--line-strong`, `--hair-strong` | Hairline strong | `rgba(0,0,0,.24)` | `rgba(255,255,255,.28)` |
+| `--control-edge` | Control edge | `#767676` | `#858585` |
+| `--accent-fg` | Text on ink | `#FFFFFF` | `#171717` |
+| `--live` / `--live-on` | Live | `#B5770F` / `#000000` | `#E8A93A` / `#000000` |
+| `--status-error` | Fault | `#B3261E` | `#FF7A6E` |
+| `--status-warning` | Warning | `#8A5A00` | `#E8B44A` |
+| `--status-ok` | OK | `#1E6B3C` | `#63C68A` |
+| `--cell-neutral` | Cell with no deviation | `#D4D4D4` | `#3D3D3D` |
 
-- **Marketing pages** (home, features hub + 4 subpages, vehicles, download):
-  **Workbench**. The live instruments (battery matrix, scan simulator, telemetry
-  canvas, 3D pack, connection diagram, session walkthrough) are the primary
-  content. Each sits in a `.bezel`-framed figure with a short mono channel
-  legend ("what you do with it" + the sample-data disclaimer). Marketing prose
-  is the minority. The variable archetypes are the hero (split diptych,
-  instrument on the right, the measurement grid behind the instrument only) and
-  the section head (a serif-free grotesk heading; a mono legend appears only
-  where it labels an instrument, never as a decorative eyebrow above prose).
-- **Content pages** (about, safety, privacy, license): **Long Document**.
-  Continuous prose in a single `--measure` (~68ch) column, grotesk section
-  heads, `.rule-ticks` dividers between major parts, no cards, no enrichment.
-  Out of scope for the overhaul; inherits tokens + display face only.
+Geometry: every `--radius-*` is `0`; `--underline: 2px`; `--edge: 2px`
+(4px under `prefers-contrast: more`); `--control-height: 44px`;
+`--header-height: 64px`; `--page-max: 1160px`; gutters 32px (20px below
+1280). Motion tokens: 110ms fast, 240ms standard, 260ms panel, easing
+`cubic-bezier(.2,.7,.2,1)`, mirrored in `src/lib/motion.ts`; springs are below.
 
-## Theme
+Type ramp (`--text-*`): small 12.5, label 13.5, body 15, prose 17 (web long
+form), section heading 26, page title 40, figure 64, strip figure 28; tracking
+-0.036em display, -0.019em text.
 
-Values are OKLCH, defined in `src/app/globals.css` under the existing token
-names. Dark is the base; light is the re-map. sRGB / hex anchors are given for
-canvas / 3D code, which cannot read CSS custom properties.
+Canvas, charts and the OG card cannot read CSS custom properties; they use
+these anchors: canvas `#FFFFFF` / `#171717`, ink `#000000` / `#FFFFFF`, muted
+`#666666` / `#A6A6A6`, live `#B5770F` / `#E8A93A`.
 
-| Token | Dark (base) | Light (re-map) |
-| --- | --- | --- |
-| `--bg-primary` | `#292929` Fluent bg1 | `#FFFFFF` |
-| `--bg-secondary` | `#1F1F1F` Fluent bg2 (inset) | `#F5F5F5` Fluent bg3 |
-| `--surface` | `#2C2C2C` card | `#FFFFFF` |
-| `--surface-raised` | `#313131` flyout | `#FFFFFF` |
-| `--text-primary` | `#FFFFFF` | `#242424` |
-| `--text-secondary` | `#E0E0E0` | `#424242` |
-| `--text-muted` | `#AEAEAE` | `#616161` |
-| `--line` | `#3D3D3D` hairline | `#E0E0E0` |
-| `--line-strong` | `#5C5C5C` bezel | `#D1D1D1` |
-| `--accent` | `#479EF5` brand on dark | `#0F6CBD` brand |
-| `--accent-hover` | `#62ABF5` | `#115EA3` |
-| `--accent-fg` | `#061724` brand-10 label on filled CTA | `#FFFFFF` |
-| `--accent-tint` | `#082338` | `#EBF3FC` |
+### Redesign scope and local aliases
 
-sRGB anchors (canvas / 3D / OG card, which cannot read CSS custom
-properties): dark panel `#292929`, text `#f5f5f5`, secondary `#d6d6d6`, line
-`#3d3d3d`, brand `#479ef5`; light page `#ffffff`, ink `#242424`, brand
-`#0f6cbd`.
+Redesigned pages are scoped so their rules reach nothing else:
 
-Carried rules:
+- `.hx` is the root of every redesigned page (`src/components/home/landing.css`).
+  It holds the shared base: `.wrap`, sections, `.sec-head`, type, `.btn`,
+  `.sq`, `.notice`, `.choice`, `.kv`, `.rv`.
+- Feature pages add a page class on the same root (`.hx.bh` for Battery
+  health) and prefix every feature rule (`bh-`), in a file beside the
+  component (`src/components/battery/battery-page.css`). Next feature pages
+  follow the same pattern with their own prefix.
+- `.hx` adds aliases, no new colours: `--fault/--warn/--ok` →
+  `--status-error/-warning/-ok`; `--ctl` 44px; `--fast` 110ms, `--std` 240ms,
+  `--ease`; `--mono`; `--track`. `--ramp-lo/--ramp-hi` set the cell legend
+  ramp (oklab canvas → ink: 16-80% dark, 14-100% light). `--spring`: Motion.
 
-- Never pure black, never pure white. Darkest panel `#12151a`; brightest text
-  `#edebe7` (~15:1 on the base panel - AAA without halation).
-- Elevation is a lighter surface, never a shadow. The four panel tokens step
-  ~3-4 lightness points apart. One shadow exists on the whole site (docs search
-  popover); nothing else casts one.
-- The accent is desaturated on dark: bronze ships at C 0.085 on ink, deepens to
-  C 0.1 on bone, never the reverse. It never glows.
-- Dark body copy carries `letter-spacing: 0.011em` and `line-height: 1.65` (set
-  once on `body`, dark only). Display type sets its own tracking in `globals.css`.
+## Web extensions (approved with the 2026-12-13 direction)
 
-Accent shows on `<= 5%` of any viewport: the wordmark brackets, one link colour
-(active nav + typographic links), the focus ring, one status marker per
-instrument, the filled primary CTA, and the selected-module emissive in the 3D
-scene. Never a fill behind a whole section, never a gradient.
+- **A1 · Display tier.** Redesigned pages use a display `h1`
+  (`clamp(44px, 6.2vw, 88px)` on the homepage, `clamp(44px, 6vw, 84px)` on
+  feature pages; line-height .98, tracking -0.045em, regular, max ~12-13ch)
+  and section `h2.sec` at `clamp(30px, 3.6vw, 44px)`, line-height 1.08.
+  One hero figure per page may go larger (homepage "108",
+  `clamp(96px, 14vw, 184px)`; Battery health SoH, `clamp(80px, 11vw, 148px)`).
+  Pages not yet redesigned keep the app's 40px page title. Between the app
+  ramp and the display tier, redesigned pages also use 20, 22 and 28px for
+  sub-heads and list figures, and 18px for a lede; nothing smaller than 12px.
+- **A2 · Motion budget.** The app is Motion 2. Redesigned pages may run:
+  one reveal per block on entering view, one "read" per instrument (en dash →
+  amber "Reading…" → value, once), the cable seat, and direct manipulation
+  (drag, throw, zoom) on the rig, cell map and screens. Nothing moves on its
+  own past five seconds without a pause control; nothing withholds content
+  until an animation runs.
+- **A3 · Homepage status line.** The app's footer status bar, on the homepage
+  only, narrating the sample session (link mark and word, sample car, session
+  clock, "Sample data · Writes ask first"). D-006: shown at every width;
+  below 640px only the link state and "Writes ask first" remain, in one 40px
+  row. `aria-hidden`; the hero announces.
+  No bottom tab bar on the web.
+- **A4 · Composition.** 12 columns on the 1160px page. Marketing sections use
+  one of three compositions (statement, instrument, ledger); two adjacent
+  sections never share one.
+- **A5 · Page transitions.** Cross-document View Transitions, cross-fade only,
+  progressive enhancement, skipped under reduced motion. Allowed, not
+  currently shipped. The theme switch cross-fades colour only
+  (`data-theme-switching`, ~260ms).
 
-Status hues (both themes lift lightness in dark; values in the Fluent 2
-anchors section above). Tone plus a word, never colour alone. Canvas / 3D
-telemetry series: Fluent blue `#3D96E8`, teal `#21A19A`, orange `#F7630C`
-(≥3:1 on both canvases); 3D pack scene background is the dark-panel anchor
-`#292929`.
+## Motion (`src/lib/spring.ts`)
 
-## Typography
+- **Springs, Apple terms.** `new Spring(x, { response, damping })`:
+  `response` is roughly seconds to settle, `damping` 1 is critically damped.
+  Substepped at 240Hz. Use `damping: 1` for ordinary UI. Go below 1 only when
+  the user's own gesture carried momentum (a throw or flick, e.g. 0.86 on a
+  screen-strip release, 0.72 on the cable plug).
+- **One ticker.** All JS motion runs through `run(ticker)` / `stop(ticker)`:
+  one shared `requestAnimationFrame` loop, `dt` capped at 50ms, which stops
+  when no ticker has anything left to move. No per-component rAF loops.
+- **Interruptible.** A spring starts from its current value and velocity; set
+  a new target, never restart from a keyframe. Grabbing something mid-flight
+  stops its ticker and hands over 1:1.
+- **Velocity handoff.** Release velocity comes from the last ~6 pointer
+  samples and goes into the spring (`x.v = vx`).
+- **Momentum projection.** Where a throw lands:
+  `project(v, d = 0.998) = (v / 1000) * d / (1 - d)`, then snap to the
+  nearest stop (the screen strip scales it by 0.35 and moves at most two
+  screens per throw).
+- **Rubber-banding.** Past an edge, offset `o` over dimension `D` follows
+  `o * D * 0.55 / (D + 0.55 * |o|)`; the spring brings it back on release.
+- **Gestures.** 10px of slack decides drag versus page scroll
+  (`touch-action: pan-y`); a sideways trackpad swipe moves 1:1 and settles
+  120ms after the wheel events stop.
+- **CSS shares the physics.** `LandingFx` samples a spring (response .55,
+  damping .78) into a `linear()` curve and sets `--spring` and `--spring-dur`
+  on `.hx`. CSS uses it only for small affordances: arrows nudging on hover,
+  the FAQ plus/minus, the privacy wire, bar growth, reveal rise. Without
+  `linear()` support it falls back to `--ease`.
+- **Reveals.** `.rv` rises 18px and fades in once, when it enters view
+  (IntersectionObserver, -8% bottom margin), staggered by `--i` × 60ms.
+  `.rv` is visible until script sets `data-fx` on `.hx`, so no-script shows
+  everything. Count-ups (`data-count`) run on a critically damped spring.
+- **Reduced motion.** Reveals become a 180ms opacity fade with no rise; springs
+  snap (`snap()`) to their target; count-ups print the final value; the cable
+  seats without animation; pulses stop. Disclosures open to `auto` height
+  directly.
 
-- **Display**: Geist, weights 400 / 500 / 600 (headings 500). Loaded via
-  `next/font/google` as `--font-geist`; `--font-display` resolves to it.
-  Tracking is set in `globals.css`: `-0.022em` on `h1`, `-0.019em` on `h2`,
-  `-0.017em` on `h3/h4`. A precision grotesk in the instrument-panel register.
-  No serif anywhere on the site, ever. No italic display.
-- **Body**: Inter, weight 400 / 450 / 500. `--font-sans`. Measure 60-75ch. On
-  dark only: `letter-spacing: 0.011em`, `line-height: 1.65`.
-- **Mono / identifier**: IBM Plex Mono, weight 400 / 500 / 600. `--font-mono`.
-  Carries every number, every protocol identifier (DoIP, UDS, ISO 13400/14229,
-  DIDs, DTC codes), the nav link row, instrument channel legends, status
-  notices, and the footer meta row. IBM drafting heritage, not a trend pick.
-- **Type scale**: six steps plus the display anchor, all in `globals.css` and
-  mirrored to Tailwind. Every size on the site resolves to one of these.
+## Page anatomy
 
-  | Token | Value | Used for |
-  | --- | --- | --- |
-  | `--text-micro` | 11px | mono channel legends, tick labels, table meta |
-  | `--text-meta` | 12px | mono row meta, status notices |
-  | `--text-ui` | 13px | dense instrument chrome |
-  | `--text-body` | 15px | UI body copy, list rows, buttons |
-  | `--text-prose` | 17px | long-form prose and leads |
-  | `--text-title` | 22px | minor section headings |
+- **Sections.** `section` has 112px vertical padding (96px on feature pages,
+  80/72px below 900px) and a 1px `--hair` top border; the hero has none.
+- **Section head.** `.sec-head`: two equal columns, `h2.sec` left, `.lede`
+  right (18px, muted, ≤58ch), bottom-aligned, 56px below (48px on feature
+  pages); one column below 900px.
+- **Ledger tops.** A list or instrument that starts a block gets a 1px ink top
+  rule (`.bench`, `.chain`, `.vlist`, `.dl`, `.faq`, `bh-` lists); rows below
+  it use `--hair`.
+- **Homepage.** Hero (display `h1` left; lede, primary + secondary button and
+  a meta line of square-bulleted facts right), then the bench: the cable rig
+  beside the readout (figure pair, five-step progress, kv rows). Then
+  hardware, battery, app screens, vehicles, safety, privacy, download, FAQ.
+- **Feature pages** (template from `design/redesign/battery-health.html`):
+  breadcrumb → hero (display `h1` + lede, tagline facts) → the instrument
+  (one large reading with its provenance) → what it reads (numbered two-column
+  ledger linking to docs) → deep views (cell map, capacity, checks, layouts:
+  as the feature needs) → screens → next (other features, one "go" link,
+  docs link).
+- **Docs and legal** use a long-document column (`--measure: 68ch`, prose
+  17/1.55).
 
-- **Type scale anchor**: `--text-display = clamp(2.5rem, 4.5vw + 1rem, 4.25rem)`.
-  **Every page `h1` uses it, without exception** - home, interior pages, the
-  docs index and articles, and `/network`. Before this the home page h1 capped
-  at 2.75rem, interior pages reached 3.75rem, docs sat at 2.25rem and
-  `/network` at 1.6rem: four treatments, a 2.4x spread, and `--text-display`
-  used nowhere at all. A page that wants a smaller title does not get one; it
-  gets a shorter title.
-- **Tracking is owned by `globals.css`** for `h1`-`h4` (`-0.022em` / `-0.019em`
-  / `-0.017em`). Components do not set their own; a local override is a bug.
-  `--track-label` (`0.12em`) is the one value for every uppercase mono label.
-  11px is the floor: nothing on the site sets type below it. The network
-  explorer's vendored chrome used to carry 9px and 10px labels; those were
-  lifted to the floor, not grandfathered.
+## Components
 
-## Spacing
+- **Buttons.** `.btn`: 44px high, 1px ink border, Medium label; `.primary`
+  ink fill, `.secondary` transparent with studio hover; `:active` scales to
+  .97. `.sq` is the 44 × 44 square icon button (.94 on press). Disabled:
+  hairline-strong border, muted text. No hover lift, no shadow.
+- **Choice rows.** `.choice`: text buttons (40px, Medium, muted; chosen ink,
+  `aria-pressed`) over a hairline. One `.ul` 2px ink underline glides to the
+  chosen label's position and width on springs.
+- **KV rows.** `.kv`: muted key left, value right in tabular figures, 12px
+  vertical padding, hairline between rows and above the first.
+- **Figures.** `.fig`: value (64px, tabular) over a muted `.label`; units in a
+  `small` at half size. Empty and stale figures turn muted.
+- **Progress steps.** Five 2px bars: done ink, current live (pulsing), failed
+  fault, pending hairline-strong.
+- **Notices.** `.notice`: studio fill, 2px left edge bar (muted, fault or
+  warning) and a Medium tag word. A hard warning uses the same 2px fault bar
+  beside the text (`.hv`).
+- **Status marks.** A square (8-9px) in the status colour beside a Medium
+  word; "in progress" is an outlined warning square. Never colour alone.
+- **Writes: hold to confirm.** A write button opens a confirm panel (height
+  spring); committing takes a 1.1s hold on an ink button that fills with live
+  amber left to right. Releasing early springs the fill back. Cancel is a
+  secondary button. Keyboard and touch both work.
+- **Cell map.** Modules of 2 × 2 square cells in a 9-column grid (3 below
+  640px), module number in mono above a hairline-strong rule. Fill follows the
+  ramp legend; extremes get a 2px ink outline, the selection a 2px live
+  outline. Arrow keys move the selection; a readout beside the map shows the
+  selected cell.
+- **Screens carousel.** One screen at a time (≤880px wide), the neighbours
+  scaled to .94 and dimmed; drag, throw, trackpad or arrow keys; Home/End;
+  progress ticks that fill continuously; `.sq` previous / next and a count.
+  A click opens the full-size view from the card's own position.
+- **Full-size view.** Canvas backdrop; arrows or a sideways swipe page
+  through; a click zooms to the capture's own pixels with the point under the
+  pointer kept in place; pan resists past the edges; a downward throw closes.
+  Bars are translucent (86%, 16px blur) only while zoomed.
+- **Download list.** `.dl`: one row per OS (26px name, release formats in
+  mono, arrow), hairline rows under an ink rule; the detected OS carries an OK
+  word. Hover fills studio and nudges the arrow.
+- **FAQ.** `details` rows under an ink rule; the plus turns to minus; the
+  answer opens on a height spring.
 
-4-point named scale in `src/app/globals.css`, mirrored to Tailwind `--spacing-*`
-in `@theme inline`:
+## Content rules
 
-```
---space-3xs .25rem  --space-2xs .5rem  --space-xs .75rem
---space-sm 1rem  --space-md 1.5rem  --space-lg 2rem
---space-xl 3rem  --space-2xl 4.5rem  --space-3xl 7rem  --space-4xl 10rem
-```
+- **Samples are labelled.** Every number is a real measurement or a labelled
+  sample ("sample data, not a vehicle reading"). Sample sets live in
+  `src/lib/demo-data.ts`, `scan-sim.ts`, `sample-session.ts`; nothing on the
+  page invents a figure outside them.
+- **Earlier-version captures.** Until the recapture (D-005), app captures
+  carry a visible note that they come from an earlier version of the app
+  (`data-capture-note`; `check-budget` requires it).
+- **Wording.** Literal, owner words first, verb-first commands, no marketing
+  adjectives. No em dash in UI strings; en dash `–` for a missing value.
+- **Licence.** Never "open source" or "source-available". The licence is
+  CC BY-NC-ND 4.0; say "free for private use" (D-008).
+- **Swedish.** Workshop terminology follows the app (styrenhet, felkod, frysta
+  ramdata, vilström; fordon over bil). `scripts/gates/check-sv-terms.mjs`
+  enforces it with `src/lib/sv-terms.json`.
 
-Section rhythm: `--space-3xl` block padding between major sections on desktop,
-`--space-2xl` on mobile. Whitespace is the luxury material - when in doubt, more
-air, not more rules. `--measure: 68ch` for prose columns. No raw rem section
-paddings; use the named tokens or the Tailwind utilities that map to them.
+## Web shell
 
-The `<Section>` primitive in `src/components/ui/layout.tsx` owns that rhythm and
-wraps a `Container`. Every page body uses it. It existed unused while twelve
-pages retyped the padding on a raw `Container`, and two rhythms had already
-grown - marketing at 7rem, every content and feature page at 4.5rem, 36% apart.
+- **Header:** the "Hanterill" wordmark in regular 22px, then five text tabs,
+  **Features · Vehicles · Docs · Changelog · Download**, the active one ink
+  with a 2px ink underline resting on the header rule; then ⌘K search, the
+  language choice and Appearance (System / Light / Dark) as text buttons. Below
+  1024px the tabs fold behind a "Menu" text button. Every other route is in
+  the footer index and ⌘K.
+- **Footer:** one closing line, the route index in four plain columns, the
+  independence disclaimer in muted small print. No mono meta plate.
 
-## Motion
+## Accessibility (unchanged floor)
 
-`MOTION_INTENSITY 5` - motion communicates running state only, nothing decorative.
-
-- Easings: `--ease-standard cubic-bezier(0.2, 0.8, 0.2, 1)`,
-  `--ease-out cubic-bezier(0.16, 1, 0.3, 1)`. Mirrored in `src/lib/motion.ts` as
-  `EASE.standard` / `EASE.out`. No third curve, no overshoot.
-- Durations: `--motion-instant/fast/base/slow/explain` (100 / 160 / 240 / 420 /
-  700 ms), mirrored as `DUR.*`. One spring, `SPRING` in `src/lib/motion.ts`, for
-  selection / layout movement.
-- Reveal: one native `.reveal` (`animation-timeline: view()`), double-guarded by
-  `@supports` and `prefers-reduced-motion: no-preference`, base `opacity: 1`.
-  Fade + 14px rise. No JS scroll observer, ever. No `window.addEventListener("scroll")`.
-- One orchestrated entrance: `.hero-seq` load stagger (70ms step, <= 900ms total),
-  skipped entirely under reduced motion.
-- Reduced-motion fallback: **two tiers, not one blanket kill.** Colour and
-  opacity transitions survive, capped at 200ms - they aid comprehension and
-  carry no vestibular risk. Every spatial transition (`transform`, `height`,
-  `width`, `top`, `left`) is removed by narrowing `transition-property` to an
-  allowlist; loops collapse to their end state. Global CSS is implemented in
-  `globals.css`; anything JS-driven (a canvas repaint, a `setInterval`) must
-  check `useReducedMotionSafe()` from `src/lib/use-motion-prefs.ts` itself,
-  because no CSS rule can reach it. `LiveTelemetryChart` used to keep stepping
-  its window every 2s under reduced motion for exactly that reason.
-- **Anything the clamp removes that carried meaning needs a static
-  equivalent.** A match marker that only exists as motion is not a match
-  marker; `[data-flash]` is the worked example.
-- **Anything that starts moving on its own and runs past five seconds needs a
-  pause control** (WCAG 2.2.2). The scan simulator and the telemetry chart each
-  carry one, in the panel header, using the `pause` / `resume` / `*Aria` keys
-  that already existed in both catalogs.
-- `prefers-reduced-transparency` solidifies the glass surfaces rather than
-  removing them; `prefers-contrast: more` lifts the muted text step and firms
-  the hairlines; `forced-colors` hands the palette to the OS.
-
-## Microinteractions
-
-- **Control targets.** Every interactive control clears the touch floor:
-  44px (`h-11`) for the header utility cluster, download rows, the network
-  explorer's top-bar buttons, filter chips and graph zoom controls, and the
-  docs selectors. Denser secondary controls (copy buttons, drawer chips) sit at
-  40px. A control may look compact; its hit area may not drop below this.
-- Silent success - no celebratory toasts. Optimistic update + Undo over confirm
-  dialogs. Hover tooltips delay 800ms; focus tooltips 0ms.
-- `.press`: a 1px push on `:active`, pointer devices only
-  (`@media (hover: hover) and (prefers-reduced-motion: no-preference)`).
-- Focus ring: `2px solid var(--accent)`, `2px` offset, instant, never animated.
-  Verified `>= 3:1` against both panels (6.7:1 dark, 5.1:1 light).
-
-## CTA voice
-
-- **Primary**: filled rectangle, `--radius-sm` (2px), `--accent` with
-  `--accent-fg` text, weight 500, verb-led label ("Download Hanterill", "Read the
-  docs"). Height 44px (`md`) / 36px (`sm`). No pill, no gradient. Label fits one
-  line at desktop.
-- **Secondary**: bordered rectangle, `--line-strong` border, `--radius-sm`.
-- **Typographic link**: the word, a `lucide-react` `ArrowUpRight` / `ArrowRight`
-  (never a literal arrow glyph - the antislop oracle rejects `U+2190..U+21FF` in
-  non-diagram `.tsx`), a 1px underline that thickens on hover. Accent colour.
-
-## Chrome archetypes
-
-- **Nav - N9 edge rail**. One `h-16` row on a hairline: wordmark hard left, then
-  a mono uppercase link row (11.5px, `0.12em` tracking) pushed to the far edge,
-  then the utilities (locale, theme, download). A 1px instrument rail with edge
-  tick marks sits along the top of the band. Active link is bronze; the drawn
-  underline grows on hover. Sticky; on scroll the band gets a `--bg-primary`
-  wash + hairline (`[data-scrolled]` hook), no frosted pill. Below `lg` the link
-  row folds behind a "Menu" disclosure carrying locale + theme + the links.
-  Marker: `data-edge-nav` on `<header>`.
-- **Footer - statement**. One large grotesk closing line (`footer.tagline`, max
-  ~24ch), then a hairline, then a mono meta row laid as columns (not a
-  bar-chained strip): repository, licence line, platform coverage, `<time>`
-  year. The independence disclaimer in muted small print. A flat link `nav` of
-  the masthead destinations sits beneath. Nothing becomes a link grid. Marker:
-  `data-statement-footer` on `<footer>`.
-
-## What pages MUST share
-
-- The `[Hanterill]` bracket wordmark and its bronze brackets.
-- `--accent` and its `<= 5%` placement rule.
-- Geist display + Inter body + IBM Plex Mono identifier. No serif.
-- The CTA voice (filled 2px rectangle primary, typographic-link secondary).
-- Section heads: a grotesk heading, optionally a lede. A mono legend appears
-  only where it labels a live instrument (channel / units / source / sample-data
-  disclaimer) - never a decorative uppercase eyebrow above prose. `01 -`
-  numerals only where the content is genuinely ordinal (the 7-stage session
-  walkthrough keeps `01..07` via `data-ordinal`).
-- Instrument figures use `.bezel`; section dividers use `.rule-ticks`.
-
-## What pages MAY differ on
-
-- Which instrument is the hero figure, and whether the page leads with an
-  instrument or a short prose block (both are the Workbench shape).
-- Prose measure on content pages (`--measure` default; narrower for the licence
-  page is fine).
-
-## Exports
-
-The design tokens and their Tailwind `@theme inline` mirror live in
-`src/app/globals.css`.
-
-## Antislop register (dose caps + written reasons)
-
-Every dose-limited device, with its reason. Stay under the cap or amend this
-register first.
-
-- **Accent ledger.** Bronze appears only at: wordmark brackets, one link colour
-  (active nav + typographic links), the focus ring, the filled primary CTA, one
-  status marker per instrument, and the selected-module emissive in the 3D
-  scene. Combined `<= 5%` of any viewport. No gradient anywhere.
-- **Measurement grid (`.hairline-grid`).** One placement: behind the home hero
-  instrument figure, `<= 80%` mask, ink-on-ink. It frames a real readout; it is
-  not a page-wide "feel technical" texture.
-- **Bezel (`.bezel`).** Instrument figures and interactive panels only. One
-  corner-notch treatment, `--line-strong` hairline. Prose and layout containers
-  do not get a bezel.
-- **Glass.** Two sanctioned surfaces: the scrolled nav wash
-  (`backdrop-filter: blur(8px)` behind an 88% panel fill) and the scrim behind a
-  modal (the ⌘K palette, the screenshot lightbox). A modal scrim is functional,
-  not decorative - it is what separates a blocking task from the page - and both
-  carry `data-material` so `prefers-reduced-transparency` can solidify them.
-  Nothing else is translucent. The network explorer alone had five, which is why
-  "scrim" is now spelled out as its own category rather than an exception.
-- **Shadow.** One elevation: the docs search popover. Dark mode carries
-  elevation by lighter surfaces; nothing else casts a shadow. The network
-  explorer's private `--shadow` and its two accent glow rings were removed;
-  selection there is a border hue and a surface step, like everywhere else.
-- **Accent is not a data colour.** It never fills a category, never carries a
-  heat value, and never marks a node that is not selected. The network
-  explorer's drive-domain nodes were a solid bronze fill - so "drivetrain
-  module" and "selected module" looked identical - and its documented-pin dot
-  was bronze on all ~40 nodes.
-- **Glow.** None, by rule.
-- **Radius.** Five steps, 1-6px (`--radius-*`). Primary CTA is a 2px rectangle;
-  pills are banned except genuine status dots (1.5px, functional).
-- **Icon set.** `lucide-react`, 1.75px stroke, functional only (menu, theme,
-  locale, download, direction arrows in typographic links). No decorative
-  sparkle / star / magic glyphs; no emoji. A relevant icon beats a generic one;
-  none beats decoration.
-- **Mono labels.** IBM Plex Mono uppercase tracking is one value across the
-  system (`0.12em`) on functional surfaces only: the nav row, instrument
-  channel legends, status notices. Sentence-carrying labels ("Work in progress",
-  "On this page") are sentence-case mono. No numeral prefixes outside the
-  genuinely ordinal session walkthrough.
-- **Loops.** At most two looping signals per view, all functional status: the
-  ScanSimulator stage marker and the SessionSimulator live-stage marker, plus
-  one `motion-safe` shimmer on the 3D loading placeholder. The connection
-  diagram's packet is a single compositor transform on `alternate`, and the
-  hero mini-chart's live dot is a CSS animation rather than an SVG `<animate>`
-  (SMIL is invisible to the reduced-motion contract and broke hydration here).
-  Every loop communicates a running state, stops when the state ends, and
-  collapses to a static dot under reduced motion.
-- **Honest data.** Every instrument runs on labelled sample data. **One
-  formula**: "[what it is] · sample data, not a vehicle reading", and the
-  negation is never dropped. The long form is `common.representative`; the
-  instrument footers are `telemetry.footerNote`, `scan.footerNote` and
-  `features.reportsCaption`. Nine phrasings had grown, three without the
-  negation. The download page's failed GitHub fetch names the cause and the
-  next action; no invented metrics, feeds, or testimonials anywhere.
+WCAG 2.2 AA in both appearances; 44px targets (carousel ticks are 24px high
+with the `.sq` buttons as the full-size alternative); visible 2px ink focus
+ring with 2px offset, never animated; one `h1`; skip link; pause control on
+anything that moves on its own past five seconds; `prefers-reduced-motion`,
+`prefers-contrast: more`, `prefers-reduced-transparency` and `forced-colors`
+are all honoured.

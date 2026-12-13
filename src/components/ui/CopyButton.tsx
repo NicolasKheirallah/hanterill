@@ -5,6 +5,9 @@ import { useTranslations } from "next-intl";
 import { Check, Copy } from "lucide-react";
 import { cn } from "@/lib/cn";
 
+/**
+ * Spec Grammar copy button with vertical spring swap between Copy and Copied.
+ */
 export function CopyButton({ text, className }: { text: string; className?: string }) {
   const t = useTranslations("docs");
   const [copied, setCopied] = useState(false);
@@ -31,19 +34,29 @@ export function CopyButton({ text, className }: { text: string; className?: stri
       onClick={copy}
       aria-label={copied ? t("copied") : t("copy")}
       className={cn(
-        "inline-flex h-10 items-center gap-1.5 rounded-sm border border-line bg-surface px-2.5 font-mono text-[11px] text-text-muted transition-colors hover:text-text-primary",
+        "relative inline-flex h-9 min-w-[76px] items-center justify-center overflow-hidden border border-line bg-surface px-2.5 text-[length:var(--text-meta)] font-medium text-text-muted transition-colors hover:border-text-primary hover:text-text-primary",
         className,
       )}
     >
-      {copied ? (
-        <>
-          <Check className="h-3.5 w-3.5 text-status-ok" strokeWidth={2} /> {t("copied")}
-        </>
-      ) : (
-        <>
-          <Copy className="h-3.5 w-3.5" strokeWidth={1.75} /> {t("copy")}
-        </>
-      )}
+      <span
+        className={cn(
+          "inline-flex items-center gap-1.5 transition-all duration-200 motion-reduce:transition-none",
+          copied ? "-translate-y-full opacity-0" : "translate-y-0 opacity-100",
+        )}
+      >
+        <Copy className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden />
+        <span>{t("copy")}</span>
+      </span>
+      <span
+        aria-hidden={!copied}
+        className={cn(
+          "absolute inset-0 inline-flex items-center justify-center gap-1.5 text-status-ok transition-all duration-200 motion-reduce:transition-none",
+          copied ? "translate-y-0 opacity-100" : "translate-y-full opacity-0",
+        )}
+      >
+        <Check className="h-3.5 w-3.5" strokeWidth={2} aria-hidden />
+        <span>{t("copied")}</span>
+      </span>
     </button>
   );
 }

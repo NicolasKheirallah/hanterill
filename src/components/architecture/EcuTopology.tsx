@@ -1,7 +1,8 @@
 "use client";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
+import { MotionRoot } from "@/components/ui/MotionRoot";
 import { useReducedMotionSafe } from "@/lib/use-motion-prefs";
 import { Link } from "@/i18n/navigation";
 import { Container, SectionHeading } from "@/components/ui/layout";
@@ -11,6 +12,9 @@ import { ecus, type Ecu } from "@/lib/ecus";
 import { cn } from "@/lib/cn";
 
 const domains = ["gateway", "energy", "chassis", "cabin"] as const;
+const ECUS_BY_DOMAIN = Object.fromEntries(
+  domains.map((d) => [d, ecus.filter((e) => e.domain === d)]),
+) as Record<(typeof domains)[number], Ecu[]>;
 
 export function EcuTopology() {
   const reduce = useReducedMotionSafe();
@@ -23,13 +27,13 @@ export function EcuTopology() {
         <SectionHeading title={t("title")} lead={t("lead")} />
 
         <div className="mt-10 grid items-start gap-8 lg:grid-cols-[1.5fr_1fr] lg:gap-14">
-          <div className="rounded-sm border border-line bg-surface p-5 sm:p-6">
+          <div className="border border-line bg-surface p-5 sm:p-6">
             <div className="grid gap-6 sm:grid-cols-2">
               {domains.map((d) => {
-                const list = ecus.filter((e) => e.domain === d);
+                const list = ECUS_BY_DOMAIN[d];
                 return (
                   <div key={d}>
-                    <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-text-muted">
+                    <div className=" text-[11px] text-text-muted">
                       {t(`domains.${d}`)}
                     </div>
                     <p className="mt-0.5 text-[11px] text-text-secondary">{t(`domainBlurbs.${d}`)}</p>
@@ -51,7 +55,7 @@ export function EcuTopology() {
                             >
                               <span>{e.code}</span>
                               {!e.diagnostic ? (
-                                <span className="text-[length:var(--text-micro)] uppercase text-text-muted">{t("noUds")}</span>
+                                <span className="text-[length:var(--text-micro)] text-text-muted">{t("noUds")}</span>
                               ) : null}
                             </button>
                           </li>
@@ -64,9 +68,10 @@ export function EcuTopology() {
             </div>
           </div>
 
-          <div aria-live="polite" className="rounded-sm border border-line bg-surface p-6">
+          <div aria-live="polite" className="border border-line bg-surface p-6">
+            <MotionRoot>
             <AnimatePresence mode="popLayout">
-              <motion.div
+              <m.div
                 key={selected.code}
                 initial={reduce ? false : { opacity: 0 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -105,8 +110,9 @@ export function EcuTopology() {
                 >
                   {t("fullReference")}
                 </Link>
-              </motion.div>
+              </m.div>
             </AnimatePresence>
+            </MotionRoot>
           </div>
         </div>
       </Container>

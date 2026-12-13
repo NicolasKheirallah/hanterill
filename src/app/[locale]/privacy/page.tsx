@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { LocalizedPageHeader } from "@/components/ui/PageHeader";
-import { Section } from "@/components/ui/layout";
-import { Prose } from "@/components/ui/Prose";
+import { Hero, Notes, RedesignPage, Sec, stagger } from "@/components/redesign/Page";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -14,36 +12,68 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("body.privacy");
+  const tp = await getTranslations("pages");
+  const tl = await getTranslations("landing.privacy");
+  const stays = t.raw("stays") as string[];
+  const never = t.raw("never") as string[];
+
   return (
-    <>
-      <LocalizedPageHeader id="privacy" />
+    <RedesignPage>
+      <Hero title={tp("privacyTitle")} lede={tp("privacyLead")} solo />
 
-      <Section>
-        <Prose>
-          <h2>{t("hStays")}</h2>
-          <ul>
-            {(t.raw("stays") as string[]).map((line) => (
-              <li key={line}>{line}</li>
-            ))}
-          </ul>
+      <Sec id="boundary" title={t("hStays")}>
+        <div
+          className="rv"
+          style={{
+            display: "grid",
+            gridTemplateColumns: "auto 1fr auto",
+            alignItems: "center",
+            gap: 20,
+            padding: "28px 0",
+            borderTop: "1px solid var(--ink)",
+            borderBottom: "1px solid var(--hair)",
+            marginBottom: 48,
+          }}
+        >
+          <span>{tl("car")}</span>
+          <span className="anim-wire" style={{ height: 1, background: "var(--ink)", display: "block" }} aria-hidden />
+          <span>{tl("computer")}</span>
+        </div>
 
-          <h2>{t("hNever")}</h2>
-          <ul>
-            {(t.raw("never") as string[]).map((line) => (
-              <li key={line}>{line}</li>
-            ))}
-          </ul>
+        <div className="pg-notes">
+          <div className="rv" style={stagger(0)}>
+            <h3>{t("hStays")}</h3>
+            <ul className="kv" style={{ marginTop: 16 }}>
+              {stays.map((line) => (
+                <li key={line}>
+                  <span>{line}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="rv" style={stagger(1)}>
+            <h3>{t("hNever")}</h3>
+            <ul className="kv" style={{ marginTop: 16 }}>
+              {never.map((line) => (
+                <li key={line}>
+                  <span>{line}</span>
+                  <span className="val muted">{tl("none")}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </Sec>
 
-          <h2>{t("hVin")}</h2>
-          <p>{t("pVin")}</p>
-
-          <h2>{t("hNetwork")}</h2>
-          <p>{t("pNetwork")}</p>
-
-          <h2>{t("hNoSub")}</h2>
-          <p>{t("pNoSub")}</p>
-        </Prose>
-      </Section>
-    </>
+      <Sec id="details" title={t("hVin")}>
+        <Notes
+          items={[
+            { h: t("hVin"), p: t("pVin") },
+            { h: t("hNetwork"), p: t("pNetwork") },
+            { h: t("hNoSub"), p: t("pNoSub") },
+          ]}
+        />
+      </Sec>
+    </RedesignPage>
   );
 }

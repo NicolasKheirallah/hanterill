@@ -1,53 +1,52 @@
-/* genre: dark-tech instrument panel · macrostructure: Workbench (marketing) + Long Document (content)
- * theme: Hanterill - deep ink · bronze instrument backlight · Geist / Inter / IBM Plex Mono
- * design-system: design.md · nav: N9 edge rail · footer: statement · enrichment: none
- *
- * Not an official design system. A web treatment inspired by oscilloscope /
- * ECU-tool chrome: hairline rules, tick marks, mono channel legends, bezel
- * frames around live instruments. No glow, no gradient, no SaaS gloss.
+/* Hanterill website. Design contract: the desktop app's DESIGN.md ("Spec Grammar"),
+ * web profile in design.md. Monochrome, square, flat: no radius, no shadow, no
+ * gradient except a data legend. Ink selects, live amber waits.
  */
 @import "tailwindcss";
 
-/* Design tokens. Dark is the base - a deep ink panel, never pure
- * black. Light is a deliberate re-map, not an inversion. The toggle
- * stamps data-theme on <html>; with no stamp the page follows
- * prefers-color-scheme. Values are OKLCH so lightness moves are
- * perceptually even across the re-map. Every text/surface pair was
- * verified at >= 4.5:1 (3:1 for UI) against the lightest surface it
- * sits on, in both themes. See design.md. */
+/* Design tokens: Spec Grammar's one monochrome palette in System, Light and
+ * Dark. The theme switch stamps data-theme on <html>; with no stamp the page
+ * follows prefers-color-scheme. Every text/surface pair meets 4.5:1 (3:1 for
+ * UI) in both themes. See design.md and the app's DESIGN.md. */
 
 :root {
-  /* Fluent 2 dark neutrals: background1 #292929, background2 #1F1F1F; cards
-   * sit one step up (#2C2C2C), flyouts above that. */
-  --bg-primary: #292929;
-  --bg-secondary: #1f1f1f;
-  --surface: #2c2c2c;
-  --surface-raised: #313131;
+  /* Spec Grammar, dark appearance (the desktop app's DESIGN.md). Canvas, studio,
+   * ink, muted, hairlines, live amber and the three status hues. Old token
+   * names are kept so every consumer moves at once; see design.md. */
+  --canvas: #171717;
+  --studio: #242424;
+  --ink: #ffffff;
+  --muted: #a6a6a6;
+  --hair: rgba(255, 255, 255, 0.14);
+  --hair-strong: rgba(255, 255, 255, 0.28);
+  --control-edge: #858585;
+  --live: #e8a93a;
+  --live-on: #000000;
 
-  --text-primary: #ffffff;
-  --text-secondary: #e0e0e0;
-  --text-muted: #aeaeae;
+  --bg-primary: var(--canvas);
+  --bg-secondary: var(--studio);
+  --surface: var(--canvas);
+  --surface-raised: var(--canvas);
 
-  --line: #3d3d3d;
-  --line-strong: #5c5c5c;
+  --text-primary: var(--ink);
+  --text-secondary: var(--ink);
+  --text-muted: var(--muted);
 
-  /* Fluent 2 brand: links and focus carry brandForeground (#479EF5 on dark);
-   * the filled CTA pairs the same token with near-black brand-10 text, the
-   * way a WinUI accent button does. */
-  --accent: #479ef5;
-  --accent-hover: #62abf5;
-  --accent-fg: #061724;
-  --accent-tint: #082338;
+  --line: var(--hair);
+  --line-strong: var(--hair-strong);
 
-  /* Status hues, lifted for dark text usage: Fluent red #C50F1F is 2.4:1 on
-   * #292929, so the dark set uses the lifted red family, as the old bronze
-   * system did. */
-  --status-ok: #54b054;
-  --status-warning: #f9ae45;
-  --status-error: #f1707b;
-  --status-info: #6cb8f6;
+  /* Ink carries selection, the primary action, links and focus. */
+  --accent: var(--ink);
+  --accent-hover: #d9d9d9;
+  --accent-fg: var(--canvas);
+  --accent-tint: var(--studio);
 
-  --grid-line: oklch(100% 0 0 / 0.05);
+  --status-ok: #63c68a;
+  --status-warning: #e8b44a;
+  --status-error: #ff7a6e;
+  --status-info: var(--muted);
+
+  --grid-line: transparent;
 
   /* 4-point named spacing scale (mirrored to Tailwind --spacing-* below) */
   --space-3xs: 0.25rem;
@@ -68,24 +67,38 @@
    * steps are close enough to cover dense instrument chrome without the
    * seven near-identical sizes (13 / 13.5 / 14 / 15 / 16px) that had drifted
    * into the components. */
-  --text-micro: 0.6875rem; /* 11px - mono channel legends, tick labels  */
-  --text-meta: 0.75rem; /* 12px - mono row meta, table sub-labels    */
-  --text-ui: 0.8125rem; /* 13px - dense instrument chrome            */
-  --text-body: 0.9375rem; /* 15px - UI body copy, list rows            */
-  --text-prose: 1.0625rem; /* 17px - long-form prose and leads          */
-  --text-title: 1.375rem; /* 22px - minor section headings             */
-  --text-display: clamp(2.5rem, 4.5vw + 1rem, 4.25rem);
+  --text-micro: 0.75rem; /* 12px - floor; plate values in dense tables   */
+  --text-meta: 0.78125rem; /* 12.5px - app "small"                       */
+  --text-ui: 0.84375rem; /* 13.5px - app "label, second line"           */
+  --text-body: 0.9375rem; /* 15px - app body                            */
+  --text-prose: 1.0625rem; /* 17px - web long-form prose and leads       */
+  --text-title: 1.625rem; /* 26px - app section heading                 */
+  --text-display: 2.5rem; /* 40px - app page title, every interior h1   */
+  --text-figure: 4rem; /* 64px - the one figure pair per screen        */
+  --text-figure-strip: 1.75rem; /* 28px - spec-strip figures         */
 
-  /* One tracking value for every uppercase mono label in the system. */
-  --track-label: 0.12em;
+  --track-display: -0.036em;
+  --track-text: -0.019em;
 
-  --motion-instant: 100ms;
-  --motion-fast: 160ms;
+  /* Spec Grammar geometry. */
+  --underline: 2px;
+  --edge: 2px;
+  --control-height: 44px;
+  --header-height: 64px;
+  --page-max: 1160px;
+
+  /* Uppercase mono labels are retired; kept at 0 so stray uses read plain. */
+  --track-label: 0;
+
+  /* App motion tokens: fast 110, standard 240, panel 260, one curve. The
+   * longer "explain" step is web-only (A2: the cable seat). */
+  --motion-instant: 80ms;
+  --motion-fast: 110ms;
   --motion-base: 240ms;
-  --motion-slow: 420ms;
+  --motion-slow: 260ms;
   --motion-explain: 700ms;
-  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-standard: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 
   color-scheme: dark;
 }
@@ -97,29 +110,21 @@
 }
 
 :root[data-theme="light"] {
-  --bg-primary: #ffffff;
-  --bg-secondary: #f5f5f5;
-  --surface: #ffffff;
-  --surface-raised: #ffffff;
+  --canvas: #ffffff;
+  --studio: #efefef;
+  --ink: #000000;
+  --muted: #666666;
+  --hair: rgba(0, 0, 0, 0.12);
+  --hair-strong: rgba(0, 0, 0, 0.24);
+  --control-edge: #767676;
+  --live: #b5770f;
+  --live-on: #000000;
 
-  --text-primary: #242424;
-  --text-secondary: #424242;
-  --text-muted: #616161;
+  --accent-hover: #333333;
 
-  --line: #e0e0e0;
-  --line-strong: #d1d1d1;
-
-  --accent: #0f6cbd;
-  --accent-hover: #115ea3;
-  --accent-fg: #ffffff;
-  --accent-tint: #ebf3fc;
-
-  --status-ok: #0e700e;
-  --status-warning: #bc5006;
-  --status-error: #c50f1f;
-  --status-info: #0f6cbd;
-
-  --grid-line: oklch(0% 0 0 / 0.05);
+  --status-ok: #1e6b3c;
+  --status-warning: #8a5a00;
+  --status-error: #b3261e;
 
   color-scheme: light;
 }
@@ -153,29 +158,21 @@
  * value goes in both blocks. */
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
-    --bg-primary: #ffffff;
-    --bg-secondary: #f5f5f5;
-    --surface: #ffffff;
-    --surface-raised: #ffffff;
+    --canvas: #ffffff;
+    --studio: #efefef;
+    --ink: #000000;
+    --muted: #666666;
+    --hair: rgba(0, 0, 0, 0.12);
+    --hair-strong: rgba(0, 0, 0, 0.24);
+    --control-edge: #767676;
+    --live: #b5770f;
+    --live-on: #000000;
 
-    --text-primary: #242424;
-    --text-secondary: #424242;
-    --text-muted: #616161;
+    --accent-hover: #333333;
 
-    --line: #e0e0e0;
-    --line-strong: #d1d1d1;
-
-    --accent: #0f6cbd;
-    --accent-hover: #115ea3;
-    --accent-fg: #ffffff;
-    --accent-tint: #ebf3fc;
-
-    --status-ok: #0e700e;
-    --status-warning: #bc5006;
-    --status-error: #c50f1f;
-    --status-info: #0f6cbd;
-
-    --grid-line: oklch(0% 0 0 / 0.05);
+    --status-ok: #1e6b3c;
+    --status-warning: #8a5a00;
+    --status-error: #b3261e;
 
     color-scheme: light;
   }
@@ -186,14 +183,36 @@
  * out-of-tolerance cells were visible. This pair stays legible in both
  * themes while still reading as "no deviation". */
 :root {
-  --cell-neutral: oklch(41% 0.013 265);
+  --cell-neutral: #3d3d3d;
+  /* Optional protocol wire hues for the CMA network explorer's Protocol mode. */
+  --p-can: #ff7a6e;
+  --p-lin: #63c68a;
+  --p-flexray: #e8b44a;
+  --p-most: #b79ced;
+  --p-video: #68bbe3;
+  --p-ethernet: #5eead4;
+  --p-hv: var(--status-error);
+  --p-power: var(--muted);
+  --p-signal: var(--control-edge);
 }
 :root[data-theme="light"] {
-  --cell-neutral: oklch(78% 0.012 80);
+  --cell-neutral: #d4d4d4;
+  --p-can: #b3261e;
+  --p-lin: #1e6b3c;
+  --p-flexray: #8a5a00;
+  --p-most: #6a4c93;
+  --p-video: #1b6b93;
+  --p-ethernet: #0f766e;
 }
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
-    --cell-neutral: oklch(78% 0.012 80);
+    --cell-neutral: #d4d4d4;
+    --p-can: #b3261e;
+    --p-lin: #1e6b3c;
+    --p-flexray: #8a5a00;
+    --p-most: #6a4c93;
+    --p-video: #1b6b93;
+    --p-ethernet: #0f766e;
   }
 }
 
@@ -228,13 +247,10 @@
   --text-title: var(--text-title);
   --tracking-label: var(--track-label);
 
-  /* Geist carries the display voice - a precision grotesk, the instrument-
-   * panel register; no serif anywhere. Inter is the body. IBM Plex Mono is
-   * every number, protocol identifier (DoIP, UDS, ISO 13400/14229, DIDs, DTC
-   * codes), the nav link row, instrument channel legends and the footer meta
-   * row - the identifier face, IBM drafting heritage. */
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: var(--font-geist), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Instrument Sans for everything, display included. IBM Plex Mono only for
+   * plate-like values: VIN, DTC codes, DIDs, addresses, file names. */
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-instrument), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", "JetBrains Mono", "Menlo", monospace;
 
   --spacing-3xs: var(--space-3xs);
@@ -248,11 +264,16 @@
   --spacing-3xl: var(--space-3xl);
   --spacing-4xl: var(--space-4xl);
 
-  --radius-xs: 1px;
-  --radius-sm: 2px;
-  --radius: 3px;
-  --radius-md: 4px;
-  --radius-lg: 6px;
+  /* Nothing rounds (Spec Grammar). Every radius step Tailwind knows is 0. */
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+  --radius-3xl: 0;
+  --radius-4xl: 0;
 
   --default-transition-timing-function: var(--ease-out);
 }
@@ -270,45 +291,31 @@
     background: var(--bg-primary);
     color: var(--text-primary);
     font-family: var(--font-sans);
-    font-feature-settings: "cv05", "ss01";
-    line-height: 1.6;
+    font-size: var(--text-body);
+    line-height: 1.45;
+    letter-spacing: var(--track-text);
+    font-variant-numeric: tabular-nums;
     -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
   }
 
-  /* Light text spreads on dark surfaces: a hair of tracking and a taller
-   * measure of air keeps body copy legible on the ink paper. Display type
-   * sets its own tracking below. */
-  :root[data-theme="dark"] body {
-    letter-spacing: 0.011em;
-    line-height: 1.65;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) body {
-      letter-spacing: 0.011em;
-      line-height: 1.65;
-    }
-  }
-
-  /* Geist on every heading; emphasis is weight or accent. Grotesk display
-   * tightens harder than a serif would. These three tracking values are the
-   * system's; per-component overrides were deleted so nothing drifts from
-   * them again. */
+  /* Spec Grammar: one face, regular weight. Scale and space carry the
+   * hierarchy; a heading is never bold. Tracking is owned here, not by
+   * components. */
   h1, h2, h3, h4 {
     font-family: var(--font-display);
-    font-weight: 500;
-    letter-spacing: -0.017em;
+    font-weight: 400;
+    letter-spacing: var(--track-display);
     text-wrap: balance;
   }
 
-  h1 { letter-spacing: -0.022em; }
-  h2 { letter-spacing: -0.019em; }
+  h1 { line-height: 1.05; }
+  h2 { line-height: 1.15; }
+  h3, h4 { letter-spacing: var(--track-text); }
 
-  /* Measured prose should not be balanced - balance is for short display runs,
-   * pretty is for paragraphs (it only prevents orphans). */
-  p {
-    text-wrap: pretty;
+  /* Mono is for plate-like values only (VIN, DTC codes, DIDs, addresses):
+   * no negative tracking from the body. */
+  code, kbd, samp, pre, .font-mono {
+    letter-spacing: 0;
   }
 
   a {
@@ -322,9 +329,8 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--ink);
     outline-offset: 2px;
-    border-radius: 1px;
   }
 }
 
@@ -334,34 +340,23 @@
   font-feature-settings: "tnum";
 }
 
-/* The nav band gains a wash + hairline once the page has scrolled. */
-:root[data-scrolled] [data-site-header],
-[data-site-header][data-menu-open] {
-  border-bottom-color: var(--line-strong);
-  background: color-mix(in srgb, var(--bg-primary) 88%, transparent);
-  backdrop-filter: blur(8px);
+/* The header is a solid canvas band on a hairline at all times (Spec
+ * Grammar: flat, no translucency). */
+[data-site-header] {
+  background: var(--canvas);
 }
 
-/* The measurement plane. Ink-on-ink drafting grid, only ever placed behind a
- * live instrument figure to frame it as a readout - never as a page-wide
- * "feel technical" texture. Callers mask it. */
+/* Retired with the instrument-panel system; kept as a no-op until its last
+ * caller is rebuilt. */
 .hairline-grid {
-  background-image:
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 64px 64px;
+  background-image: none;
 }
 
-/* Instrument bezel. A 1px hairline frame with the top-left and bottom-right
- * corners notched, the way a screwed-down panel meets its housing. One
- * treatment, applied only to instrument figures and interactive panels. */
+/* Former instrument bezel, now a square hairline frame. The notch, radius and
+ * clip-path are gone (Spec Grammar draws no boxes around text; instrument
+ * figures keep a hairline edge until each is rebuilt on the primitives). */
 .bezel {
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-sm);
-  clip-path: polygon(
-    10px 0, 100% 0, 100% calc(100% - 10px),
-    calc(100% - 10px) 100%, 0 100%, 0 10px
-  );
+  border: 1px solid var(--line);
 }
 
 /* Ruler-edge divider. A hairline carrying minor tick marks at a fixed pitch -
@@ -373,15 +368,7 @@
   position: relative;
 }
 .rule-ticks::before {
-  content: "";
-  position: absolute;
-  inset: -3px 0 auto 0;
-  height: 4px;
-  background-image: linear-gradient(to right, var(--line-strong) 1px, transparent 1px);
-  background-size: 48px 4px;
-  background-repeat: repeat-x;
-  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
-  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  content: none;
 }
 
 /* A drawn 1px underline for the C3 typographic-link CTA voice. Visible at
@@ -473,6 +460,37 @@
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/* Spec Grammar state motion (design.md A2). A reading lands: 6px rise and
+ * opacity over the app's standard 240ms. A live mark pulses while something
+ * is in flight and stops when it answers. Both collapse under reduced motion
+ * (the global clamp ends the animation on its final frame). */
+@media (prefers-reduced-motion: no-preference) {
+  .read-land {
+    animation: read-land var(--motion-base) var(--ease-standard) both;
+  }
+  .live-mark {
+    animation: live-pulse 1.2s var(--ease-standard) infinite;
+  }
+}
+@keyframes read-land {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes live-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+/* The homepage status line is fixed to the bottom; keep the footer clear of it. */
+body:has([data-status-line]) {
+  padding-bottom: 2.5rem;
+}
+
+/* Cable path travel: `d` transitions where supported; elsewhere it cuts. */
+@media (prefers-reduced-motion: reduce) {
+  .cable-path { transition: none !important; }
 }
 
 /* Press feedback. Response is the foundation everything else rests on, so this
@@ -634,14 +652,10 @@
  * the muted text step lifted to the secondary one. */
 @media (prefers-contrast: more) {
   :root {
-    --text-muted: oklch(74% 0.008 85);
-    --line: oklch(45% 0.011 265);
-    --line-strong: oklch(56% 0.013 265);
-  }
-  :root[data-theme="light"] {
-    --text-muted: oklch(38% 0.011 265);
-    --line: oklch(62% 0.008 80);
-    --line-strong: oklch(48% 0.01 80);
+    --edge: 4px;
+    --text-muted: var(--ink);
+    --line: var(--hair-strong);
+    --line-strong: var(--control-edge);
   }
   :root[data-scrolled] [data-site-header],
   [data-site-header][data-menu-open],
@@ -672,6 +686,13 @@
 }
 
 
+/* Skip off-screen layout & paint for very long repeating lists (screenshots, changelog). */
+.cl-row,
+.sg .pg-shots > * {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 320px;
+}
+
 /* Heading anchors in docs (hover/focus reveal; always visible in print). */
 .heading-anchor {
   margin-left: 0.45rem;
@@ -685,6 +706,56 @@ h2:hover .heading-anchor,
 h3:hover .heading-anchor,
 .heading-anchor:focus-visible {
   opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Cross-document View Transitions (design.md A5): cross-fade only,
+   * progressive enhancement for browsers that support @view-transition. */
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 200ms;
+    animation-timing-function: var(--ease-standard);
+  }
+}
+
+/* Pure-CSS 2px reading progress hairline under the sticky header on /docs */
+.docs-progress {
+  display: none;
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes docs-read-bar {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    .docs-progress {
+      display: block;
+      position: fixed;
+      top: var(--header-height);
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--ink);
+      transform-origin: 0 50%;
+      z-index: 45;
+      pointer-events: none;
+      animation: docs-read-bar linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+/* Command search amber match underline (Spec Grammar) */
+.hx-cmd-mark {
+  background: none;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--live);
 }
 
 /* Print: the page content only. Safety and reference pages get printed
@@ -716,15 +787,15 @@ h3:hover .heading-anchor,
     --text-muted: #4a4f57;
     --line: #c9cdd3;
     --line-strong: #6b7178;
-    --accent: #0f548c;
-    --accent-hover: #115ea3;
+    --accent: #111417;
+    --accent-hover: #2c3036;
     --accent-fg: #ffffff;
-    --accent-tint: #ebf3fc;
+    --accent-tint: #f2f2f2;
     --cell-neutral: #9aa0a8;
     --status-ok: #0e700e;
     --status-warning: #bc5006;
     --status-error: #c50f1f;
-    --status-info: #0f548c;
+    --status-info: #111417;
     color-scheme: light;
   }
   body {

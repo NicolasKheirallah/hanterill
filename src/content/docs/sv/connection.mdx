@@ -33,6 +33,15 @@ saker, i ordning:
 
 ## Steg för steg: anslut i appen
 
+<StepRail
+  steps={[
+    { title: "Koppla in ENET-kabeln", body: "Sätt den 16-poliga OBD-II-kontakten under förarplatsens instrumentpanel och anslut RJ45-kontakten till datorns trådbundna Ethernet-adapter." },
+    { title: "Väck fordonet", body: "Sätt dig i förarsätet eller tryck på bromspedalen så att instrumenteringen tänds och bilens gateway vaknar." },
+    { title: "Välj den trådbundna Ethernet-adaptern", body: "Hanterill listar trådbundna adaptrar med länk-lokal adress överst och filtrerar bort Wi-Fi, VPN och virtuella adaptrar.", code: "169.254.x.x" },
+    { title: "Hitta fordon och aktivera routing", body: "Hanterill skickar en sökning på kabeln och provar automatiskt direkta gateway-adresser när en plattform inte svarar på broadcast.", code: "169.254.19.1 · 169.254.1.1 (TCP 13400)" },
+  ]}
+/>
+
 1. **Koppla in**: Sätt OBD-II-kontakten under förarplatsens instrumentbräda och RJ45-kontakten på
    din dator.
 2. **Väck bilen**: Sätt dig i förarsätet eller tryck på bromspedalen så att instrumenteringen

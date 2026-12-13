@@ -1334,6 +1334,16 @@ data, unverified information, and unavailable data.
 - Missing and unsupported values remain unavailable instead of being replaced
   with assumed results.
 
+## Correction to the 0.2.0 vehicle-verification claim (2026-10-26)
+
+The entry below names a 2018 V90 T6 and a 2018 XC40 alongside the reference Polestar 2. The retained
+campaign records inspected for this correction substantiate one reference vehicle: a 2023 model-year
+Polestar 2 Long Range Dual Motor, built 2022-W48. No V90 or XC40 session or capture was present in the
+reviewed corpus; those two vehicle-verification claims are withdrawn.
+
+The retained records establish specific exercised reads and bounded CLI runs, not verification of the
+whole stack or every desktop and manual path. The original entry remains below as correction history.
+
 ## 0.2.0 - 2026-09-13
 
 This release covers the first full hardware-in-the-loop campaign: read-only

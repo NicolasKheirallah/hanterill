@@ -37,7 +37,7 @@ export function StatusMarker({
     <span className={cn("inline-flex items-center gap-2 text-[length:var(--text-ui)] font-medium", toneClass[tone], className)}>
       <span
         aria-hidden
-        className={cn("h-1.5 w-1.5 rounded-full", dotClass[tone], pulse && "animate-pulse-dot")}
+        className={cn("h-1.5 w-1.5 rounded-none", dotClass[tone], pulse && "animate-pulse-dot")}
       />
       {children}
     </span>

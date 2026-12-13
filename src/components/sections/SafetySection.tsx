@@ -35,7 +35,7 @@ export function SafetySection() {
                 </li>
               ))}
             </ul>
-            <p className="mt-4 font-mono text-[11px] uppercase tracking-wider text-status-warning">
+            <p className="mt-4 text-[11px] text-status-warning">
               {t("writeAccess")}
             </p>
           </div>

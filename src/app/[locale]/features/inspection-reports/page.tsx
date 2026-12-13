@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
-import { pageMeta } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { pageMeta } from "@/lib/seo";
 import { Link } from "@/i18n/navigation";
-import { LocalizedPageHeader } from "@/components/ui/PageHeader";
-import { Section, MoreLink } from "@/components/ui/layout";
-import { Prose } from "@/components/ui/Prose";
-import { FeatureShots } from "@/components/features/FeatureShots";
+import { FeatureNext, Hero, Ledger, MoreLinks, Notes, RedesignPage, Sec, ShotStrip } from "@/components/redesign/Page";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -16,49 +13,37 @@ export default async function InspectionReportsPage({ params }: { params: Promis
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("body.inspectionReports");
+  const tf = await getTranslations("featurePages.reports");
+  const tp = await getTranslations("pages");
+  const tNav = await getTranslations("featureNav");
+  const tHub = await getTranslations("features.hub");
   const domains = t.raw("domains") as string[][];
   return (
-    <>
-      <LocalizedPageHeader id="inspectionReports" />
-
-      <Section>
-        <FeatureShots href="/features/inspection-reports" />
-
-        <div className="grid items-start gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
-          <Prose>
-            <h2>{t("hRules")}</h2>
-            <p>{t("pRules")}</p>
-            <h2>{t("hMissing")}</h2>
-            <p>{t("pMissing")}</p>
-            <h2>{t("hReport")}</h2>
-            <p>{t("pReport")}</p>
-            <h2>{t("hBuying")}</h2>
-            <p>
-              {t.rich("pBuying", {
-                link: (chunks) => <Link href="/docs/inspection-reports">{chunks}</Link>,
-              })}
-            </p>
-          </Prose>
-          <div>
-            <div className="border border-line bg-surface">
-              <div className="border-b border-line px-5 py-3 font-mono text-[11px] uppercase tracking-wider text-text-muted">
-                {t("scoredDomains")}
-              </div>
-              <ul className="divide-y divide-line">
-                {domains.map(([name, desc]) => (
-                  <li key={name} className="px-5 py-3">
-                    <div className="text-[14px] text-text-primary">{name}</div>
-                    <div className="mt-0.5 text-[13px] leading-relaxed text-text-secondary">{desc}</div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="mt-4">
-              <MoreLink href="/features/sessions-and-evidence">{t("sessionsLink")}</MoreLink>
-            </div>
-          </div>
-        </div>
-      </Section>
-    </>
+    <RedesignPage>
+      <Hero
+        crumbs={[{ href: "/features", label: tNav("crumbFeatures") }, { label: tHub("reports.title") }]}
+        title={tp("inspectionReportsTitle")}
+        lede={tp("inspectionReportsLead")}
+        solo
+      />
+      <Sec id="domains" title={t("scoredDomains")} lead={tf("domainsLead")}>
+        <Ledger rows={domains.map(([n, d], k) => ({ n, d, lead: k === 0 }))} />
+      </Sec>
+      <Sec id="how" title={tf("howTitle")}>
+        <Notes
+          items={[
+            { h: t("hRules"), p: t("pRules") },
+            { h: t("hMissing"), p: t("pMissing") },
+            { h: t("hReport"), p: t("pReport") },
+            { h: t("hBuying"), p: t.rich("pBuying", { link: (c) => <Link href="/docs/inspection-reports">{c}</Link> }) },
+          ]}
+        />
+        <MoreLinks links={[{ href: "/features/sessions-and-evidence", label: t("sessionsLink") }]} />
+      </Sec>
+      <Sec id="screens" title={tNav("screensTitle")} lead={tNav("screensLead")}>
+        <ShotStrip href="/features/inspection-reports" />
+      </Sec>
+      <FeatureNext current="reports" docsLabel={tf("docs")} />
+    </RedesignPage>
   );
 }

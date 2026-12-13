@@ -73,8 +73,10 @@ if (mode === "--data") {
     // Next emits the React prop casing (hrefLang); HTML attribute names are case-insensitive.
     expect(/hreflang="en"/i.test(html) && /hreflang="sv"/i.test(html) && /hreflang="x-default"/i.test(html),
       `${loc} hreflang trio`);
-    expect(/aria-current="page"[^>]*href="[^"]*\/network\/"|href="[^"]*\/network\/"[^>]*aria-current="page"/.test(html),
-      `${loc} nav marks Network active`);
+    // Network left the header tabs with D-004 (five tabs); it is reached from
+    // the footer index and the command palette, so no header tab marks it.
+    expect(/data-statement-footer[^]*href="[^"]*\/network\/"/.test(html),
+      `${loc} footer index links to Network`);
   }
   const home = await text(join(ROOT, "out", "en", "index.html"));
   expect(home.includes("/network/"), "home nav links to /network/");
@@ -119,7 +121,7 @@ if (mode === "--data") {
   const palette = await text(join(NET, "components", "CommandK.tsx"));
   expect(palette.includes("cma-palette"), "explorer palette wrapper class present");
   expect(page.includes('/"network/"') || page.includes('"network"') || existsSync(join(ROOT, "src", "app", "[locale]", "network", "page.tsx")), "network route file exists");
-  const entries = await text(join(ROOT, "src", "components", "command", "SiteCommand.tsx"));
+  const entries = await text(join(ROOT, "src", "components", "command", "CommandDialog.tsx"));
   expect(entries.includes('"/network"'), "site palette routes to /network");
 } else if (mode === "--improve") {
   const exp = await text(join(NET, "NetworkExplorer.tsx"));

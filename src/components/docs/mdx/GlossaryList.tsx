@@ -19,7 +19,7 @@ export async function GlossaryList() {
         const rows = entries.filter((e) => e.group === group);
         return (
           <section key={group}>
-            <h3 className="font-mono text-[11px] uppercase tracking-[0.12em] text-text-muted">
+            <h3 className=" text-[11px] text-text-muted">
               {t(`glossaryGroups.${glossaryGroupKeys[group]}`)}
             </h3>
             <dl className="mt-3 divide-y divide-line border-y border-line">

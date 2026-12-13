@@ -57,7 +57,7 @@ export function BatteryReadout() {
             ["Delta", `${batteryDemo.cellDelta} mV`],
           ].map(([k, v]) => (
             <div key={k}>
-              <dt className="uppercase tracking-wider text-text-muted">{k}</dt>
+              <dt className="text-text-muted">{k}</dt>
               <dd className="tnum mt-1 text-text-primary">{v}</dd>
             </div>
           ))}
@@ -66,7 +66,7 @@ export function BatteryReadout() {
 
       <div className="mt-6 border-t border-line pt-4">
         <div className="flex items-baseline justify-between font-mono text-[11px]">
-          <span className="uppercase tracking-wider text-text-muted">{t("spreadLabel")}</span>
+          <span className="text-text-muted">{t("spreadLabel")}</span>
           <span aria-live="polite" className="tnum text-text-secondary">
             {active == null ? (
               <span className="text-text-muted">{cellOffsets.length} potentials</span>
@@ -97,7 +97,7 @@ export function BatteryReadout() {
           ref={stripRef}
           role="group"
           aria-label={t("spreadLabel")}
-          className="mt-2 flex h-9 gap-px overflow-hidden rounded-[1px]"
+          className="mt-2 flex h-9 gap-px overflow-hidden "
           onMouseLeave={() => setActive(null)}
         >
           {cellOffsets.map((o, i) => (

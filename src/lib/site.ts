@@ -6,14 +6,15 @@ export const site = {
   name: "Hanterill",
   tagline: "Vehicle diagnostics for Volvo and Polestar",
   description:
-    "Vehicle diagnostics, battery health and live telemetry for supported Volvo and Polestar vehicles over DoIP and UDS. Local, private and cross-platform. Source-available and free for private use.",
+    "Vehicle diagnostics, battery health and live telemetry for supported Volvo and Polestar vehicles over DoIP and UDS. Local, private and cross-platform. Free for private use.",
   url: "https://hanterill.com",
   repo: "NicolasKheirallah/hanterill",
   /**
-   * License summary. The LICENSE file in the source repository is the source of
-   * truth; this is the plain-language summary shown on the site. Hanterill is
-   * source-available for personal, non-commercial use, not an OSI open-source
-   * licence.
+   * License summary. The LICENSE file is the source of truth; this is the
+   * plain-language summary shown on the site. Hanterill is free for personal,
+   * non-commercial use; its source code is shared with invited contributors
+   * (owner, 2026-12-13). It is not an OSI open-source licence, so the site
+   * never calls it "open source" or "source-available".
    */
   license: {
     short: "CC BY-NC-ND 4.0",
@@ -67,16 +68,20 @@ export const otherProjects = [
   },
 ] as const;
 
-/** Primary nav. `key` resolves against the `nav` message namespace. */
+/**
+ * Primary nav: the five header tabs (design.md, Web shell). `key` resolves
+ * against the `nav` message namespace. Every other route is in `footerNav`
+ * and the command palette.
+ */
 export const nav = [
   { key: "features", href: "/features" },
   { key: "vehicles", href: "/vehicles" },
   { key: "network", href: "/network" },
   { key: "docs", href: "/docs" },
-  { key: "changelog", href: "/changelog" },
-  { key: "safety", href: "/safety" },
-  { key: "screenshots", href: "/screenshots" },
   { key: "projects", href: "/projects" },
+  { key: "contributors", href: "/contributors" },
+  { key: "changelog", href: "/changelog" },
+  { key: "download", href: "/download" },
 ] as const;
 
 /** Footer columns. `heading` and `key` resolve against `footer` / `footer.links`. */
@@ -88,6 +93,10 @@ export const footerNav = [
       { key: "vehicleDiagnostics", href: "/features/vehicle-diagnostics" },
       { key: "liveData", href: "/features/live-data" },
       { key: "serviceFunctions", href: "/features/service-functions" },
+      { key: "sandbox", href: "/sandbox" },
+      { key: "inspect", href: "/inspect" },
+      { key: "dtc", href: "/dtc" },
+      { key: "adapters", href: "/adapters" },
       { key: "download", href: "/download" },
     ],
   },
@@ -98,6 +107,9 @@ export const footerNav = [
       { key: "troubleshooting", href: "/troubleshooting" },
       { key: "architecture", href: "/docs/architecture" },
       { key: "network", href: "/network" },
+      { key: "compare", href: "/compare" },
+      { key: "roadmap", href: "/roadmap" },
+      { key: "screenshots", href: "/screenshots" },
       { key: "changelog", href: "/changelog" },
       { key: "releases", href: site.releasesUrl, external: true },
     ],
@@ -108,6 +120,7 @@ export const footerNav = [
       { key: "privacy", href: "/privacy" },
       { key: "safety", href: "/safety" },
       { key: "about", href: "/about" },
+      { key: "contributors", href: "/contributors" },
       { key: "projects", href: "/projects" },
       { key: "license", href: "/docs/license" },
     ],

@@ -1,0 +1,179 @@
+/* The redesign base, shared by every page ported from design/redesign/.
+   A page's root is `.hx` (plus its own class, e.g. `.hx.bh`); nothing here
+   reaches a page without it. Tokens (--canvas, --ink, --muted, --hair,
+   --studio, --live) come from globals.css; the few the redesign adds are
+   mapped here. Page-specific rules live beside each page, prefixed. */
+.hx {
+  --fault: var(--status-error);
+  --warn: var(--status-warning);
+  --ok: var(--status-ok);
+  --ctl: 44px;
+  --track: var(--track-text);
+  --mono: var(--font-mono);
+  --fast: 110ms;
+  --std: 240ms;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --ramp-lo: 16%;
+  --ramp-hi: 80%;
+  /* replaced by a real spring curve sampled in JS (LandingFx) */
+  --spring: var(--ease);
+  --spring-dur: 600ms;
+  font-size: 15px;
+  line-height: 1.45;
+  letter-spacing: var(--track);
+  font-variant-numeric: normal;
+}
+/* the prototype wraps headings normally; the site's base style balances them */
+.hx h1, .hx h2, .hx h3 { text-wrap: wrap; }
+:root[data-theme="light"] .hx { --ramp-lo: 14%; --ramp-hi: 100%; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .hx { --ramp-lo: 14%; --ramp-hi: 100%; }
+}
+
+/* ---------- shared bits from redesign.css ---------- */
+.hx button { font: inherit; color: inherit; background: none; border: 0; letter-spacing: inherit; cursor: pointer; }
+.hx a { color: inherit; }
+.hx .wrap { max-width: var(--page-max); margin: 0 auto; padding: 0 32px; }
+@media (max-width: 1279px) { .hx .wrap { padding: 0 20px; } }
+.hx .mono { font-family: var(--mono); letter-spacing: 0; }
+.hx .muted { color: var(--muted); }
+.hx .small { font-size: 12.5px; line-height: 1.4; letter-spacing: -0.005em; }
+.hx .label { font-size: 13.5px; line-height: 1.4; color: var(--muted); }
+.hx .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.hx .btn { height: var(--ctl); padding: 0 20px; display: inline-flex; align-items: center; gap: 10px; font-weight: 500; text-decoration: none;
+  border: 1px solid var(--ink); transition: transform var(--fast) var(--ease), background-color var(--fast) var(--ease), color var(--fast) var(--ease); }
+.hx .btn.primary { background: var(--ink); color: var(--canvas); }
+.hx .btn.secondary { background: transparent; color: var(--ink); }
+.hx .btn.secondary:hover { background: var(--studio); }
+.hx .btn:active { transform: scale(.97); }
+.hx .btn[disabled] { border-color: var(--hair-strong); color: var(--muted); background: transparent; cursor: not-allowed; transform: none; }
+.hx .notice { background: var(--studio); border-left: var(--edge) solid var(--muted); padding: 14px 16px; display: grid; gap: 4px; }
+.hx .notice .tag { font-size: 12.5px; font-weight: 500; }
+.hx .notice.fault { border-color: var(--fault); } .hx .notice.fault .tag { color: var(--fault); }
+.hx .notice.warn { border-color: var(--warn); } .hx .notice.warn .tag { color: var(--warn); }
+.hx .notice[hidden] { display: none; }
+.hx .ul { position: absolute; left: 0; bottom: -1px; height: var(--underline); background: var(--ink); width: 1px; transform-origin: 0 0; will-change: transform; }
+.hx .choice { position: relative; display: flex; gap: 24px; border-bottom: 1px solid var(--hair); }
+.hx .choice button { height: 40px; color: var(--muted); font-weight: 500; white-space: nowrap; }
+.hx .choice button[aria-pressed="true"] { color: var(--ink); }
+
+/* ---------- type ---------- */
+.hx .display { font-size: clamp(44px, 6.2vw, 88px); line-height: .98; letter-spacing: -0.045em; font-weight: 400; max-width: 12ch; }
+.hx h2.sec { font-size: clamp(30px, 3.6vw, 44px); line-height: 1.08; letter-spacing: var(--track-display); font-weight: 400; max-width: 22ch; }
+.hx h3 { font-size: 26px; line-height: 1.15; letter-spacing: var(--track-display); font-weight: 400; }
+.hx .lede { font-size: 18px; line-height: 1.5; color: var(--muted); max-width: 58ch; }
+.hx .fresh { font-size: 13.5px; color: var(--muted); }
+
+/* ---------- sections ---------- */
+.hx section { padding: 112px 0; border-top: 1px solid var(--hair); }
+.hx section.hero { border-top: 0; padding: 72px 0 0; }
+.hx .sec-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 64px; align-items: end; margin-bottom: 56px; }
+/* Amendment A4 alternating compositions: no two adjacent sections share one */
+.hx .sec-head.statement { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 32px 72px; }
+.hx .sec-head.narrow { grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr); gap: 24px 64px; align-items: baseline; }
+.hx .sec-head.stacked { grid-template-columns: 1fr; gap: 18px; margin-bottom: 44px; }
+.hx .session-tag { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); margin-bottom: 14px; }
+.hx .session-tag i { width: 8px; height: 8px; display: inline-block; flex: none; }
+.hx .session-tag i.pulse { animation: hx-live-pulse 1.2s ease-in-out infinite; }
+@keyframes hx-live-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .28; } }
+@media (prefers-reduced-motion: reduce) { .hx .session-tag i.pulse { animation: none; } }
+/* Clean-sheet spatial upgrades: full-bleed studio bands, sticky split proof, chassis & workbench shells */
+.hx section.band-studio { background: var(--studio); border-top: 1px solid var(--hair-strong); border-bottom: 1px solid var(--hair-strong); }
+.hx .sticky-split { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 48px 72px; align-items: start; }
+.hx .sticky-pane { position: sticky; top: 96px; border-top: 1px solid var(--ink); padding-top: 20px; }
+.hx .proof-stack { display: grid; gap: 48px; }
+.hx .proof-card { border-top: 1px solid var(--hair-strong); padding-top: 24px; }
+.hx .macro-frame { border: 1px solid var(--hair-strong); background: var(--canvas); overflow: hidden; margin-top: 40px; }
+.hx .macro-frame img { display: block; width: 100%; height: auto; object-fit: cover; }
+.hx .wb-shell { display: grid; grid-template-columns: 230px minmax(0, 1fr); min-height: 560px; }
+.hx .wb-rail { border-right: 1px solid var(--hair); padding: 12px 0; display: flex; flex-direction: column; }
+.hx .wb-nav { display: flex; align-items: center; gap: 12px; padding: 14px 20px; text-align: left; color: var(--muted); border-left: 2px solid transparent; transition: color var(--fast) var(--ease), background-color var(--fast) var(--ease); }
+.hx .wb-nav:hover { color: var(--ink); background: var(--studio); }
+.hx .wb-nav.active { color: var(--ink); font-weight: 500; border-left-color: var(--ink); background: var(--studio); }
+.hx .wb-main { padding: 28px 32px; }
+
+/* ---------- Spec Grammar micro-interactions (audit batches A-C) ---------- */
+@keyframes hx-land {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes hx-amber-flash {
+  0% { border-left-color: var(--live); background: color-mix(in srgb, var(--live) 10%, transparent); }
+  100% { border-left-color: transparent; background: transparent; }
+}
+@keyframes hx-trace-draw {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes hx-hop-pulse {
+  0%, 100% { border-color: var(--hair); }
+  45% { border-color: var(--live); }
+}
+.hx .anim-land { animation: hx-land 240ms var(--ease) both; }
+.hx .anim-stagger { animation: hx-land 220ms var(--ease) calc(var(--k, 0) * 55ms) both; }
+.hx .anim-flash { border-left: 2px solid transparent; padding-left: 10px; animation: hx-amber-flash 520ms var(--ease) both; }
+.hx .svg-trace { stroke-dasharray: 100; stroke-dashoffset: 0; animation: hx-trace-draw 560ms var(--ease) both; }
+.hx .anim-bar { transform: scaleX(0); transform-origin: 0 50%; transition: transform 680ms var(--spring); }
+.hx .rv.in .anim-bar, .hx:not([data-fx]) .anim-bar { transform: scaleX(1); }
+.hx .anim-wire { transform: scaleX(0); transform-origin: 0 50%; transition: transform 700ms var(--spring); }
+.hx .rv.in .anim-wire, .hx:not([data-fx]) .anim-wire { transform: scaleX(1); }
+.hx .contrib-card { border: 1px solid var(--hair-strong); background: var(--canvas); padding: 20px; display: flex; flex-direction: column; gap: 16px; transition: border-color var(--fast) var(--ease); }
+.hx .contrib-card:hover { border-color: var(--ink); }
+.hx .contrib-card img { transition: filter var(--std) var(--ease); }
+.hx .contrib-card:hover img { filter: grayscale(0%) !important; }
+.hx .contrib-card .ext-arrow { display: inline-block; transition: transform var(--std) var(--spring); }
+.hx .contrib-card:hover .ext-arrow { transform: translate(2px, -2px); }
+.hx .proj-frame { border: 1px solid var(--hair-strong); background: var(--canvas); padding: 16px; max-width: 480px; margin-inline: auto; transition: border-color var(--fast) var(--ease); }
+.hx .proj-frame:hover { border-color: var(--ink); }
+.hx .proj-frame img { transition: transform 520ms var(--spring); }
+.hx .proj-frame:hover img { transform: scale(1.015); }
+.hx .chassis-sel { transition: transform 240ms var(--spring); pointer-events: none; }
+.hx .chassis-mod rect { transition: fill 200ms var(--ease), stroke 200ms var(--ease); }
+.hx .hw-node { transition: opacity 220ms var(--ease), transform 240ms var(--spring); }
+.hx .hw-node.collapsed { opacity: 0.3; transform: scale(0.96); text-decoration: line-through; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hx .anim-land, .hx .anim-stagger, .hx .anim-flash, .hx .svg-trace { animation: none !important; }
+  .hx .anim-bar, .hx .anim-wire { transform: none !important; transition: none !important; }
+  .hx .chassis-sel, .hx .proj-frame img, .hx .contrib-card .ext-arrow { transition: none !important; transform: none !important; }
+}
+@media (max-width: 900px) {
+  .hx .sec-head, .hx .sec-head.statement, .hx .sec-head.narrow { grid-template-columns: 1fr; }
+  .hx section { padding: 80px 0; }
+  .hx .sticky-split { grid-template-columns: 1fr; }
+  .hx .sticky-pane { position: static; }
+  .hx .chassis-grid { grid-template-columns: 1fr !important; }
+  .hx .wb-shell { grid-template-columns: 1fr; }
+  .hx .wb-rail { border-right: 0; border-bottom: 1px solid var(--hair); flex-direction: row; overflow-x: auto; padding: 0; }
+  .hx .wb-nav { border-left: 0; border-bottom: 2px solid transparent; white-space: nowrap; }
+  .hx .wb-nav.active { border-bottom-color: var(--ink); }
+  .hx .wb-main { padding: 20px; }
+}
+
+/* reveal: a real spring curve (linear() sampled from the same Spring the JS uses) */
+.hx .rv { opacity: 0; transform: translateY(18px); }
+.hx .rv.in { opacity: 1; transform: none; transition: opacity 420ms var(--ease) calc(var(--i, 0) * 60ms), transform var(--spring-dur) var(--spring) calc(var(--i, 0) * 60ms); }
+@media (prefers-reduced-motion: reduce) { .hx .rv { transform: none; } .hx .rv.in { transition: opacity 180ms linear; } }
+/* no script: everything is visible */
+.hx:not([data-fx]) .rv { opacity: 1; transform: none; }
+
+/* ---------- rows and square buttons ---------- */
+/* KV rows */
+.hx .kv { list-style: none; }
+.hx .kv li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--hair); }
+.hx .kv li:first-child { border-top: 1px solid var(--hair); }
+.hx .kv .k { color: var(--muted); }
+.hx .kv .val { text-align: right; font-variant-numeric: tabular-nums; }
+/* square icon buttons */
+.hx .sq { width: var(--ctl); height: var(--ctl); border: 1px solid var(--ink); display: grid; place-items: center; transition: background-color var(--fast) var(--ease), transform var(--fast) var(--ease); }
+.hx .sq:hover { background: var(--studio); }
+.hx .sq:active:not([disabled]) { transform: scale(0.94); transition-duration: 60ms; }
+.hx .sq[disabled] { border-color: var(--hair-strong); color: var(--muted); cursor: default; background: none; }
+
+
+/* status marks: ok, part, test (amber), prog (amber outline) */
+.hx .status { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; justify-self: end; white-space: nowrap; }
+.hx .status i { width: 8px; height: 8px; display: inline-block; background: var(--muted); }
+.hx .status.ok i { background: var(--ok); } .hx .status.part i { background: var(--ink); } .hx .status.test i { background: var(--warn); }
+.hx .status.prog i { background: transparent; border: 1.5px solid var(--warn); box-sizing: border-box; }
+.hx .status.fault i { background: var(--fault); }

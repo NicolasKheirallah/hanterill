@@ -138,49 +138,19 @@ function blocks(body: string): Block[] {
 function renderBlock(block: Block, key: number): ReactNode {
   if (block.kind === "heading") {
     const Tag = block.level === 3 ? "h3" : "h4";
-    return (
-      <Tag
-        key={key}
-        className={
-          block.level === 3
-            ? "mt-6 text-[length:var(--text-title)] leading-tight text-text-primary first:mt-0"
-            : "mt-5 font-mono text-[length:var(--text-micro)] uppercase tracking-[length:var(--track-label)] text-text-muted"
-        }
-      >
-        {inline(block.text)}
-      </Tag>
-    );
+    return <Tag key={key}>{inline(block.text)}</Tag>;
   }
   if (block.kind === "list") {
     const Tag = block.ordered ? "ol" : "ul";
     return (
-      <Tag
-        key={key}
-        className={
-          block.ordered
-            ? "mt-3 list-decimal space-y-1.5 pl-5 text-[length:var(--text-body)] leading-relaxed text-text-secondary marker:text-text-muted"
-            : "mt-3 list-disc space-y-1.5 pl-5 text-[length:var(--text-body)] leading-relaxed text-text-secondary marker:text-text-muted"
-        }
-      >
+      <Tag key={key}>
         {block.items.map((item, j) => (
-          <li
-            key={j}
-            className="[&>code]:rounded-xs [&>code]:bg-bg-secondary [&>code]:px-1 [&>code]:py-0.5 [&>code]:font-mono [&>code]:text-[0.9em]"
-          >
-            {inline(item)}
-          </li>
+          <li key={j}>{inline(item)}</li>
         ))}
       </Tag>
     );
   }
-  return (
-    <p
-      key={key}
-      className="mt-3 text-[length:var(--text-body)] leading-relaxed text-text-secondary [&>code]:rounded-xs [&>code]:bg-bg-secondary [&>code]:px-1 [&>code]:py-0.5 [&>code]:font-mono [&>code]:text-[0.9em] [&>a]:text-accent [&>a]:underline [&>a]:decoration-1 [&>a]:underline-offset-2 [&>a:hover]:text-accent-hover"
-    >
-      {inline(block.text)}
-    </p>
-  );
+  return <p key={key}>{inline(block.text)}</p>;
 }
 
 /**
@@ -230,10 +200,13 @@ export function ReleaseNotes({
   body,
   limit,
   moreLabel,
+  rest,
 }: {
   body: string;
   limit?: number;
   moreLabel?: string;
+  /** When set, blocks past `limit` are not rendered; this link stands in for them. */
+  rest?: { href: string; label: string };
 }) {
   const parsed = blocks(body);
   // Only the leading run of version headings is dropped; the same heading
@@ -245,14 +218,16 @@ export function ReleaseNotes({
   const tail = limit ? all.slice(limit) : [];
 
   return (
-    <div className="mt-4 max-w-[72ch]">
+    <div className="cl-notes">
       {head.map(renderBlock)}
-      {tail.length ? (
-        <details className="group mt-5 border-t border-line pt-3 empty:hidden">
-          <summary className="cursor-pointer font-mono text-[length:var(--text-micro)] uppercase tracking-[length:var(--track-label)] text-text-muted transition-colors hover:text-text-primary [&::-webkit-details-marker]:hidden">
-            {moreLabel ?? `Show ${tail.length} more`}
-          </summary>
-          <div className="mt-3">{tail.map((b, i) => renderBlock(b, 1000 + i))}</div>
+      {tail.length && rest ? (
+        <a className="cl-rest" href={rest.href} target="_blank" rel="noreferrer">
+          {rest.label} <span aria-hidden>↗</span>
+        </a>
+      ) : tail.length ? (
+        <details className="cl-more">
+          <summary>{moreLabel ?? `Show ${tail.length} more`}</summary>
+          <div>{tail.map((b, i) => renderBlock(b, 1000 + i))}</div>
         </details>
       ) : null}
     </div>

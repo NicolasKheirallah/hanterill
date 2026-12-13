@@ -32,6 +32,7 @@ keeps them safe through clear boundaries:
 - **Explicit confirmation prompts**: Every action that changes the car's state requires you to read a plain-language warning and confirm before a single command is sent.
 - **No firmware flashing or coding writes**: Hanterill never flashes module firmware, never overwrites vehicle configuration or calibration memory, and never sends raw unverified write commands.
 - **Security-level protection**: Vehicle manufacturers protect certain maintenance routines behind a module security lock (seed-and-key access). Hanterill can check in read-only mode whether a module's security levels are locked or unlocked, and clearly marks routines that are security-level protected on your vehicle.
+- **Outcomes reported step by step**: After a vehicle-changing action, the screen reports what actually happened: whether the request was sent, acknowledged and authenticated, whether the car's identity was checked, and whether the module was returned to its normal state. When nobody could establish the result, it reads **Result on this car — Not confirmed** rather than **Completed**. A recorded service job stays visible in **Activity & Logs** and in the report.
 
 <SafetyNotice level="adaptation" title="What vehicle-changing actions cover">
 Vehicle-changing actions in Hanterill are limited to **clearing stored fault codes**, **starting
@@ -71,6 +72,21 @@ walk away. Hanterill protects the car's network and 12-volt battery automaticall
 - **Paced request budgets**: Multi-module sweeps pace their requests so the vehicle gateway is never flooded.
 - **Instant cancellation**: You can stop any scan, sweep, or live recording immediately; Hanterill halts traffic between requests and cleans up any active periodic streams.
 - **Clean sleep release**: As soon as a scan completes or you disconnect, Hanterill stops sending keep-alive heartbeats so every control unit can return to low-power sleep normally.
+- **Shared gateway limit**: When several operations run at once, requests to the gateway are admitted in order through a bounded queue, and no single module can hold the bus for more than its share.
+- **12 V checks before long scans**: A long scan checks the 12 V supply first and stops when the battery is too low. If the voltage cannot be read three times in a row, the scan only continues after you confirm it for that car and that scan. See [Measurement scan](/docs/measurement-scan).
+
+## Retries, sessions and reconnecting
+
+Since version 0.3.2, Hanterill follows stricter rules about what it repeats and when it changes how a module is being talked to:
+
+- **No automatic session changes when reading**: Every read stays in the module's normal diagnostic session. If a module says a reading is only available in another session, Hanterill records that refusal instead of switching sessions for you. The only read that uses another session is the optional extended-session pass of a Complete scan, which you choose and confirm yourself.
+- **Nothing that changes the car is sent twice**: If the link drops, Hanterill does not repeat a request that might have changed the car, such as a module reset, a security step or a periodic reporting interval.
+- **Limited retries**: A module that says it is busy is asked again a small, fixed number of times with short pauses. A module that says a request is still being processed is waited for, not asked again.
+- **No retries after a refusal**: A module that is locked out after a PIN attempt, denies access or rejects the request is never asked again automatically.
+- **Reconnecting checks the car**: Hanterill may reuse the last car address and network adapter to reconnect faster, but only after reading the car's identity again and confirming it matches. If a different car answers, the saved address is forgotten.
+- **Checked at the moment of sending**: Before a service routine is sent, Hanterill checks that a car is still connected and that it is the same car you chose the routine for. If either has changed, nothing is sent.
+
+These rules are checked by automated tests. They have not yet been confirmed on a car.
 
 ## High-voltage safety on electric and hybrid vehicles
 

@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { LocalizedPageHeader } from "@/components/ui/PageHeader";
-import { Section, MoreLink } from "@/components/ui/layout";
+import { Hero, MoreLinks, RedesignPage, Sec } from "@/components/redesign/Page";
 import { PlatformExplorer, StatusLegend } from "@/components/vehicles/PlatformExplorer";
+import { ScopedMessages } from "@/components/i18n/ScopedMessages";
+import { VinChecker } from "@/components/vehicles/VinChecker";
 import { ServiceModes } from "@/components/vehicles/ServiceModes";
-import { Faq, type QA } from "@/components/sections/Faq";
+import { FaqList } from "@/components/home/LandingControls";
+import type { QA } from "@/components/sections/Faq";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -15,48 +17,42 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function VehiclesPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [tp, tf] = await Promise.all([getTranslations("platforms"), getTranslations("faq")]);
+  const [tp, tPages, tf] = await Promise.all([
+    getTranslations("platforms"),
+    getTranslations("pages"),
+    getTranslations("faq"),
+  ]);
   const compatFaq = tf.raw("compat") as QA[];
 
   return (
-    <>
-      <LocalizedPageHeader id="vehicles" />
+    <RedesignPage>
+      <Hero title={tPages("vehiclesTitle")} lede={tPages("vehiclesLead")}>
+        <ScopedMessages namespaces={["platforms"]}>
+          <PlatformExplorer />
+        </ScopedMessages>
+      </Hero>
 
-      <Section>
-        <PlatformExplorer />
+      <Sec id="vin-check">
+        <VinChecker />
+      </Sec>
 
-        <div className="mt-2xl border-t border-line-strong pt-10">
-          <h2 className="font-[family-name:var(--font-display)] text-[1.375rem] text-text-primary">
-            {tp("serviceModesHeading")}
-          </h2>
-          <p className="mt-3 max-w-[64ch] text-[14px] leading-relaxed text-text-secondary">
-            {tp("serviceModesLead")}
-          </p>
-          <div className="mt-6">
-            <ServiceModes />
-          </div>
-          <p className="mt-4 max-w-[64ch] text-[13px] leading-relaxed text-text-muted">
-            {tp("serviceModesNote")}
-          </p>
-          <div className="mt-4">
-            <MoreLink href="/safety">{tp("serviceModesSafety")}</MoreLink>
-          </div>
-        </div>
+      <Sec id="service-modes" title={tp("serviceModesHeading")} lead={tp("serviceModesLead")}>
+        <ServiceModes />
+        <p className="label rv" style={{ marginTop: 20, maxWidth: "64ch" }}>
+          {tp("serviceModesNote")}
+        </p>
+        <MoreLinks links={[{ href: "/safety", label: tp("serviceModesSafety") }]} />
+      </Sec>
 
-        <div className="mt-2xl grid items-start gap-10 border-t border-line pt-10 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
-          <div>
-            <h2 className="font-[family-name:var(--font-display)] text-[1.375rem] text-text-primary">
-              {tp("labelsHeading")}
-            </h2>
-            <div className="mt-4">
-              <StatusLegend />
-            </div>
-          </div>
-          <p className="text-[13px] leading-relaxed text-text-muted lg:pt-6">{tp("disclaimer")}</p>
-        </div>
-      </Section>
+      <Sec id="labels" title={tp("labelsHeading")} lead={tp("disclaimer")}>
+        <ScopedMessages namespaces={["platforms"]}>
+          <StatusLegend />
+        </ScopedMessages>
+      </Sec>
 
-      <Faq items={compatFaq} title={tf("compatTitle")} jsonLd={false} />
-    </>
+      <Sec id="faq" title={tf("compatTitle")}>
+        <FaqList items={compatFaq} />
+      </Sec>
+    </RedesignPage>
   );
 }

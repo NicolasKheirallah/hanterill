@@ -1,14 +1,25 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { ArrowLeft, ArrowRight, PencilLine } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Prose } from "@/components/ui/Prose";
 import { TableOfContents } from "@/components/docs/TableOfContents";
-import { docs, docSummary, docTitle, getDoc, getDocToc, docsSlugs } from "@/lib/docs";
+import {
+  docs,
+  docSummary,
+  docTitle,
+  getDoc,
+  getDocLiveLink,
+  getDocSafetyClass,
+  getDocStats,
+  getDocToc,
+  docsSlugs,
+} from "@/lib/docs";
 import { docIsTranslated, docLoaderFor } from "@/lib/docs-registry";
 import { buildMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
-import { PencilLine } from "lucide-react";
+import { cn } from "@/lib/cn";
 
 export function generateStaticParams() {
   return docsSlugs().map((slug) => ({ slug: [slug] }));
@@ -39,15 +50,19 @@ export default async function DocPage({ params }: Params) {
   if (!doc || !loader) notFound();
   const translated = docIsTranslated(locale, key);
 
-  const [{ default: MDXContent }, toc, t] = await Promise.all([
+  const [{ default: MDXContent }, toc, stats, t] = await Promise.all([
     loader(),
     getDocToc(doc.slug, locale),
+    getDocStats(doc.slug, locale),
     getTranslations("docs"),
   ]);
 
   const idx = docs.findIndex((d) => d.slug === doc.slug);
   const prev = docs[idx - 1];
   const next = docs[idx + 1];
+  const safety = getDocSafetyClass(doc.slug);
+  const liveLink = getDocLiveLink(doc.slug);
+  const altLocale = locale === "sv" ? "en" : "sv";
 
   const breadcrumb = {
     "@context": "https://schema.org",
@@ -60,82 +75,189 @@ export default async function DocPage({ params }: Params) {
   };
 
   return (
-    <div className="xl:grid xl:grid-cols-[minmax(0,1fr)_180px] xl:gap-10">
+    <div className="hx-docs-article-grid">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb).replace(/</g, "\\u003c") }}
       />
-      <article>
-        <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-text-muted">{t(`groups.${doc.group}`)}</p>
-        <h1 className="mt-3 max-w-[20ch] text-[length:var(--text-display)] leading-[1.02]">{docTitle(doc, locale)}</h1>
-        <p className="mt-3 text-lg text-text-secondary">{docSummary(doc, locale)}</p>
+
+      <article className="min-w-0">
+        {/* Visible Spec Grammar breadcrumb */}
+        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[13px] text-text-muted">
+          <Link href="/docs" className="transition-colors hover:text-text-primary">
+            {t("eyebrow")}
+          </Link>
+          <span aria-hidden>/</span>
+          <span>{t(`groups.${doc.group}`)}</span>
+        </nav>
+
+        {/* Spec-sheet title & lede */}
+        <h1 className="hx-docs-h1 mt-4">{docTitle(doc, locale)}</h1>
+        <p className="hx-docs-lede mt-3.5">{docSummary(doc, locale)}</p>
+
+        {/* Ruled metadata strip */}
+        <div className="hx-docs-meta">
+          <span>{t("minRead", { minutes: stats.minutes })}</span>
+          <span className="inline-flex items-center gap-1.5">
+            <span
+              aria-hidden
+              className={cn(
+                "h-1.5 w-1.5",
+                safety === "writes"
+                  ? "bg-status-warning"
+                  : safety === "high-voltage"
+                    ? "bg-status-error"
+                    : "bg-status-ok",
+              )}
+            />
+            <span
+              className={cn(
+                safety === "writes"
+                  ? "text-status-warning"
+                  : safety === "high-voltage"
+                    ? "text-status-error"
+                    : "text-text-secondary",
+              )}
+            >
+              {safety === "writes"
+                ? t("writesVehicle")
+                : safety === "high-voltage"
+                  ? t("highVoltage")
+                  : t("readOnly")}
+            </span>
+          </span>
+
+          <Link
+            href={`/docs/${doc.slug}`}
+            locale={altLocale}
+            className="transition-colors hover:text-text-primary"
+          >
+            {t("switchLocale")}
+          </Link>
+
+          <a
+            href={site.docEditUrl(doc.slug, translated ? locale : "en")}
+            target="_blank"
+            rel="noreferrer"
+            className="no-print inline-flex items-center gap-1.5 transition-colors hover:text-text-primary"
+          >
+            <PencilLine className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden />
+            {t("editPage")}
+          </a>
+        </div>
 
         {locale === "sv" && !translated ? (
-          <p className="mt-4 rounded-sm border border-line bg-bg-secondary px-3 py-2 font-mono text-[12px] text-text-muted">
+          <p className="mt-5 border-l-2 border-status-warning bg-bg-secondary px-4 py-2.5 font-mono text-[12.5px] text-text-secondary">
             {t("englishOnly")}
           </p>
         ) : null}
 
-        <div className="mt-8">
+        {/* Contextual bridge to matching live interactive instrument */}
+        {liveLink ? (
+          <div className="no-print mt-6 flex flex-wrap items-center justify-between gap-4 border border-line-strong bg-bg-secondary px-4 py-3.5">
+            <div className="min-w-0">
+              <p className="font-mono text-[11px] text-text-muted">{t("tryLiveLabel")}</p>
+              <p className="mt-0.5 text-[14.5px] font-medium text-text-primary">
+                {t(`liveLinks.${liveLink.key}.title`)}
+              </p>
+              <p className="mt-0.5 text-[13px] text-text-muted">
+                {t(`liveLinks.${liveLink.key}.body`)}
+              </p>
+            </div>
+            <Link
+              href={liveLink.href}
+              className="group inline-flex h-10 shrink-0 items-center gap-2 border border-text-primary bg-text-primary px-4 text-[13.5px] font-medium text-[var(--canvas)] transition-colors hover:opacity-90"
+            >
+              <span>{t("tryLiveCta")}</span>
+              <ArrowRight
+                className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+                strokeWidth={2}
+                aria-hidden
+              />
+            </Link>
+          </div>
+        ) : null}
+
+        <div className="mt-9">
           <Prose>
             <MDXContent />
           </Prose>
         </div>
 
-        <div className="mt-14 grid grid-cols-2 gap-4 border-t border-line pt-6 text-[13px]">
+        {/* Architectural prev/next pager */}
+        <nav aria-label="Pagination" className="hx-docs-pager no-print">
           {prev ? (
             <Link
               href={`/docs/${prev.slug}`}
-              className="min-w-0 text-text-secondary hover:text-text-primary"
+              className="group block py-5 pr-4 text-text-muted transition-colors hover:text-text-primary"
             >
-              <span className="block font-mono text-[11px] uppercase tracking-wider text-text-muted">
+              <span className="inline-flex items-center gap-1.5 text-[12.5px] text-text-muted">
+                <ArrowLeft
+                  className="h-3.5 w-3.5 transition-transform duration-150 group-hover:-translate-x-1"
+                  strokeWidth={1.75}
+                  aria-hidden
+                />
                 {t("previous")}
               </span>
-              <span className="block text-balance">{docTitle(prev, locale)}</span>
+              <span className="mt-1.5 block text-[20px] leading-tight tracking-[var(--track-display)] text-text-primary">
+                {docTitle(prev, locale)}
+              </span>
             </Link>
           ) : (
             <span />
           )}
+
           {next ? (
             <Link
               href={`/docs/${next.slug}`}
-              className="col-start-2 min-w-0 text-right text-text-secondary hover:text-text-primary"
+              className="group col-start-2 block py-5 pl-4 text-right text-text-muted transition-colors hover:text-text-primary"
             >
-              <span className="block font-mono text-[11px] uppercase tracking-wider text-text-muted">
+              <span className="inline-flex items-center justify-end gap-1.5 text-[12.5px] text-text-muted">
                 {t("next")}
+                <ArrowRight
+                  className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-1"
+                  strokeWidth={1.75}
+                  aria-hidden
+                />
               </span>
-              <span className="block text-balance">{docTitle(next, locale)}</span>
+              <span className="mt-1.5 block text-[20px] leading-tight tracking-[var(--track-display)] text-text-primary">
+                {docTitle(next, locale)}
+              </span>
             </Link>
           ) : (
             <span />
           )}
-        </div>
+        </nav>
 
-        <div className="no-print mt-8 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-line pt-5">
+        <div className="no-print mt-4 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-4 text-[12.5px] text-text-muted">
           <a
             href={site.docEditUrl(doc.slug, translated ? locale : "en")}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 font-mono text-[12px] text-text-muted transition-colors hover:text-text-primary"
+            className="inline-flex items-center gap-1.5 font-mono transition-colors hover:text-text-primary"
           >
-            <PencilLine className="h-3.5 w-3.5" strokeWidth={1.75} />
+            <PencilLine className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden />
             {t("editPage")}
           </a>
           <a
             href={`${site.repoUrl}/blob/${site.websiteBranch}/README.md`}
             target="_blank"
             rel="noreferrer"
-            className="font-mono text-[12px] text-text-muted transition-colors hover:text-text-primary"
+            className="font-mono transition-colors hover:text-text-primary"
           >
             {t("repoDocs")}
           </a>
         </div>
       </article>
 
-      <aside className="hidden xl:block">
-        <div className="sticky top-24">
-          <TableOfContents headings={toc} />
-        </div>
+      <aside className="hx-docs-toc-rail no-print">
+        <TableOfContents
+          headings={toc}
+          readMinutes={stats.minutes}
+          markdownTitle={docTitle(doc, locale)}
+          markdownSummary={docSummary(doc, locale)}
+          markdownBody={stats.text}
+        />
       </aside>
     </div>
   );

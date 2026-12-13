@@ -2,52 +2,53 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { ArrowRight } from "lucide-react";
-import { LocalizedPageHeader } from "@/components/ui/PageHeader";
-import { Section } from "@/components/ui/layout";
+import { Hero, RedesignPage, Sec } from "@/components/redesign/Page";
+import { FeatureFilterHub, type HubItem } from "@/components/features/FeatureFilterHub";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   return pageMeta({ locale, path: "/features", id: "features" });
 }
 
-const hubEntries = [
-  { key: "battery", href: "/features/battery-health" },
-  { key: "diagnostics", href: "/features/vehicle-diagnostics" },
-  { key: "live", href: "/features/live-data" },
-  { key: "systems", href: "/features/system-telemetry" },
-  { key: "reports", href: "/features/inspection-reports" },
-  { key: "sessions", href: "/features/sessions-and-evidence" },
-  { key: "service", href: "/features/service-functions" },
-  { key: "walkthrough", href: "/features/walkthrough" },
-  { key: "caseStudy", href: "/case-study" },
+const HUB_META = [
+  { key: "battery", href: "/features/battery-health", tag: "108 CELLS", roles: ["owner", "buyer", "tech"] as ("owner" | "buyer" | "tech")[] },
+  { key: "diagnostics", href: "/features/vehicle-diagnostics", tag: "UDS 0x19", roles: ["owner", "buyer", "tech"] as ("owner" | "buyer" | "tech")[] },
+  { key: "live", href: "/features/live-data", tag: "LIVE 4 HZ", roles: ["owner", "tech"] as ("owner" | "buyer" | "tech")[] },
+  { key: "systems", href: "/features/system-telemetry", tag: "12 V / HV", roles: ["owner", "buyer", "tech"] as ("owner" | "buyer" | "tech")[] },
+  { key: "reports", href: "/features/inspection-reports", tag: "PPI REPORT", roles: ["buyer", "owner"] as ("owner" | "buyer" | "tech")[] },
+  { key: "sessions", href: "/features/sessions-and-evidence", tag: "LOCAL LOG", roles: ["tech", "buyer"] as ("owner" | "buyer" | "tech")[] },
+  { key: "service", href: "/features/service-functions", tag: "HOLD 1.1S", roles: ["tech", "owner"] as ("owner" | "buyer" | "tech")[] },
+  { key: "walkthrough", href: "/features/walkthrough", tag: "GUIDE", roles: ["owner", "buyer"] as ("owner" | "buyer" | "tech")[] },
+  { key: "caseStudy", href: "/case-study", tag: "SESSION", roles: ["buyer", "tech"] as ("owner" | "buyer" | "tech")[] },
 ] as const;
 
 export default async function FeaturesIndex({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("features.hub");
+  const tp = await getTranslations("pages");
+
+  const items: HubItem[] = HUB_META.map((m) => ({
+    href: m.href,
+    title: t(`${m.key}.title`),
+    body: t(`${m.key}.body`),
+    tag: m.tag,
+    roles: [...m.roles],
+  }));
+
   return (
-    <>
-      <LocalizedPageHeader id="features" />
-      <Section>
-        <ul className="grid gap-px overflow-hidden rounded-sm border border-line bg-line sm:grid-cols-2">
-          {hubEntries.map((f) => (
-            <li key={f.href} className="bg-surface">
-              <Link href={f.href} className="group flex h-full flex-col p-6 transition-colors hover:bg-bg-secondary">
-                <h2 className="flex items-center justify-between text-xl font-medium tracking-tight text-text-primary">
-                  {t(`${f.key}.title`)}
-                  <ArrowRight
-                    className="h-4 w-4 text-text-muted transition-transform duration-150 group-hover:translate-x-0.5"
-                    strokeWidth={1.75}
-                  />
-                </h2>
-                <p className="mt-3 text-[15px] leading-relaxed text-text-secondary">{t(`${f.key}.body`)}</p>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </Section>
-    </>
+    <RedesignPage>
+      <Hero title={tp("featuresTitle")} lede={tp("featuresLead")}>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
+          <Link className="btn primary" href="/sandbox">Web Workbench</Link>
+          <Link className="btn secondary" href="/inspect">Pre-purchase inspection</Link>
+          <Link className="btn secondary" href="/network">CMA Network Explorer</Link>
+          <Link className="btn secondary" href="/dtc">Fault code explorer</Link>
+        </div>
+      </Hero>
+      <Sec id="index">
+        <FeatureFilterHub items={items} />
+      </Sec>
+    </RedesignPage>
   );
 }

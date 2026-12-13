@@ -3,10 +3,10 @@ import type { ReactNode } from "react";
 import { Link } from "@/i18n/navigation";
 import { Code } from "@/components/ui/Code";
 import { Callout, SpecList } from "@/components/docs/DocData";
+import { Checklist } from "@/components/docs/mdx/Checklist";
+import { StepRail } from "@/components/docs/mdx/StepRail";
 import { ProtocolStack } from "@/components/architecture/ProtocolStack";
-import { EcuTopology } from "@/components/architecture/EcuTopology";
 import { Figure } from "@/components/ui/layout";
-import { ShellCard } from "@/components/features/FeatureBlocks";
 
 function Heading({ tag, id, children }: { tag: "h2" | "h3"; id?: string; children?: ReactNode }) {
   const Tag = tag;
@@ -35,15 +35,15 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
   return {
     Callout,
     SpecList,
+    Checklist,
+    StepRail,
     // The two architecture instruments live in the docs, not on the home page.
     // They document the same seven layers and the same 49-unit registry that
     // `/docs/architecture` and `/docs/ecu-reference` already cover, and the
     // home page was carrying them 4,300px into a page where the argument had
     // already been made.
     ProtocolStack,
-    EcuTopology,
     Figure,
-    ShellCard,
     h2: ({ id, children }) => (
       <Heading tag="h2" id={typeof id === "string" ? id : undefined}>
         {children}
@@ -70,8 +70,8 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
       );
     },
     table: ({ children }) => (
-      <div className="my-5 overflow-x-auto rounded-md border border-line">
-        <table className="w-full border-collapse text-[14px] [&_td]:border-b [&_td]:border-line [&_td]:px-3 [&_td]:py-2 [&_th]:border-b [&_th]:border-line-strong [&_th]:px-3 [&_th]:py-2 [&_th]:text-left [&_th]:font-medium [&_th]:text-text-primary [&_tr:last-child_td]:border-0">
+      <div className="my-5 overflow-x-auto border border-line">
+        <table className="w-full border-collapse text-[14px] [&_td]:border-b [&_td]:border-line [&_td]:px-3 [&_td]:py-2.5 [&_th]:border-b [&_th]:border-line-strong [&_th]:px-3 [&_th]:py-2.5 [&_th]:text-left [&_th]:font-medium [&_th]:text-text-primary [&_tr:last-child_td]:border-0">
           {children}
         </table>
       </div>

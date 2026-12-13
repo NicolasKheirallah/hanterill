@@ -12,6 +12,16 @@ Vanliga skanningar ber bilen om information. Servicefunktioner skickar kommandon
 
 ## Så fungerar bekräftelsen
 
+<Checklist
+  id="service-functions-safety"
+  title="Säkerhetskontroll före skrivning"
+  items={[
+    { id: "parked", title: "Bilen står parkerad på plant underlag", detail: "Lägg i parkeringsbromsen och använd hjulklossar om broms- eller chassirutiner planeras." },
+    { id: "power", title: "12 V-batteriet har stabil spänning", detail: "Kontrollera att 12 V-batteriet är friskt eller har laddstöd innan du kör pumpar, kalibreringar eller återställningar." },
+    { id: "support", title: "Stödetiketten för rutinen är kontrollerad", detail: "Verifiera att åtgärden stöds för din plattform och följ tillverkarens fysiska serviceanvisning." },
+  ]}
+/>
+
 Innan en serviceåtgärd körs visar Hanterill bilen, berörd styrenhet och åtgärd. Du behöver godkänna säkerhetskontrollerna för att gå vidare. Bara en serviceåtgärd körs åt gången. Svaret från bilen sparas i sessionen, eftersom ett skickat kommando inte bevisar att åtgärden lyckades.
 
 Du ansvarar för att kontrollera förhållandena runt bilen. Parkera på plant underlag, lägg i parkeringsbromsen och följ eventuella anvisningar om hjulklossar eller stöd för 12 V-batteriet. Appen kan inte kontrollera allt som händer fysiskt vid bilen. Läs förutsättningarna för den valda åtgärden innan du bekräftar.

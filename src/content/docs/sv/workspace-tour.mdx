@@ -1,117 +1,91 @@
-Sidofältet grupperar Hanterills vyer efter arbetsuppgift. Börja med **Översikt** för en allmän
-kontroll och öppna ett specifikt system när du behöver mer detalj.
+Hanterill har fem flikar högst upp: **Översikt**, **Batteri**, **Fel**, **Verktyg** och **Anslutning**. Alla andra vyer finns på sidan **Verktyg**, grupperade efter arbetsuppgift. Börja med **Översikt** för en allmän kontroll och öppna ett specifikt system när du behöver mer detalj.
 
-## Användarlägen: välj hur mycket detalj du vill se
+## Så hittar du runt
 
-Alla som öppnar ett diagnostikverktyg vill inte se nätverksadresser eller protokolldetaljer. Längst
-upp i gränssnittet (och under **Inställningar**) växlar du mellan tre **användarlägen** när du vill:
+- **Flikarna högst upp**: De fem vyer de flesta använder. När du står i en vy som inte är en av de fem är fliken **Verktyg** markerad, så du vet alltid var du ska gå tillbaka.
+- **Sidan Verktyg**: Listar alla vyer i sex grupper: Fordon, System, Diagnostik, Service, Historik och Verktyg. En vy för en viss modul, som Motor, Styrning eller Telematikenhet, visas bara när det anslutna fordonet har den modulen.
+- **Statusraden**: En smal rad längst ned i fönstret visar anslutningens läge och hur många fel som är aktiva.
+- **Smala fönster**: När fönstret är smalt flyttas de fem flikarna till nederkanten.
+- **Kommandopalett och kortkommandon**: Tryck `Cmd+K` (macOS) eller `Ctrl+K` (Windows och Linux) för att hoppa till en vy med namn.
 
-- **Ägare**: Fokuserar på sammanfattningar i klarspråk, batteritillstånd, aktiva varningar och
-  utskrivbara inspektionsrapporter. Tekniska protokollkolumner och råa verktyg hålls ur vägen.
-- **Tekniker**: Lägger till modulvis felstatus, frysta ramdata, delsystemsvyer, jämförelser mellan
-  sessioner och serviceprocedurer.
-- **Engineer**: Öppnar alla vyer och detaljer i appen, inklusive parameterutforskaren,
-  helfordonssvep, inspektion av råa svar och protokolltidpunkt.
+Alla vyer är uppbyggda på samma sätt: en kort rubrik som säger vad som hittades, avläsningarna bakom den och en tydlig mening där något inte lästes.
 
-Att byta användarläge ändrar bara vad som visas; det raderar eller ändrar aldrig dina sparade
-sessioner.
+<Callout kind="note" title="Användarlägena är borttagna">
+Tidigare versioner hade lägena Ägare, Tekniker och Engineer. Sedan 0.3.2 ser alla samma vyer. Vanliga sidor visar namn och värden i klartext, och råa identifierare och byte finns kvar i **Verkstadsbänk** och de andra forskningsverktygen.
+</Callout>
 
-## Vyerna du använder oftast
-
-### Anslutning
-Här väljer du Ethernet-adapter, väcker och söker upp bilen och följer live-anslutningsloggen.
-Släppta byggen talar bara med riktiga fordon. Se [Anslutning](/docs/connection).
+## De fem flikarna
 
 ### Översikt
-Din startvy när bilen är ansluten. **Kör full kontroll** frågar fordonets styrenheter, kontrollerar
-högspänningsbatteriets hälsa och 12 V-läget, räknar aktiva och lagrade felkoder och sparar en
-komplett sessionsbild.
+Din startvy när fordonet är anslutet. **Kör en fullständig kontroll** frågar fordonets styrenheter, kontrollerar högspänningsbatteriets hälsa och 12 V-försörjningen, räknar aktiva och lagrade felkoder och sparar besöket. Därefter fungerar Översikt som en samlad lägesbild:
+
+- Modellnamn och en sammanfattning i en mening.
+- Batteriets hälsotillstånd och laddningsnivå på samma laddningsstapel.
+- Fynd och föreslagna nästa steg.
+- **Sedan förra besöket**: nya och raderade felkoder, laddningar, modulåterställningar och förändring i mätarställning och batteri jämfört med förra besöket. Finns inget tidigare besök, eller lästes värdet inte vid något av besöken, står det så i stället för en nolla.
+- Den senaste sessionen.
+- En täckningssammanfattning: chassinummer, mätarställning, service, antal laddningar, 12 V-försörjning och kärnvärden som inte lästes den här gången.
+
+### Batteri
+Läser högspänningsbatteriet direkt från batteriets styrenhet:
+- **Hälsotillstånd (SoH)** och **laddningsnivå (SoC)**, korskontrollerade mellan moduler, med styrenhetens egen hälsohistorik vid energi- och tidsmilstolpar.
+- **Cell- och temperaturkarta**: spänningen för varje cellgrupp på det valda batteripaketet, med högsta, lägsta och spridning i millivolt.
+- **Laddhistorik**: antal AC- och DC-laddningar under fordonets livstid och hur länge batteriet har legat i varje laddningsintervall.
+
+En cellgrupp som inte kunde läsas syns kvar med en förklaring. Se [Batteridiagnostik](/docs/battery-diagnostics).
+
+### Fel
+Skannar de styrenheter som svarar och öppnar med de felkoder som behöver åtgärdas. Du kan filtrera på felstatus, öppna sparade detaljer för en felkod, jämföra skanningar eller radera felkoder efter en reparation. En felsökningspanel föreslår vilka avläsningar du kan kontrollera härnäst. Den ställer ingen diagnos på en trasig del. Se [Felkodsskanning](/docs/dtc-scanning).
+
+### Verktyg
+Förteckningen över alla andra vyer, som beskrivs nedan.
+
+### Anslutning
+Här väljer du Ethernet-adapter, söker upp fordonet och ansluter. En linjeteckning av dator, kabel och OBD-II-uttag följer varje steg när länken öppnas. Bryts länken visar rubriken och den här vyn vilket återanslutningsförsök som pågår, varför fordonet tappade anslutningen och vilken session som är aktiv. Se [Anslutning](/docs/connection).
+
+## Vyerna på sidan Verktyg
 
 ### Fordon
-Visar bilens identitet och kontrollen av mätarställning:
-- **VIN**: visas i sin helhet så att du kan jämföra med registreringshandlingarna, med ett klick
-  för integritetsmaskering när du vill ta skärmbilder eller dela en export.
-- **Körmätarens korskontroll**: jämför mätarställningen över upp till 29 moduler
-  (instrumentkluster, bromsar, centralgateway, batteri och karossmoduler) och markerar varje
-  avvikelse.
-- **Nycklar, låshistorik och driftläge**: visar hur många nycklar bilen har registrerade (med
-  markering om det är fler än de två den såldes med), live-avkänning av nyckeltransponder, en
-  daterad historik över senaste låsningar, upplåsningar och nyckelknappstryckningar samt om bilen
-  står parkerad, är i tillbehörsläge eller körklar.
-- **Däcktryckssensorer**: visar om hjulen har inlärda trycksensorer, och bevakar hjulhastigheter
-  när de saknas.
-- **Fordonskonfiguration**: söker i de 256 fabriksalternativ som centralgatewayen sparar och
-  skriver ett rent utrustningsblad. Se [Fordonskonfiguration](/docs/vehicle-configuration).
+- **Inspektion**: Vyn Översikt.
+- **Fordon**: Fordonets identitet, byggdata och mätarställning. Varje uppgift anger vilken modul som svarade, eller en tydlig förklaring till varför den inte gjorde det, till exempel att modulen inte finns, vägrade, inte svarade eller avbröt halvvägs. Här finns också korskontrollen av mätarställningen, nycklar och driftläge samt däcktryckssensorer.
+- **Position**: GPS-satellitvyn med en lista över satelliterna och hur gammal avläsningen är.
+- **Infotainment**: Huvudenheten och ljudförstärkaren: programvara, lagringsutrymme, omstarter, registrerade händelser och uppdateringshistorik.
 
-### Batterihälsa och cellkarta
-Läser högspänningsbatteriet direkt från batteristyrenheten:
-- **Hälsotillstånd (SoH)** och **laddningsnivå (SoC)** (korskontrollerade över flera moduler).
-- **Interaktiv 2D- och 3D-cellkarta**: visar spänningen i varje cellgrupp för den valda batterilayouten.
-  Vyn markerar högsta och lägsta värde samt spridningen i millivolt. Katalogen innehåller 10 layouter.
-- **Värmekartor per cellgrupp** för SoH, inlärd kapacitet och SoC. Referenspaketet har 108 cellgrupper
-  och en temperaturkarta över sina 27 moduler.
-- **Batterihistorik över flera sessioner** följer hur hälsa och cellbalans utvecklas mellan besök,
-  plus livstidsräknare för normal (AC) och snabb (DC) laddning och tiden per laddband. Se
-  [Batteridiagnostik](/docs/battery-diagnostics).
+### System
+- **Batterihälsa** och **12 V-system**: Högspänningsbatteriet, 12 V-batteriet och dess vilström. Se [Vilström](/docs/parasitic-drain).
+- **System**: Alla delar av fordonet som Hanterill kan läsa, grupperade som en verkstad skulle se på dem.
+- **Energi och drivlina**, **Laddning**, **Elförsörjning**, **Elmotorer** och **Kylkretsar**: Drivenheternas historik, DC/DC-omvandlaren, laddarens hälsa, laddhistorik och varför laddningen begränsas, samt kylpumpar och kylkretsar. Se [Systemtelemetri](/docs/subsystem-telemetry).
+- **Bromsar**: Bromssystemets avläsningar, bland annat parkeringsbromsens läge.
+- **Motor**, **Styrning**, **Klimatstyrning** och **Telematikenhet**: Vyer för de modulerna. Motor, Styrning och Telematikenhet visas bara när fordonet har modulen. Se [Motordiagnostik](/docs/engine-lane).
 
-### Felkoder (DTC)
-Vyn **Felkoder** skannar svarande styrenheter och öppnar på **Behöver åtgärd**. Du kan växla till
-äldre poster, granska detaljerna som sparades med felet, jämföra skanningar eller radera koder
-efter en reparation. Se [Felkodsskanning](/docs/dtc-scanning) för hela processen.
+### Diagnostik
+- **Felkoder**: Fliken Fel.
+- **Styrmoduler**: Alla moduler fordonet rapporterar, med identitet och antal felkoder. Med **Undersök bilen** i den här vyn tar du fram en modullista som du kan skicka in för att hjälpa till att lägga till stöd för ditt fordon. Se [ECU-referens](/docs/ecu-reference).
+- **Skanna mätvärden**: Läser tillgängliga mätvärden från de moduler du väljer, med djupen Snabb, Standard och Fullständig. Se [Skanna mätvärden](/docs/measurement-scan).
+- **Mätvärden från styrmoduler**: Alla namngivna avläsningsgrupper per modul, med statusrader, livstidshistorik och tidslinjer. Se [Moduldata](/docs/module-data).
+- **Jämför felhistorik**: Jämför två felkodsskanningar sida vid sida.
+- **Jämför data**: Kontrollerar hur olika moduler rapporterar samma sak, som VIN, mätarställning, laddningsnivå, 12 V-försörjning och servicepåminnelser, för att upptäcka manipulation eller utbytta moduler.
+- **Gateway**: Gatewayens säkerhets- och diagnostikloggar, nätverkshistorik och återställningslogg, avkodade till daterade händelser.
 
-### Inspektionsrapport
-Gör om en fordonskontroll till en poängsatt, utskrivbar **begagnatkontroll**. Du väljer mellan tre
-utskriftsformat (*Executive inspection*, *Battery certificate* och *Technical dossier*) beroende på
-om du köper en begagnad bil, dokumenterar batteritillstånd eller arkiverar ett verkstadsbesök. Se
-[Inspektionsrapporter](/docs/inspection-reports).
+### Service
+- **Serviceschema**: Nedräkning till service efter sträcka, tid och motorns drifttimmar. En dimension som fordonet inte har rapporterat visas som en lucka, aldrig som en nolla.
+- **Servicefunktioner**: Underhållsrutiner, till exempel att dra tillbaka den elektriska parkeringsbromsen vid byte av bromsbelägg. Varje rutin har en stödnivå och rapporterar vad som faktiskt hände i fordonet. Se [Servicefunktioner](/docs/service-functions).
+- **Fabriksutförande**: Fordonets lagrade utrustningskonfiguration, visad som monterad, inte monterad, okänd, motstridig eller preliminär. Se [Fordonskonfiguration](/docs/vehicle-configuration).
 
-### Korskontroll
-En egen verifieringsvy som jämför hur olika datorer i bilen rapporterar samma sak samtidigt:
-- **VIN-överensstämmelse** mellan gateway, batteri, instrumentkluster och säkerhetsmoduler.
-- **Körmätar-överensstämmelse** mellan modulerna som sparar en kopia, för att upptäcka
-  mätarställningsmanipulation eller utbytta moduler.
-- **SoC-överensstämmelse** mellan batteristyrmodul, centralgateway och förardisplay.
-- **12 V-överensstämmelse** mellan moduler för att hitta ett svagt jordband eller spänningsfall.
-- **Servicemindre-överensstämmelse** inne i instrumentklustret.
+### Historik
+- **Kontrollrapport**: En utskrivbar inspektionsrapport. Se [Inspektionsrapporter](/docs/inspection-reports).
+- **Historik**: Varje anslutning är ett besök. Varje besök visar vad fordonet svarade då och vad som har ändrats sedan besöket innan.
+- **Mätningar och rapporter**: Öppna sparade sessioner och skanningar och jämför dem. Se [Sessioner och bevis](/docs/sessions-and-evidence).
+- **Analyser**: Läs kontrollerna för ett symtom (batteri, laddning, vilström), spara bevisen och fortsätt där du slutade.
+- **Aktivitet och loggar**: Kommunikationsloggen och en logg över servicejobb som har körts.
 
-## Livedata och delsystem
+### Verktyg
+- **Mätvärden i realtid**: Strömmar och visar mätvärden i diagram, loggar körningar och spelar upp loggar med ursprunglig tidtagning och luckor. Se [Realtidstelemetri](/docs/live-telemetry).
+- **Programvara och artikelnummer**: Programvarugranskningen. Se [Firmware och inventering](/docs/firmware-and-inventory).
+- **Verkstadsbänk**: Forskningsverktyg. Värden här kan vara råa, och vart och ett är märkt som rått. Alla andra sidor visar bara avkodade namn och värden.
+- **Funktioner**: Vad varje modul erbjuder och vägrar. Se [Funktioner och stöd](/docs/capabilities-and-gating).
+- **Inställningar**: Språk, utseende, uppdateringskontroll och var skanningar sparas.
 
-- **Realtidstelemetri**: Strömmar och ritar mätvärden i realtid (paketsspänning, ström,
-  motormoment, växelrikcartemperaturer, 12 V-räl) och spelar in körningar för uppspelning offline.
-  Se [Realtidstelemetri](/docs/live-telemetry).
-- **Klimat, drivlina, laddning, effekt, styrning, TCAM och GPS, serviceschema**: egna vyer per
-  delsystem: värmepumpens och elementets livstidssiffror, kylkretsar med pumpar, drivenheternas
-  historik med värmekartor för moment och varvtal, DC/DC-omvandlarens livstidshistoriker,
-  laddarens hälsoräknare och live-laddtelemetri, TCAM:s reservbatteri, satellitkarta och
-  servicenedräkningar. Se [Systemtelemetri](/docs/subsystem-telemetry).
-- **Körning och display**: läs instrumentklustrets resor, mätarställning, serviceintervall och
-  displaydata. Mätarställningen jämförs med värden från andra styrenheter. Se
-  [Körning och display](/docs/driving-display).
-- **12 V-vilodränering**: visar hur mycket ström bilen drar när den står parkerad, med de lagrade
-  12 V-statistikerna bakom omdömet. Se [Vilström](/docs/parasitic-drain).
-- **Motordiagnostik**: förbrännings- och hybridmätningar för CMA- och SPA-bilar, plus standard-OBD-värdena
-  (utsläppsberedskap, sträcka sedan koderna rensades) när motorstyrenheten svarar. Se
-  [Motordiagnostik](/docs/engine-lane).
+## Långa jobb
 
-## Historik, underhåll och referens
-
-- **Sessioner och jämförelse**: öppna sparade skanningar och jämför felkoder, batteritrender,
-  cellspänningar, styrenhetslistor eller programvara. En kort avläsning vid anslutning ger också
-  listan **Sen ditt senaste besök** underlag för att visa nya laddningar, omstarter, tillagda nycklar
-  och raderade felkoder. Se
-  [Sessioner och bevis](/docs/sessions-and-evidence).
-- **Moduldata**: varje namngiven avläsningsgrupp per modul (batteri, gateway, display, klimat,
-  laddare, drivlina med flera) på ett ställe, med statusrader i klarspråk, livstidshistoriker och
-  tidslinjer. Se [Moduldata](/docs/module-data).
-- **Gateway**: gatewaymodulens säkerhets- och diagnostikloggar, nätverkshistoriker och reset-logg,
-  avkodade till daterade händelser. Se [ECU-referens](/docs/ecu-reference).
-- **Styrenheter och mjukvara**: listar varje modul i bilen med dess hårdvaru- och
-  mjukvarunummer, så att du ser exakt vilka moduler ett verkstadsbesök eller en OTA-uppdatering
-  ändrade. Se [Firmware och inventering](/docs/firmware-and-inventory).
-- **Service och underhåll**: bekräftade underhållsrutiner, exempelvis att dra tillbaka den
-  elektriska parkeringsbromsen inför bromsbyte, nollställa serviceminnet eller kalibrera
-  klimatspjäll. Varje rutin bär en stödetikett; flera är fortfarande i beta. Se
-  [Servicefunktioner](/docs/service-functions).
-- **DID-utforskare, fångster och svep, funktioner och stöd, aktivitetslogg**: avancerade verktyg för
-  att svepa alla läsbara parametrar i bilen, analysera sparade fångster offline, kontrollera vad
-  aktuell mjukvara och det aktuella fordonet stöder och granska kommunikationsloggen.
+När en lång åtgärd pågår, till exempel att söka upp fordonet, ansluta eller skanna, visar ett fält under rubriken fas, förlopp, förfluten tid och en **Stopp**-knapp. Fältet ligger kvar tills du stänger det, så ett jobb som stoppades eller misslyckades försvinner inte obemärkt.
