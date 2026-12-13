@@ -1,28 +1,19 @@
-Ett värde på en diagnosskärm är användbart först när du vet om bilen lämnade det, när det lästes och hur säkert appen kan tolka det. Kontrollera det innan du drar en slutsats.
+Ett värde på en diagnosskärm är användbart först när du vet om fordonet lämnade det, när det lästes av och hur säkert appen kan tolka det. Kontrollera det innan du drar en slutsats.
 
 ## Se vad som svarade
 
-En avläsning kan vara fullständig, ofullständig eller inte stödd för just den bilen. Där vyn visar täckning kan du jämföra hur många värden som efterfrågades med hur många som kom tillbaka. Ett saknat svar är inte noll. En tyst styrenhet kan saknas i bilen, sova, vara upptagen eller inte gå att nå; en enda avläsning visar inte vilken förklaring som gäller.
+En avläsning kan vara fullständig, ofullständig eller sakna stöd för just det fordonet. Där vyn visar täckning kan du jämföra hur många värden som efterfrågades med hur många som kom tillbaka. Ett saknat svar är inte noll. En tyst styrenhet kan saknas i fordonet, sova, vara upptagen eller inte gå att nå. En enda skanning visar inte vilket av detta som gäller.
 
-Appen kan skilja **uppmätta** värden från värden som **beräknats** ur andra avläsningar. En preliminär tolkning betyder att avkodningen behöver kontrolleras mer. Varken ett preliminärt eller ett saknat värde bevisar att något är fel eller att allt är friskt.
+Appen kan skilja **uppmätta** värden från värden som **beräknats** ur andra avläsningar. En preliminär tolkning betyder att avkodningen behöver verifieras ytterligare. Varken ett preliminärt eller ett saknat värde bevisar att något är fel eller att allt är i ordning.
 
-Hanterill märker vissa avlästa värden **sannolikt** när enhet eller skala fortfarande behöver
-kontrolleras mot bilen. Det kan gälla drifttimmar för drivenheter och DC/DC-omvandlare eller
-inlärda förbrukningsintervall. Histogram med okända gränser använder numrerade intervall, och en
-delvis avkodad grupp visar sin täckning, till exempel *"12 av 70 värden lästa."* Ta med de
-begränsningarna när du jämför värden.
+Hanterill märker vissa avlästa värden med **sannolikt** när enhet eller skala fortfarande behöver kontrolleras mot fordonet. Det kan gälla drifttimmar för drivenheter och DC/DC-omvandlare eller inlärda förbrukningsintervall. Histogram med okända gränser använder numrerade intervall, och en delvis avkodad grupp visar sin täckning, till exempel *"12 av 70 värden lästa."* Ha de begränsningarna i åtanke när du jämför värden.
 
-## Se när och hur värdet lästes
+## Se när och hur värdet lästes av
 
-En sparad session visar vad bilen rapporterade när sessionen fångades. Livedata visar nyare prover medan avläsningen pågår. Jämför värden under liknande förhållanden: batteriets laddningsnivå, temperatur, körläge och laddning kan ändra siffrorna. Det är ofta mer användbart att upprepa ett oväntat värde än att dra en slutlig slutsats av en enda skanning.
+En sparad session visar vad fordonet rapporterade när sessionen sparades. Livedata visar löpande nya värden medan avläsningen pågår. Jämför värden under liknande förhållanden: batteriets laddningsnivå, temperatur, körläge och laddning kan alla ändra siffrorna. Det är ofta mer användbart att upprepa en oväntad mätning än att dra en slutlig slutsats av en enda skanning.
 
 ## Använd jämförelser varsamt
 
-Korskontroller jämför värden som hör ihop. De omfattar paketspänning mot summan av
-cellspänningarna, mätarställning och klocka från flera styrenheter samt 12 V-spänning där flera
-enheter rapporterar den. Appen jämför också batteritemperatur och spänning mellan värmehanteraren
-och batteristyrenheten, samt visad laddningsnivå mot kvarvarande energi. Vyn **Korskontroll** visar
-de förväntade och avlästa värdena bakom resultatet, inklusive kända justeringar av en styrenhets
-12 V-avläsning.
+Korskontroller jämför värden som hör ihop. De omfattar batteripaketets spänning mot summan av cellspänningarna, mätarställning och klocka från flera styrenheter samt 12 V-spänning där flera enheter rapporterar den. Appen jämför också batteritemperatur och spänning mellan värmehanteraren och batteristyrenheten, samt visad laddningsnivå mot kvarvarande energi. Vyn **Korskontroll** visar de förväntade och avlästa värdena bakom resultatet, inklusive kända korrigeringar av en styrenhets 12 V-avläsning.
 
-Värden som stämmer överens ger större förtroende men bevisar inte att varje givare är rätt; en skillnad kan bero på tidpunkten, en ofullständig avläsning eller ett verkligt problem. Läs täckningen och de enskilda värdena innan du bestämmer vad som ska undersökas.
+Värden som stämmer överens ger större tilltro till mätningen men bevisar inte att varje givare visar rätt. En skillnad kan bero på tidpunkten, en ofullständig avläsning eller ett verkligt problem. Läs täckningen och de enskilda värdena innan du bestämmer vad som ska undersökas vidare.

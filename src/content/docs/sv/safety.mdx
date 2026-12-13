@@ -1,23 +1,23 @@
 import { SafetyNotice } from "@/components/docs/mdx/SafetyNotice";
 
-De flesta vyer i Hanterill läser information från bilen. Att radera felkoder, starta om en styrenhet eller köra en servicerutin kan däremot ändra den. Appen håller isär dessa åtgärder och ber om bekräftelse innan de skickas. Här förklaras hur skyddet fungerar och vad du själv behöver kontrollera.
+De flesta vyer i Hanterill läser information från fordonet. Att radera felkoder, starta om en styrenhet eller köra en servicerutin kan däremot ändra fordonets tillstånd. Appen håller isär dessa åtgärder och ber om bekräftelse innan de skickas. Här förklaras hur skyddet fungerar och vad du själv behöver kontrollera.
 
 ## Skrivskyddad läsning är alltid standard
 
 Varje vanlig skanning, batterikontroll, livedatagraf och inspektionsrapport i Hanterill är helt
-skrivskyddad. Under skrivskyddade operationer skickar programmet enbart meddelanden som ber om
+skrivskyddad. Under skrivskyddade operationer skickar appen enbart meddelanden som ber om
 information:
 
 | Diagnostikåtgärd | Vad den gör i fordonet |
 | --- | --- |
 | **Öppna diagnostiksession** | Väcker en styrenhets diagnostikgränssnitt så att den kan svara på givar- och identitetsfrågor |
-| **Läs felkoder** | Listar lagrade, väntande och permanenta felkoder tillsammans med deras ögonblicksbilder |
+| **Läs felkoder** | Listar lagrade, väntande och permanenta felkoder tillsammans med tillhörande frysta ramdata |
 | **Läs mätvärden** | Läser av ett aktuellt givarvärde, en räknare, en mjukvaruversion eller en identitetspost |
 | **Läs skalningsinformation** | Frågar en styrenhet hur ett råvärde är skalat |
-| **Håll-vaket-puls** | Berättar för styrenheten att en skanning pågår så att den inte somnar mitt under avläsningen |
+| **Närvaropuls** | Berättar för styrenheten att en skanning pågår så att den inte somnar mitt under avläsningen |
 | **Läs rutinstatus** | Kontrollerar det lagrade resultatet av en rutin utan att starta eller stoppa något ställdon |
 
-Inget av dessa meddelanden ändrar några inställningar, kalibreringar, adaptionsvärden eller
+Inget av dessa meddelanden ändrar några inställningar, kalibreringar, anpassningsvärden eller
 felminnen i ditt fordon.
 
 ## Åtgärder som ändrar fordonet kräver alltid din bekräftelse
@@ -27,7 +27,7 @@ parkeringsbromsen inför ett beläggbyte lämnar halva jobbet ogjort. Hanterill 
 underhållsverktyg och håller dem säkra genom tydliga spärrar:
 
 - **Uttrycklig bekräftelsedialog**: Varje åtgärd som påverkar fordonet kräver att du läser en varning i klarspråk och bockar i förutsättningarna innan ett enda kommando skickas.
-- **Ingen flashning eller kodningsskrivning**: Hanterill flashar aldrig om mjukvara i styrenheter, skriver aldrig över fordonets konfigurations- eller kalibreringsminne och skickar aldrig godtyckliga råa skrivkommandon.
+- **Ingen flashning eller kodning**: Hanterill flashar aldrig om mjukvara i styrenheter, skriver aldrig över fordonets konfigurations- eller kalibreringsminne och skickar aldrig godtyckliga råa skrivkommandon.
 - **Skydd genom säkerhetsnivåer**: Fordonstillverkare skyddar vissa känsliga servicerutiner bakom ett säkerhetslås i styrenheten. Hanterill kan i skrivskyddat läge kontrollera om en styrenhets säkerhetsnivå är låst eller upplåst och markerar tydligt vilka rutiner som är skyddade av en säkerhetsnivå.
 - **Resultatet redovisas steg för steg**: Efter en åtgärd som ändrar fordonet visar vyn vad som faktiskt hände: om förfrågan skickades, kvitterades och autentiserades, om fordonets identitet kontrollerades och om modulen återställdes till sitt normala läge. När ingen kunde fastställa resultatet står det **Resultat i fordonet — Inte bekräftat** i stället för **Slutförd**. Ett registrerat servicejobb syns kvar i **Aktivitet och loggar** och i rapporten.
 
@@ -44,7 +44,7 @@ När du bekräftar en rensning av felkoder arbetar Hanterill i sex kontrollerade
 förlorar viktig felsökningshistorik:
 
 1. **Öppnar en utökad session** mot varje styrenhet, eftersom fordonets moduler avvisar rensning i grundsessionen.
-2. **Sparar alla ögonblicksbilder först**: Innan något raderas ur fordonet hämtar och sparar Hanterill ögonblicksbilderna för befintliga felkoder i ditt lokala sessionsarkiv.
+2. **Sparar alla frysta ramdata först**: Innan något raderas ur fordonet hämtar och sparar Hanterill de frysta ramdata som hör till befintliga felkoder i ditt lokala sessionsarkiv.
 3. **Skickar rensningskommandot** till de valda styrenheterna.
 4. **Väntar medan styrenheterna uppdaterar sitt felminne**.
 5. **Gör ett riktat nytt försök per modul** om gatewayen var tillfälligt upptagen.
@@ -68,19 +68,19 @@ automatiskt:
 
 - **Balanserad anropsbudget**: Skanningar över många moduler taktar sina förfrågningar så att gatewayen aldrig dränks i trafik.
 - **Omedelbart avbrott**: Du kan när som helst stoppa en pågående skanning eller livedatamätning; Hanterill avbryter trafiken direkt och städar bort eventuella aktiva strömningar.
-- **Ren nedkoppling för vila**: Så snart en skanning är klar eller du kopplar från slutar Hanterill att skicka håll-vaket-pulser så att alla styrenheter kan återgå till strömsparande viloläge.
+- **Ren nedkoppling för vila**: Så snart en skanning är klar eller du kopplar från slutar Hanterill att skicka närvaropulser så att alla styrenheter kan återgå till strömsparande viloläge.
 - **Gemensam gräns för gatewayen**: När flera åtgärder pågår samtidigt släpps förfrågningarna till gatewayen in i tur och ordning genom en begränsad kö, och ingen enskild modul får uppta bussen mer än sin andel.
 - **12 V-kontroll före långa skanningar**: En lång skanning kontrollerar först 12 V-försörjningen och stoppar när batteriet är för lågt. Går spänningen inte att läsa tre gånger i rad fortsätter skanningen bara om du bekräftar det för just det fordonet och den skanningen. Se [Skanna mätvärden](/docs/measurement-scan).
 
 ## Omförsök, sessioner och återanslutning
 
-Sedan version 0.3.2 följer Hanterill strängare regler för vad som upprepas och när sättet att tala med en modul ändras:
+Sedan version 0.3.2 följer Hanterill strängare regler för vad som upprepas och när sättet att kommunicera med en modul ändras:
 
 - **Inga automatiska sessionsbyten vid avläsning**: Varje avläsning sker i modulens vanliga diagnostiksession. Säger en modul att en avläsning bara finns i en annan session, registrerar Hanterill nekandet i stället för att byta session åt dig. Den enda avläsning som använder en annan session är den valfria andra omgången i utökad session vid en fullständig skanning, som du själv väljer och bekräftar.
 - **Inget som ändrar fordonet skickas två gånger**: Bryts länken upprepar Hanterill inte en förfrågan som kan ha ändrat fordonet, till exempel en modulomstart, ett säkerhetssteg eller ett periodiskt rapporteringsintervall.
-- **Begränsade omförsök**: En modul som säger att den är upptagen tillfrågas igen ett litet, fast antal gånger med korta pauser. En modul som säger att förfrågan fortfarande behandlas får tid på sig i stället för att tillfrågas igen.
-- **Inga omförsök efter ett nekande**: En modul som har spärrats efter ett PIN-försök, nekar åtkomst eller avvisar förfrågan tillfrågas aldrig igen automatiskt.
-- **Återanslutning kontrollerar fordonet**: Hanterill kan återanvända fordonets senaste adress och nätverksadapter för att ansluta snabbare, men först efter att ha läst fordonets identitet igen och sett att den stämmer. Svarar ett annat fordon glöms den sparade adressen.
+- **Begränsade omförsök**: En modul som säger att den är upptagen får nya försök ett litet, fast antal gånger med korta pauser. En modul som säger att förfrågan fortfarande behandlas får tid på sig i stället för att tillfrågas igen.
+- **Inga omförsök efter ett nekande**: En modul som har spärrats efter ett PIN-försök, nekar åtkomst eller avvisar förfrågan får aldrig nya försök automatiskt.
+- **Återanslutning kontrollerar fordonet**: Hanterill kan återanvända fordonets senaste adress och nätverksadapter för att ansluta snabbare, men först efter att ha läst fordonets identitet igen och bekräftat att den stämmer. Svarar ett annat fordon glöms den sparade adressen.
 - **Kontroll i samma stund som något skickas**: Innan en servicerutin skickas kontrollerar Hanterill att ett fordon fortfarande är anslutet och att det är samma fordon som du valde rutinen för. Har något av det ändrats skickas ingenting.
 
 Reglerna kontrolleras av automatiska tester. De har ännu inte bekräftats i ett fordon.
@@ -113,4 +113,4 @@ anonymiserat [supportpaket](/docs/get-help) och jämför med en andra avläsning
 
 - [Servicefunktioner](/docs/service-functions): underhållsrutinerna, deras förutsättningar och säkerhetsnivåer.
 - [Anslut till fordonet](/docs/connection): säker kabelanslutning och tändningslägen.
-- [Felkodsskanning](/docs/dtc-scanning): hur felkodsläsning och säkerhetskopiering av ögonblicksbilder fungerar.
+- [Felkodsskanning](/docs/dtc-scanning): hur felkodsläsning och bevarande av frysta ramdata fungerar.

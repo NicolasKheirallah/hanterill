@@ -61,7 +61,7 @@
       "desc": "Hanterill stores diagnostic sessions on your computer and needs no account. Review VIN and location choices before sharing an export."
     },
     "about": {
-      "title": "About Hanterill: an independent diagnostic project",
+      "title": "About Hanterill: an independent project",
       "desc": "Hanterill is an independent vehicle diagnostic project for Volvo and Polestar, free for private use and not affiliated with any manufacturer."
     },
     "projects": {
@@ -140,7 +140,7 @@
     },
     "network": {
       "title": "CMA Network Explorer",
-      "desc": "Interactive module-connectivity explorer for the CMA platform: 170 units, 295 documented links across nine networks and 622 harness pin rows, as data rather than a drawing."
+      "desc": "Interactive module-connectivity explorer for the CMA platform: 170 units, 295 links across nine networks and 622 harness pin rows, as data, not a drawing."
     },
     "walkthrough": {
       "title": "Feature walkthrough",
@@ -206,7 +206,7 @@
       "hHardware": "What hardware you need",
       "pHardware": "You need a passive ENET cable and an Ethernet port or USB Ethernet adapter. The cable runs from the car's OBD-II socket to RJ45; it contains no chip or driver.",
       "hBudget": "What it costs",
-      "pBudget": "A cable costs a few tens of euros and a USB Ethernet adapter about the same, if your laptop has no port. There is no dongle to buy, no subscription to renew, and no account to create.",
+      "pBudget": "An ENET cable is inexpensive, and a USB Ethernet adapter costs about the same if your laptop doesn't have an Ethernet port. There is no dongle to buy, no subscription to renew, and no account to create.",
       "releasesDocsLink": "Releases and versions",
       "allReleasesLink": "All releases on GitHub",
       "changelogLink": "Changelog"
@@ -365,7 +365,7 @@
       "pReport": "The report brings the car's identity, battery, fault and other available findings into a printable document. It shows when missing readings limit the result. You can open a saved session and generate its report again without reconnecting to the car. GPS is left out by default and appears only if you choose to include it.",
       "hBuying": "Buying a used EV",
       "pBuying": "For a used car, the report brings battery readings, fault history and available mileage checks into one place. It helps you decide what to ask or inspect next. It does not replace a physical inspection. <link>Read how the report is assessed</link>.",
-      "ruleDocs": "The rule design is documented",
+      "ruleDocs": "How the scoring rules work",
       "sessionsLink": "Sessions and evidence"
     },
     "systemTelemetry": {
@@ -380,7 +380,7 @@
         ],
         [
           "Charging",
-          "Socket lock, cable capability, on-board charger state, plus a charge-limitation diagnosis that attributes a capped charge from evidence or declines to."
+          "Socket lock, cable capability, on-board charger state, plus a charge-limitation diagnosis that explains a capped charge when evidence is present, or says when it cannot."
         ],
         [
           "Power",
@@ -388,7 +388,7 @@
         ],
         [
           "TCAM",
-          "Emergency backup-battery health with a length-discriminated layout, raw byte evidence and a digest; GNSS fix only on an explicit button press."
+          "Emergency backup-battery health with raw byte evidence and a summary; GNSS position is read only when you explicitly press the button."
         ],
         [
           "Steering",
@@ -412,7 +412,7 @@
       "hChecks": "Consistency checks",
       "pChecks": "Ten checks compare related readings from the car, including pack voltage against the cell sum, reported power against calculated power and compressor state against refrigerant pressure. They run on current battery, motor and climate data. If an input is missing, the result says there is not enough data; a mismatch produces a warning for you to investigate, not a fault diagnosis.",
       "hBoundaries": "Boundaries",
-      "pBoundaries": "Cable-rating decoding stays experimental. Option indexes the catalogue does not name remain numeric. Unknown layouts are kept as exploratory evidence rather than turned into a verdict about your car.",
+      "pBoundaries": "Cable-rating decoding is still provisional. Option indexes the catalogue does not name remain numeric. Unknown layouts are kept as exploratory evidence rather than turned into a verdict about your car.",
       "thermalDocs": "Thermal and cell documentation"
     },
     "sessionsEvidence": {
@@ -963,7 +963,7 @@
   },
   "platforms": {
     "title": "CMA tested. SPA partly. SEA1 in progress.",
-    "lead": "Polestar 2 and the CMA Volvos are the tested platforms. SPA ships as catalogue data and is partially supported: DoIP connection, module inventory and fault scans have been exercised on a live V90 T6, while hybrid battery reads still need testing on more cars. Work on SEA1 is in progress, on the Polestar 4 and the Zeekr 001. Reaching a car is not the same as supporting it.",
+    "lead": "Polestar 2 and the CMA Volvos are the tested platforms. SPA ships as catalogue data and is partially supported: DoIP connection, module inventory and fault scans have been tested on a V90 T6, while hybrid battery reads still need testing on more cars. Work on SEA1 is in progress on the Polestar 4 and Zeekr 001. Reaching a car is not the same as supporting it.",
     "moreLink": "Full compatibility and status",
     "disclaimer": "Compatibility is not a claim of manufacturer support. Hanterill is an independent project and is not affiliated with Volvo Cars, Polestar or Geely.",
     "verifiedFunctions": "Verified functions",
@@ -992,12 +992,12 @@
     },
     "blurbs": {
       "CMA": "Compact Modular Architecture. The tested platform: Polestar 2 and the smaller electric Volvos. 108 cell groups, 27 modules by 4. Combustion and hybrid CMA cars are partially supported through the engine reference lane.",
-      "SPA": "Scalable Product Architecture. Partially supported. DoIP connection, module inventory and fault scans have been exercised on a live V90 T6, and the center-tunnel hybrid battery pack layouts ship in the catalogue while deeper battery reads are being verified.",
+      "SPA": "Scalable Product Architecture. Partially supported. DoIP connection, module inventory and fault scans have been tested on a V90 T6, and the centre-tunnel hybrid battery pack layouts ship in the catalogue while deeper battery reads are being verified.",
       "SEA": "Sustainable Experience Architecture. Work is in progress on the Polestar 4 and the Zeekr 001: the SEA1 registry, DoIP routing addresses, DID catalogue and cell mapping are defined, and direct gateway connection is verified on a Zeekr 001. Readings are incomplete.",
       "SPA2": "Second-generation SPA uses a different gateway and security model; Hanterill's support is still at the research stage."
     },
     "statusNotes": {
-      "supported": "Verified runtime implementation. Battery, DTC, ECU identification and live data are exercised regularly.",
+      "supported": "Verified runtime implementation. Battery, DTC, ECU identification and live data are tested regularly.",
       "partial": "Some functions are implemented and verified. Others are not yet covered on this vehicle.",
       "testing": "The code is there, but it still needs testing on more cars.",
       "wip": "Under active development. It connects, but the decoding is incomplete and changes from release to release.",
@@ -1024,7 +1024,7 @@
     "platformAxis": "Platform",
     "statusAxis": "Verification",
     "serviceModesHeading": "Service modes and procedures",
-    "serviceModesLead": "What the app can actually drive on a car, per service family. Read-only support is exercised on every supported vehicle. Routine support is experimental: the routines exist, they change ECU state, and you run them at your own risk.",
+    "serviceModesLead": "What the app can actually drive on a car, per service family. Read-only support is tested on every supported vehicle. Routine support is provisional: the routines exist, they change ECU state, and you run them at your own risk.",
     "serviceModesModule": "Module",
     "serviceModesService": "Service",
     "serviceModesStatus": "Status",
@@ -1151,7 +1151,7 @@
     "sourceLine": "The source code is shared with invited contributors.",
     "viewSourceOnGitHub": "Releases and docs on GitHub",
     "licenseHeading": "License",
-    "adaptersCaption": "Adaptors that work, and the ones that do not",
+    "adaptersCaption": "Adapters that work, and ones that do not",
     "readLicense": "Read license terms",
     "forThisMachine": "Matches this machine",
     "downloadFormat": "Download {format}",
@@ -1224,7 +1224,7 @@
     "compat": [
       {
         "q": "Does Hanterill work with any Volvo or Polestar?",
-        "a": "No. Hanterill is CMA-first. Polestar 2 and the CMA Volvos (XC40/EX40, C40/EC40) are the tested platforms. SPA is partially supported: DoIP connection, module inventory and fault scans have been exercised on a live V90 T6, while the hybrid battery path is catalogued and still needs testing on more cars. SEA1 is in progress, on the Polestar 4 and the Zeekr 001. Lynk & Co, the other Zeekr models and SPA2 are Research."
+        "a": "No. Hanterill is CMA-first. Polestar 2 and the CMA Volvos (XC40/EX40, C40/EC40) are the tested platforms. SPA is partially supported: DoIP connection, module inventory and fault scans have been tested on a V90 T6, while the hybrid battery path is catalogued and still needs testing on more cars. SEA1 is in progress on the Polestar 4 and Zeekr 001. Lynk & Co, the other Zeekr models and SPA2 are in Research."
       },
       {
         "q": "What is the difference between platform compatibility and support?",
@@ -2490,7 +2490,7 @@
           "g": "tested",
           "p": "CMA",
           "m": "Polestar 2, XC40 and EX40, C40 and EC40",
-          "d": "Battery, faults, module identification and live data are exercised regularly.",
+          "d": "Battery, faults, module identification and live data are tested regularly.",
           "s": "ok"
         },
         {
@@ -2504,7 +2504,7 @@
           "g": "tested",
           "p": "SPA",
           "m": "XC90, XC60, S90, V90, V60",
-          "d": "Connection, module inventory and fault scans checked on a live V90 T6. Hybrid battery reads need more cars.",
+          "d": "Connection, module inventory and fault scans checked on a V90 T6. Hybrid battery reads still need testing on more cars.",
           "s": "part"
         },
         {
@@ -3137,7 +3137,7 @@
     "noCarYet": "No car yet",
     "carsOnPage": "Cars on this page",
     "serviceTitle": "Service modes and procedures.",
-    "serviceLead": "What the app can drive on a car, per service family. Reading is exercised on every supported car. Routines change the car, so each one asks first, and you run them at your own risk.",
+    "serviceLead": "What the app can drive on a car, per service family. Reading is tested on every supported car. Routines change the car, so each one asks first, and you run them at your own risk.",
     "serviceGroups": {
       "beta": "Available, each run asks first",
       "unrecovered": "Read-outs only. The routine is not recovered",

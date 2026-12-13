@@ -18,12 +18,12 @@ export function DiagnosticExample({
     <div className="my-5 overflow-hidden border border-line">
       {service ? (
         <div className="border-b border-line bg-bg-secondary px-3 py-1.5">
-          <span className=" text-[11px] text-text-muted">
+          <span className="text-[12px] text-text-muted">
             {service}
           </span>
         </div>
       ) : null}
-      <dl className="divide-y divide-line font-mono text-[13px]">
+      <dl className="divide-y divide-line plate text-[13px]">
         <div className="flex gap-3 px-3 py-2">
           <dt className="w-20 shrink-0 text-text-muted">request</dt>
           <dd className="min-w-0 break-all text-text-primary">{request}</dd>
@@ -34,7 +34,7 @@ export function DiagnosticExample({
         </div>
       </dl>
       {note ? (
-        <p className="border-t border-line px-3 py-2 text-[12px] leading-relaxed text-text-secondary">
+        <p className="border-t border-line px-3 py-2 text-[12px] leading-relaxed text-text-muted">
           {note}
         </p>
       ) : null}

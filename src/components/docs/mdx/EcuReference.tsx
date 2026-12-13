@@ -121,7 +121,7 @@ export function EcuReference({
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={t("ecuFilterPlaceholder")}
                 aria-label={t("ecuFilterPlaceholder")}
-                className="h-10 w-full border border-line-strong bg-surface pl-3 pr-9 text-[13.5px] text-text-primary outline-none placeholder:text-text-muted focus:border-text-primary"
+                className="h-10 w-full border border-line-strong pl-3 pr-9 text-[13.5px] text-text-primary outline-none placeholder:text-text-muted focus:border-text-primary"
               />
               {query ? (
                 <button
@@ -135,7 +135,7 @@ export function EcuReference({
               ) : null}
             </div>
 
-            <label className="inline-flex h-10 cursor-pointer items-center gap-2.5 border border-line-strong px-3 text-[13px] text-text-secondary hover:border-text-primary">
+            <label className="inline-flex h-10 cursor-pointer items-center gap-2.5 border border-line-strong px-3 text-[13px] text-text-muted hover:border-text-primary">
               <input
                 type="checkbox"
                 checked={dtcOnly}
@@ -164,13 +164,13 @@ export function EcuReference({
                     )}
                   >
                     {t(`ecuDomains.${d}`)}{" "}
-                    <span className="ml-0.5 font-mono text-[11px] tabular-nums text-text-muted">
+                    <span className="ml-0.5 plate text-[12px] tabular-nums text-text-muted">
                       {domainCounts[d]}
                     </span>
                   </button>
                 ))}
               </div>
-              <span className="pb-2 font-mono text-[11.5px] tabular-nums text-text-muted">
+              <span className="pb-2 plate text-[12px] tabular-nums text-text-muted">
                 {t("ecuShowing", { shown: rows.length, total: baseRows.length })}
               </span>
             </div>
@@ -245,25 +245,25 @@ export function EcuReference({
                         e.variant && "text-text-muted",
                       )}
                     >
-                      <td className="py-2.5 pr-3 font-mono font-medium text-text-primary">
+                      <td className="py-2.5 pr-3 plate font-medium text-text-primary">
                         {e.code}
                         {e.variant ? (
-                          <span className="ml-1.5 border border-line-strong px-1 font-sans text-[10.5px] font-normal text-text-muted">
+                          <span className="ml-1.5 border border-line-strong px-1 font-sans text-[12px] font-normal text-text-muted">
                             {t("ecuReferenceTag")}
                           </span>
                         ) : null}
                       </td>
-                      <td className="py-2.5 pr-3 font-mono text-[13px] text-text-secondary">
+                      <td className="py-2.5 pr-3 plate text-[13px] text-text-muted">
                         {e.address}
                       </td>
-                      <td className="py-2.5 pr-3 text-text-secondary">{e.name}</td>
-                      <td className="hidden py-2.5 pr-3 font-mono text-[12.5px] text-text-muted sm:table-cell">
+                      <td className="py-2.5 pr-3 text-text-muted">{e.name}</td>
+                      <td className="hidden py-2.5 pr-3 plate text-[12.5px] text-text-muted sm:table-cell">
                         {e.partNumber ?? t("ecuNotListed")}
                       </td>
                       <td className="hidden py-2.5 pr-3 text-text-muted md:table-cell">
                         {t(`ecuDomains.${e.domain}`)}
                       </td>
-                      <td className="py-2.5 pr-3 font-mono text-[12.5px]">
+                      <td className="py-2.5 pr-3 plate text-[12.5px]">
                         <span className={e.dtc ? "text-text-primary" : "text-text-muted"}>
                           {e.dtc ? t("ecuYes") : t("ecuNo")}
                         </span>
@@ -285,24 +285,24 @@ export function EcuReference({
                         <td colSpan={7} className="px-3 pb-4 pt-1">
                           <div className="grid grid-cols-2 gap-3 border-t border-line pt-3 text-[13px] sm:grid-cols-4">
                             <div>
-                              <span className="block text-[11.5px] text-text-muted">
+                              <span className="block text-[12px] text-text-muted">
                                 {t("ecuCols.address")}
                               </span>
-                              <span className="font-mono text-text-primary">{e.address}</span>
+                              <span className="plate text-text-primary">{e.address}</span>
                             </div>
                             <div>
-                              <span className="block text-[11.5px] text-text-muted">
+                              <span className="block text-[12px] text-text-muted">
                                 {t("ecuCols.partNumber")}
                               </span>
-                              <span className="font-mono text-text-primary">
+                              <span className="plate text-text-primary">
                                 {e.partNumber ?? t("ecuNotListed")}
                               </span>
                             </div>
                             <div>
-                              <span className="block text-[11.5px] text-text-muted">
+                              <span className="block text-[12px] text-text-muted">
                                 {t("ecuCols.uds")}
                               </span>
-                              <span className="font-mono text-text-primary">
+                              <span className="plate text-text-primary">
                                 {e.diagnostic ? t("ecuYes") : t("ecuNo")}
                               </span>
                             </div>
@@ -313,7 +313,7 @@ export function EcuReference({
                                   ev.stopPropagation();
                                   copyValue(`${e.code}-addr`, e.address);
                                 }}
-                                className="inline-flex h-8 items-center gap-1.5 border border-line-strong bg-surface px-2.5 font-mono text-[11.5px] text-text-primary hover:border-text-primary"
+                                className="inline-flex h-8 items-center gap-1.5 border border-line-strong px-2.5 plate text-[12px] text-text-primary hover:border-text-primary"
                               >
                                 {copiedKey === `${e.code}-addr` ? (
                                   <Check className="h-3 w-3 text-status-ok" strokeWidth={2} />
@@ -329,7 +329,7 @@ export function EcuReference({
                                     ev.stopPropagation();
                                     copyValue(`${e.code}-pn`, e.partNumber!);
                                   }}
-                                  className="inline-flex h-8 items-center gap-1.5 border border-line-strong bg-surface px-2.5 font-mono text-[11.5px] text-text-primary hover:border-text-primary"
+                                  className="inline-flex h-8 items-center gap-1.5 border border-line-strong px-2.5 plate text-[12px] text-text-primary hover:border-text-primary"
                                 >
                                   {copiedKey === `${e.code}-pn` ? (
                                     <Check className="h-3 w-3 text-status-ok" strokeWidth={2} />

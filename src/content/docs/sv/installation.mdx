@@ -1,4 +1,4 @@
-Hanterill är en datorapp för Windows, macOS och Linux. Den körs på din dator. Du behöver inget konto eller internet för att använda den med ett fordon.
+Hanterill är en app för Windows, macOS och Linux som körs lokalt på din dator. Du behöver varken konto eller internetuppkoppling för att använda den med ett fordon.
 
 ## Välj rätt nedladdning
 
@@ -10,7 +10,7 @@ Hanterill är en datorapp för Windows, macOS och Linux. Den körs på din dator
 | macOS | DMG för Apple Silicon eller Intel | Öppna filen och dra Hanterill till Program. |
 | Linux | DEB, RPM, AppImage eller arkiv | Välj det format du brukar använda för appar i din distribution. |
 
-Om du inte vet vilken processor din Mac har, öppna **Om den här datorn** från Apple-menyn. Välj nedladdningen som motsvarar informationen om chip eller processor.
+Om du inte vet vilken processor din Mac har öppnar du **Om den här datorn** från Apple-menyn. Välj den nedladdning som motsvarar informationen om chip eller processor.
 
 ## Öppna appen första gången
 
@@ -18,7 +18,7 @@ Datorn kan be dig godkänna en app som laddats ned från internet. Kontrollera a
 
 ### macOS
 
-Öppna **Program** och starta Hanterill. Om macOS stoppar appen, öppna **Systeminställningar**, gå till **Integritet och säkerhet** och använd alternativet för att öppna Hanterill vid varningen. När Hanterill ber om tillåtelse att hitta enheter på det lokala nätverket, godkänn det så att appen kan nå fordonet via Ethernet-kabeln.
+Öppna **Program** och starta Hanterill. Om macOS stoppar appen öppnar du **Systeminställningar**, går till **Integritet och säkerhet** och väljer alternativet för att öppna Hanterill vid varningen. När Hanterill ber om tillåtelse att hitta enheter på det lokala nätverket godkänner du det, så att appen kan nå fordonet via Ethernet-kabeln.
 
 ### Windows
 
@@ -48,11 +48,11 @@ Leta efter den trådbundna adaptern, som ofta heter `enx…`, `enp…` eller `et
 ip -4 addr show dev enx00e04c681f03
 ```
 
-Leta efter en rad med `inet 169.254.../16`. Om den redan finns, välj adaptern i Hanterill och starta sökningen efter fordon. Om IPv4-adress saknas, använd ett av alternativen nedan. Om länken visar `NO-CARRIER`, kontrollera kabeln och väck fordonet först.
+Leta efter en rad med `inet 169.254.../16`. Om den redan finns väljer du adaptern i Hanterill och startar sökningen efter fordon. Saknas en IPv4-adress använder du ett av alternativen nedan, och om länken visar `NO-CARRIER` kontrollerar du kabeln och väcker fordonet först.
 
 ### 2. Spara inställningen med NetworkManager
 
-Kommandona gäller system som hanteras av NetworkManager, bland annat många Ubuntu-installationer för datorer. Hitta anslutningsprofilen för din trådbundna adapter:
+Kommandona gäller system som hanteras av NetworkManager, bland annat de flesta Ubuntu-datorer. Hitta anslutningsprofilen för din trådbundna adapter:
 
 ```bash
 nmcli -f NAME,DEVICE connection show
@@ -65,9 +65,9 @@ nmcli connection modify "Wired connection 1" ipv4.method link-local ipv6.method 
 nmcli connection up "Wired connection 1"
 ```
 
-Om NetworkManager säger att behörighet saknas, kör kommandot igen med `sudo`. Om `nmcli` saknas eller NetworkManager inte körs, välj IPv4 **endast länk-lokal** i distributionens nätverksinställningar eller använd det tillfälliga alternativet nedan.
+Om NetworkManager rapporterar att behörighet saknas kör du kommandot igen med `sudo`. Saknas `nmcli` eller körs inte NetworkManager väljer du IPv4 **endast länklokal** i distributionens nätverksinställningar, eller använder det tillfälliga alternativet nedan.
 
-Inställningen sparas i profilen för kommande fordonsanslutningar. Om du även använder profilen för hem- eller kontorsnätverket, anteckna de ursprungliga inställningarna innan du ändrar dem och återställ dem efteråt. Om både IPv4 och IPv6 tidigare använde automatisk adresstilldelning återställer du dem med:
+Inställningen sparas i profilen för kommande fordonsanslutningar. Om du även använder profilen för hem- eller kontorsnätverket bör du anteckna de ursprungliga inställningarna innan du ändrar dem och återställa dem efteråt. Om både IPv4 och IPv6 tidigare använde automatisk adresstilldelning återställer du dem med:
 
 ```bash
 nmcli connection modify "Wired connection 1" ipv4.method auto ipv6.method auto
@@ -92,15 +92,12 @@ sudo ip addr del 169.254.10.10/16 dev enx00e04c681f03
 
 Kör `ip -4 addr show dev enx00e04c681f03` igen och kontrollera att en rad med `inet 169.254.../16` visas. Gå tillbaka till **Anslutning** i Hanterill, uppdatera adapterlistan vid behov, välj den trådbundna adaptern och starta sökningen efter fordon.
 
-Om adressen finns men fordonet ändå inte svarar, fortsätt med [Felsökning](/docs/troubleshooting). Inställningen ger datorn en lämplig nätverksadress. Se [Fordon som stöds](/docs/supported-vehicles) för vad Hanterill kan läsa från din modell.
+Om adressen finns men fordonet ändå inte svarar fortsätter du till [Felsökning](/docs/troubleshooting). Inställningen ger datorn en lämplig nätverksadress. Se [Fordon som stöds](/docs/supported-vehicles) för att se vad Hanterill kan läsa av från din modell.
 
 Inställningarna beskrivs i [NetworkManagers IPv4-referens](https://networkmanager.dev/docs/api/latest/settings-ipv4.html) och [manualen för nmcli](https://networkmanager.dev/docs/api/latest/nmcli.html).
 
 ## Kontrollera installationen
 
-Öppna vyn **Anslutning**. Även utan bil inkopplad ska du se datorns trådbundna Ethernet-adaptrar
-listade med en bedömning i klarspråk för varje adapter (Wi-Fi och virtuella adaptrar filtreras
-bort) och en status i stil med **Länk nere** så länge inget är kopplat till kabeln. Det betyder att
-appen är korrekt installerad och ser din nätverksmaskinvara.
+Öppna vyn **Anslutning**. Även utan något fordon inkopplat ska datorns trådbundna Ethernet-adaptrar visas med en tydlig bedömning för varje adapter (Wi-Fi och virtuella adaptrar filtreras bort) och en status som **Länk nere** så länge inget är anslutet. Det betyder att appen är korrekt installerad och känner av din nätverkshårdvara.
 
-När du vill ansluta en bil, följ [Kom igång](/docs/getting-started). Om bilen inte visas, läs [Felsökning](/docs/troubleshooting).
+När du är redo att ansluta ett fordon följer du [Kom igång](/docs/getting-started). Om fordonet inte visas hittar du hjälp under [Felsökning](/docs/troubleshooting).

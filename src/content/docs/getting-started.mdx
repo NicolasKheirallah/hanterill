@@ -9,14 +9,14 @@ This guide takes you from connecting the cable to saving your first scan. Check 
   title="Before you plug in"
   items={[
     { id: "vehicle", title: "Supported vehicle confirmed", detail: "Polestar 2, XC40 / EX40, or C40 / EC40 (CMA) fully verified; check support level for SPA/SEA." },
-    { id: "enet", title: "ENET cable ready", detail: "Standard OBD-II to RJ45 Ethernet cable — no USB serial drivers needed." },
+    { id: "enet", title: "ENET cable ready", detail: "Standard OBD-II to RJ45 Ethernet cable, no USB serial drivers needed." },
     { id: "ethernet", title: "Wired Ethernet port available", detail: "Built-in RJ45 port or a USB-C / USB-A Ethernet adapter on your computer." },
     { id: "app", title: "Hanterill installed and verified", detail: "Downloaded for Windows, macOS, or Linux and cleared past first-launch OS prompts." },
   ]}
 />
 
 - **A supported vehicle**: Polestar 2, Volvo XC40 Recharge / EX40, or Volvo C40 Recharge / EC40 on the CMA platform are fully verified. Other Volvo, Polestar, and Zeekr models have partial or provisional support (see [Supported vehicles](/docs/supported-vehicles)).
-- **An ENET cable**: an OBD-II to RJ45 Ethernet cable. The same type is used for every supported model, including Volvo EX30, Polestar 4 and Zeekr. There is no cable driver to install. See [Hardware and adapters](/docs/hardware-and-adapters) for the connection setup.
+- **An ENET cable**: an OBD-II to RJ45 Ethernet cable. The same type is used for every supported model, including Volvo EX30, Polestar 4, and Zeekr. There is no cable driver to install. See [Hardware and adapters](/docs/hardware-and-adapters) for the connection setup.
 - **An Ethernet port on your computer**: a built-in RJ45 port or any standard USB-C or USB-A Ethernet adapter.
 - **Hanterill installed**: download the app for Windows, macOS, or Linux from the [download page](/download). See [Install on your computer](/docs/installation) if your operating system shows a first-launch security prompt.
 
@@ -37,7 +37,7 @@ A sleeping car shuts down its network gateway to save the 12 V battery, so it wi
 
 On Linux, check [Linux Ethernet setup](/docs/installation#linux-set-up-the-ethernet-address) if the wired adapter has no `169.254.x.x` address.
 
-On Windows and macOS, wait about ten seconds after plugging in. Your computer and the car's central gateway will automatically give themselves local network addresses (starting with `169.254.`). You do not need Wi-Fi, internet access, or a router, and it is normal for your operating system to say the Ethernet adapter has "No internet" or a "Self-assigned IP".
+On Windows and macOS, wait about ten seconds after plugging in. Your computer and the car's central gateway will automatically assign themselves local network addresses (starting with `169.254.`). You do not need Wi-Fi, internet access, or a router, and it is normal for your operating system to say the Ethernet adapter has "No internet" or a "Self-assigned IP".
 
 ## Step 3: Connect in Hanterill
 
@@ -63,11 +63,11 @@ Once connected, the best place to start is the **Overview** screen:
 
 1. Open the **Overview** tab at the top of the window and click **Run a full check**.
 2. Hanterill asks every control unit in the car to identify itself, reads any stored or active fault codes, and checks the high-voltage battery and 12 V system.
-3. Because Hanterill can ask all modules on the network to answer at once and remembers which optional modules are not fitted to your specific car, a scan finishes quickly without waiting on empty slots.
+3. Because Hanterill can ask all modules on the network to answer at once and remembers which optional modules are not fitted to your specific car, a scan finishes quickly without waiting for missing modules.
 4. When the scan completes, the session is saved automatically on your computer. You can add your own notes (for example, *"Before summer road trip"* or *"Checking warning message"*), inspect the **Battery Health** and **Fault Codes** screens in detail, or open **Inspection Report** to print a scored summary.
 
 <Callout kind="note" title="Safe by default">
-Connecting, identifying modules, reading battery health, checking fault codes, and streaming live sensors are all **read-only** actions. They only ask the car questions and never change any setting or clear any memory. Actions that change the car (such as clearing fault codes or retracting the rear parking brake for pad replacement) live in dedicated areas and always ask for your explicit confirmation first.
+Connecting, identifying modules, reading battery health, checking fault codes, and streaming live sensors are all **read-only** actions. They only read data from the car and never change settings or clear memory. Actions that change the car (such as clearing fault codes or retracting the rear parking brake for pad replacement) live in dedicated areas and always ask for your explicit confirmation first.
 </Callout>
 
 ## Where to go next

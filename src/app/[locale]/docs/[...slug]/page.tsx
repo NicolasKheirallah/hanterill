@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { ArrowLeft, ArrowRight, PencilLine } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Prose } from "@/components/ui/Prose";
 import { TableOfContents } from "@/components/docs/TableOfContents";
@@ -19,7 +18,6 @@ import {
 import { docIsTranslated, docLoaderFor } from "@/lib/docs-registry";
 import { buildMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
-import { cn } from "@/lib/cn";
 
 export function generateStaticParams() {
   return docsSlugs().map((slug) => ({ slug: [slug] }));
@@ -29,6 +27,17 @@ export const dynamicParams = false;
 
 type Params = { params: Promise<{ locale: string; slug: string[] }> };
 
+// A short summary reads well on the docs index but is thin in search results,
+// so the meta description adds one sentence about what the guides are.
+function metaDescription(summary: string, locale: string) {
+  if (summary.length >= 70) return summary;
+  const more =
+    locale === "sv"
+      ? "En guide från Hanterill om att läsa Volvo och Polestar via OBD-II-kabeln."
+      : "A Hanterill guide to reading Volvo and Polestar cars over the OBD-II cable.";
+  return `${summary} ${more}`;
+}
+
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale, slug } = await params;
   const doc = getDoc(slug.join("/"));
@@ -37,7 +46,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     locale,
     path: `/docs/${doc.slug}`,
     title: docTitle(doc, locale),
-    description: docSummary(doc, locale),
+    description: metaDescription(docSummary(doc, locale), locale),
   });
 }
 
@@ -81,171 +90,80 @@ export default async function DocPage({ params }: Params) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb).replace(/</g, "\\u003c") }}
       />
 
-      <article className="min-w-0">
-        {/* Visible Spec Grammar breadcrumb */}
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[13px] text-text-muted">
-          <Link href="/docs" className="transition-colors hover:text-text-primary">
-            {t("eyebrow")}
-          </Link>
+      <article className="da">
+        {/* the header takes the redesign base (.hx) for its marks and button;
+            the MDX body below keeps its own styles */}
+        <div className="hx da-head">
+        <nav aria-label="Breadcrumb" className="da-crumb">
+          <Link href="/docs">{t("eyebrow")}</Link>
           <span aria-hidden>/</span>
           <span>{t(`groups.${doc.group}`)}</span>
         </nav>
 
-        {/* Spec-sheet title & lede */}
-        <h1 className="hx-docs-h1 mt-4">{docTitle(doc, locale)}</h1>
-        <p className="hx-docs-lede mt-3.5">{docSummary(doc, locale)}</p>
+        <h1 className="hx-docs-h1">{docTitle(doc, locale)}</h1>
+        <p className="hx-docs-lede">{docSummary(doc, locale)}</p>
 
-        {/* Ruled metadata strip */}
         <div className="hx-docs-meta">
           <span>{t("minRead", { minutes: stats.minutes })}</span>
-          <span className="inline-flex items-center gap-1.5">
-            <span
-              aria-hidden
-              className={cn(
-                "h-1.5 w-1.5",
-                safety === "writes"
-                  ? "bg-status-warning"
-                  : safety === "high-voltage"
-                    ? "bg-status-error"
-                    : "bg-status-ok",
-              )}
-            />
-            <span
-              className={cn(
-                safety === "writes"
-                  ? "text-status-warning"
-                  : safety === "high-voltage"
-                    ? "text-status-error"
-                    : "text-text-secondary",
-              )}
-            >
-              {safety === "writes"
-                ? t("writesVehicle")
-                : safety === "high-voltage"
-                  ? t("highVoltage")
-                  : t("readOnly")}
-            </span>
+          <span className={`status ${safety === "writes" ? "test" : safety === "high-voltage" ? "fault" : "ok"}`}>
+            <i aria-hidden />
+            {safety === "writes" ? t("writesVehicle") : safety === "high-voltage" ? t("highVoltage") : t("readOnly")}
           </span>
-
-          <Link
-            href={`/docs/${doc.slug}`}
-            locale={altLocale}
-            className="transition-colors hover:text-text-primary"
-          >
+          <Link href={`/docs/${doc.slug}`} locale={altLocale}>
             {t("switchLocale")}
           </Link>
-
-          <a
-            href={site.docEditUrl(doc.slug, translated ? locale : "en")}
-            target="_blank"
-            rel="noreferrer"
-            className="no-print inline-flex items-center gap-1.5 transition-colors hover:text-text-primary"
-          >
-            <PencilLine className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden />
-            {t("editPage")}
+          <a href={site.docEditUrl(doc.slug, translated ? locale : "en")} target="_blank" rel="noreferrer" className="no-print">
+            {t("editPage")} <span aria-hidden>↗</span>
           </a>
         </div>
 
-        {locale === "sv" && !translated ? (
-          <p className="mt-5 border-l-2 border-status-warning bg-bg-secondary px-4 py-2.5 font-mono text-[12.5px] text-text-secondary">
-            {t("englishOnly")}
-          </p>
-        ) : null}
+        {locale === "sv" && !translated ? <p className="da-note">{t("englishOnly")}</p> : null}
 
-        {/* Contextual bridge to matching live interactive instrument */}
         {liveLink ? (
-          <div className="no-print mt-6 flex flex-wrap items-center justify-between gap-4 border border-line-strong bg-bg-secondary px-4 py-3.5">
-            <div className="min-w-0">
-              <p className="font-mono text-[11px] text-text-muted">{t("tryLiveLabel")}</p>
-              <p className="mt-0.5 text-[14.5px] font-medium text-text-primary">
-                {t(`liveLinks.${liveLink.key}.title`)}
-              </p>
-              <p className="mt-0.5 text-[13px] text-text-muted">
-                {t(`liveLinks.${liveLink.key}.body`)}
-              </p>
+          <div className="da-live no-print">
+            <div>
+              <p className="label">{t("tryLiveLabel")}</p>
+              <p className="t">{t(`liveLinks.${liveLink.key}.title`)}</p>
+              <p className="d">{t(`liveLinks.${liveLink.key}.body`)}</p>
             </div>
-            <Link
-              href={liveLink.href}
-              className="group inline-flex h-10 shrink-0 items-center gap-2 border border-text-primary bg-text-primary px-4 text-[13.5px] font-medium text-[var(--canvas)] transition-colors hover:opacity-90"
-            >
-              <span>{t("tryLiveCta")}</span>
-              <ArrowRight
-                className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
-                strokeWidth={2}
-                aria-hidden
-              />
+            <Link href={liveLink.href} className="btn primary">
+              {t("tryLiveCta")} <span aria-hidden>→</span>
             </Link>
           </div>
         ) : null}
+        </div>
 
-        <div className="mt-9">
+        <div className="da-body">
           <Prose>
             <MDXContent />
           </Prose>
         </div>
 
-        {/* Architectural prev/next pager */}
         <nav aria-label="Pagination" className="hx-docs-pager no-print">
           {prev ? (
-            <Link
-              href={`/docs/${prev.slug}`}
-              className="group block py-5 pr-4 text-text-muted transition-colors hover:text-text-primary"
-            >
-              <span className="inline-flex items-center gap-1.5 text-[12.5px] text-text-muted">
-                <ArrowLeft
-                  className="h-3.5 w-3.5 transition-transform duration-150 group-hover:-translate-x-1"
-                  strokeWidth={1.75}
-                  aria-hidden
-                />
-                {t("previous")}
-              </span>
-              <span className="mt-1.5 block text-[20px] leading-tight tracking-[var(--track-display)] text-text-primary">
-                {docTitle(prev, locale)}
-              </span>
+            <Link href={`/docs/${prev.slug}`} className="prev">
+              <span className="k"><span aria-hidden>← </span>{t("previous")}</span>
+              <span className="t">{docTitle(prev, locale)}</span>
             </Link>
           ) : (
             <span />
           )}
-
           {next ? (
-            <Link
-              href={`/docs/${next.slug}`}
-              className="group col-start-2 block py-5 pl-4 text-right text-text-muted transition-colors hover:text-text-primary"
-            >
-              <span className="inline-flex items-center justify-end gap-1.5 text-[12.5px] text-text-muted">
-                {t("next")}
-                <ArrowRight
-                  className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-1"
-                  strokeWidth={1.75}
-                  aria-hidden
-                />
-              </span>
-              <span className="mt-1.5 block text-[20px] leading-tight tracking-[var(--track-display)] text-text-primary">
-                {docTitle(next, locale)}
-              </span>
+            <Link href={`/docs/${next.slug}`} className="next">
+              <span className="k">{t("next")}<span aria-hidden> →</span></span>
+              <span className="t">{docTitle(next, locale)}</span>
             </Link>
           ) : (
             <span />
           )}
         </nav>
 
-        <div className="no-print mt-4 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-4 text-[12.5px] text-text-muted">
-          <a
-            href={site.docEditUrl(doc.slug, translated ? locale : "en")}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1.5 font-mono transition-colors hover:text-text-primary"
-          >
-            <PencilLine className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden />
-            {t("editPage")}
+        <div className="da-foot no-print">
+          <a href={site.docEditUrl(doc.slug, translated ? locale : "en")} target="_blank" rel="noreferrer">
+            {t("editPage")} <span aria-hidden>↗</span>
           </a>
-          <a
-            href={`${site.repoUrl}/blob/${site.websiteBranch}/README.md`}
-            target="_blank"
-            rel="noreferrer"
-            className="font-mono transition-colors hover:text-text-primary"
-          >
-            {t("repoDocs")}
+          <a href={`${site.repoUrl}/blob/${site.websiteBranch}/README.md`} target="_blank" rel="noreferrer">
+            {t("repoDocs")} <span aria-hidden>↗</span>
           </a>
         </div>
       </article>

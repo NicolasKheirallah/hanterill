@@ -108,7 +108,6 @@ export function CarChecker() {
       window.removeEventListener("hx-car", onPick);
     };
   }, []);
-  /* eslint-enable react-hooks/set-state-in-effect */
 
   // FLIP: rows that stay glide to their new place, new rows fade up
   useLayoutEffect(() => {

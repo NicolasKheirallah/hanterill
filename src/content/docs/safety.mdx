@@ -1,9 +1,6 @@
 import { SafetyNotice } from "@/components/docs/mdx/SafetyNotice";
 
-Most Hanterill screens read information from the car. Clearing a fault code, resetting a control unit or starting a service routine can change it. The app separates those actions and asks for confirmation before sending them. This guide explains the limits of that protection.
-
-This page explains what happens during read-only scans, how vehicle-changing actions are gated, and
-what safety precautions to follow when working on a car.
+Most Hanterill screens read information from the car. Clearing a fault code, resetting a control unit, or starting a service routine can change its state. The app separates those actions and asks for confirmation before sending them. This guide explains what happens during read-only scans, how vehicle-changing actions are gated, and what precautions to follow when working on a car.
 
 ## Reading is always the default
 
@@ -32,7 +29,7 @@ keeps them safe through clear boundaries:
 - **Explicit confirmation prompts**: Every action that changes the car's state requires you to read a plain-language warning and confirm before a single command is sent.
 - **No firmware flashing or coding writes**: Hanterill never flashes module firmware, never overwrites vehicle configuration or calibration memory, and never sends raw unverified write commands.
 - **Security-level protection**: Vehicle manufacturers protect certain maintenance routines behind a module security lock (seed-and-key access). Hanterill can check in read-only mode whether a module's security levels are locked or unlocked, and clearly marks routines that are security-level protected on your vehicle.
-- **Outcomes reported step by step**: After a vehicle-changing action, the screen reports what actually happened: whether the request was sent, acknowledged and authenticated, whether the car's identity was checked, and whether the module was returned to its normal state. When nobody could establish the result, it reads **Result on this car — Not confirmed** rather than **Completed**. A recorded service job stays visible in **Activity & Logs** and in the report.
+- **Outcomes reported step by step**: After a vehicle-changing action, the screen reports what actually happened: whether the request was sent, acknowledged, and authenticated, whether the car's identity was checked, and whether the module was returned to its normal state. When nobody could establish the result, it reads **Result on this car — Not confirmed** rather than **Completed**. A recorded service job stays visible in **Activity & Logs** and in the report.
 
 <SafetyNotice level="adaptation" title="What vehicle-changing actions cover">
 Vehicle-changing actions in Hanterill are limited to **clearing stored fault codes**, **starting
@@ -75,14 +72,14 @@ walk away. Hanterill protects the car's network and 12-volt battery automaticall
 - **Shared gateway limit**: When several operations run at once, requests to the gateway are admitted in order through a bounded queue, and no single module can hold the bus for more than its share.
 - **12 V checks before long scans**: A long scan checks the 12 V supply first and stops when the battery is too low. If the voltage cannot be read three times in a row, the scan only continues after you confirm it for that car and that scan. See [Measurement scan](/docs/measurement-scan).
 
-## Retries, sessions and reconnecting
+## Retries, sessions, and reconnecting
 
-Since version 0.3.2, Hanterill follows stricter rules about what it repeats and when it changes how a module is being talked to:
+Since version 0.3.2, Hanterill follows stricter rules about what it repeats and when it changes how it communicates with a module:
 
 - **No automatic session changes when reading**: Every read stays in the module's normal diagnostic session. If a module says a reading is only available in another session, Hanterill records that refusal instead of switching sessions for you. The only read that uses another session is the optional extended-session pass of a Complete scan, which you choose and confirm yourself.
-- **Nothing that changes the car is sent twice**: If the link drops, Hanterill does not repeat a request that might have changed the car, such as a module reset, a security step or a periodic reporting interval.
+- **Nothing that changes the car is sent twice**: If the link drops, Hanterill does not repeat a request that might have changed the car, such as a module reset, a security step, or a periodic reporting interval.
 - **Limited retries**: A module that says it is busy is asked again a small, fixed number of times with short pauses. A module that says a request is still being processed is waited for, not asked again.
-- **No retries after a refusal**: A module that is locked out after a PIN attempt, denies access or rejects the request is never asked again automatically.
+- **No retries after a refusal**: A module that is locked out after a PIN attempt, denies access, or rejects the request is never asked again automatically.
 - **Reconnecting checks the car**: Hanterill may reuse the last car address and network adapter to reconnect faster, but only after reading the car's identity again and confirming it matches. If a different car answers, the saved address is forgotten.
 - **Checked at the moment of sending**: Before a service routine is sent, Hanterill checks that a car is still connected and that it is the same car you chose the routine for. If either has changed, nothing is sent.
 
@@ -92,7 +89,7 @@ These rules are checked by automated tests. They have not yet been confirmed on 
 
 <SafetyNotice level="high-voltage" title="High voltage is dangerous">
 Battery-electric and plug-in hybrid vehicles carry between 400 V and 800 V of direct current.
-Reading battery health or cell voltages in Hanterill **does not de-energize the high-voltage
+Reading battery health or cell voltages in Hanterill **does not de-energise the high-voltage
 system** and does not make physical work on the battery pack, inverters, compressor, or orange
 high-voltage cables safe. Physical high-voltage service requires manufacturer training, insulated
 equipment, and a verified physical high-voltage disconnect procedure.
@@ -107,7 +104,7 @@ provisional.
 
 ## What to do if a reading looks unusual
 
-If you see a fault code or sensor value you do not recognize, **do not run a calibration or reset
+If you see a fault code or sensor value you do not recognise, **do not run a calibration or reset
 routine to try to clear it**. Save the session, export a privacy-scrubbed
 [support bundle](/docs/get-help), and compare the reading against a second scan before taking
 action.

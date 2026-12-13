@@ -1,24 +1,24 @@
-Bilens styrenheter lagrar enskilda uppgifter som batterispänning, temperatur och mjukvaruversion. Varje uppgift har ett referensnummer som appen kallar en **dataidentifierare**. Hanterill kan läsa ett värde i taget eller samla många under en skanning. Här förklaras hur svaren blir begripliga mätvärden och varför vissa ännu inte kan tolkas.
+Fordonets styrenheter lagrar enskilda uppgifter som batterispänning, temperatur och mjukvaruversion. Varje uppgift har ett referensnummer som appen kallar en **dataidentifierare**. Hanterill kan läsa ett värde i taget eller samla in många under en skanning. Den här sidan förklarar hur svaren blir begripliga mätvärden och varför vissa ännu inte kan tolkas.
 
 ## Vad en datapunkt (DID) är
 
 Varje styrenhet i ditt fordon håller reda på hundratals interna mätvärden och inställningar. Varje
 sådan uppgift har ett unikt referensnummer som kallas **Data Identifier (DID)**. När Hanterill vill
-veta högspänningsbatteriets laddningsnivå eller kupétemperaturen skickar programmet en läsförfrågan
-till rätt styrenhet med det referensnumret, och styrenheten svarar med en kort sekvens av råbytes.
+veta högspänningsbatteriets laddningsnivå eller kupétemperaturen skickar appen en läsförfrågan
+till rätt styrenhet med det referensnumret, och styrenheten svarar med en kort sekvens av råa byte.
 
 Samma referensnummer betyder inte alltid samma sak i två olika styrenheter: ett nummer som betyder
 en procentsats i batteristyrenheten kan betyda en temperatur eller en räknare i klimatstyrenheten.
 Därför kopplar Hanterills katalog alltid ihop varje datapunkt med den specifika styrenhet den tillhör,
 med undantag för standardiserade identitetsposter som chassinummer (VIN) och mjukvarunummer.
 
-## Hur katalogen omvandlar råbytes till verkliga enheter
+## Hur katalogen omvandlar rådata till verkliga enheter
 
 När en styrenhet svarar på en fråga skickar den bara tillbaka råa tal utan enhetsangivelse. För att
-göra svaret begripligt innehåller Hanterills inbyggda katalog ett avkodningsrecept för varje känd
+göra svaret begripligt innehåller Hanterills inbyggda katalog en avkodningsregel för varje känd
 datapunkt:
 
-- **Förväntad datalängd**: Hur många bytes styrenheten ska svara med, så att appen aldrig feltolkar ett avhugget eller avvikande svar.
+- **Förväntad datalängd**: Hur många byte styrenheten ska svara med, så att appen aldrig feltolkar ett avhugget eller avvikande svar.
 - **Skalningsformel och enhet**: Hur råtalet ska räknas om till fysiska enheter som volt (`V`), ampere (`A`), grader Celsius (`°C`), procent (`%`) eller kilometer (`km`).
 - **Rimlighetsintervall**: Lägsta och högsta fysiskt rimliga värde (så att exempelvis en urkopplad givare markeras som orimlig i stället för att visas som en vanlig mätning).
 - **Kategori**: Om mätvärdet tillhör Identitet, Konfiguration, Batteri, Termiskt system, Motor, Laddning, Kaross, Chassi, Förarstöd (ADAS), Infotainment eller Diagnostik.
@@ -42,11 +42,11 @@ råa svaret och markerar betydelsen som obekräftad i stället för att dölja d
 
 För datapunkter som inte finns färdigavkodade i katalogen kan Hanterill även fråga styrenheten om
 den själv rapporterar en skalningsbeskrivning. Om modulen stöder den skrivskyddade frågan sparas
-beskrivningen tillsammans med svaret, och Hanterill anger den första typen och, när modulen anger
-någon, den bredd den rapporterar. Beskrivningen används ännu inte för att räkna om värdet, och en modul som svarar att den
+beskrivningen tillsammans med svaret, och Hanterill visar den första rapporterade typen samt dess
+bredd när modulen anger någon. Beskrivningen används ännu inte för att räkna om värdet, och en modul som svarar att den
 saknar skalningsinformation rapporteras som det i stället för som en utebliven anslutning.
 
-Inne i **DID-utforskaren** kan du dessutom granska varje råsvar med inbyggda tolkningshjälpmedel
+I **DID-utforskaren** kan du dessutom granska varje råsvar med inbyggda tolkningshjälpmedel
 (exempelvis ren text, heltal, millivolt till volt eller tiondels grader) för att se hur värdet
 uppträder.
 
@@ -56,8 +56,8 @@ Varje gång Hanterill frågar efter en datapunkt bokförs det exakta utfallet:
 
 <SpecList rows={[
   ["Validerat värde", "Styrenheten svarade med förväntad längd och formeln gav ett rimligt fysiskt mätvärde."],
-  ["Ovaliderat svar", "Styrenheten svarade med data, men katalogen har ännu ingen bekräftad formel, så råbytes visas."],
-  ["Oväntad längd", "Styrenheten returnerade ett annat antal bytes än väntat för denna mjukvaruversion, så avkodningen hoppades över av säkerhetsskäl."],
+  ["Ovaliderat svar", "Styrenheten svarade med data, men katalogen har ännu ingen bekräftad formel, så rådata visas."],
+  ["Oväntad längd", "Styrenheten svarade med ett annat antal byte än väntat för denna mjukvaruversion, så avkodningen hoppades över av säkerhetsskäl."],
   ["Utanför rimligt intervall", "Det uträknade värdet hamnade utanför fysiskt möjliga gränser."],
   ["Stöds ej av styrenheten", "Styrenheten svarade att just det här fordonet eller utförandet inte har den datapunkten."],
   ["Inget svar / Timeout", "Styrenheten svarade inte i tid, oftast för att modulen inte är monterad eller för att den sover."],
@@ -71,7 +71,7 @@ Beroende på vad du undersöker kan du välja mellan fyra läslägen i **DID-utf
 | --- | --- | --- |
 | **Enskild läsning** | En styrenhet, en datapunkt | Kontrollera ett specifikt värde eller serienummer direkt |
 | **Intervallsvep** | En styrenhet, ett valt nummerintervall | Upptäcka vilka datapunkter en viss styrenhet svarar på |
-| **Helfordonsskanning** | Alla valda styrenheter i fordonet | Ta en komplett ögonblicksbild av alla läsbara värden i hela fordonet |
+| **Helfordonsskanning** | Alla valda styrenheter i fordonet | Spara en komplett ögonblicksbild av alla läsbara värden i hela fordonet |
 | **Övervakning (Watch)** | En styrenhet, ett fåtal punkter över tid | Se exakt vilka värden som rör sig när du trycker på en knapp, pedal eller startar laddning |
 
 ### Helfordonsskanning i tre faser
@@ -81,14 +81,14 @@ gateway aldrig överbelastas:
 
 1. **Närvarokontroll**: Bekräftar vilka styrenheter som är vakna och kontrollerar fordonets chassinummer (VIN) så att en skanning aldrig blandar data från två fordon.
 2. **Katalog- och upptäcktsläsning**: Läser alla katalogiserade datapunkter för de svarande styrenheterna, plus valfria upptäcktsintervall.
-3. **Verifiering och skalningskontroll**: Läser om föränderliga värden för att se om de är fasta inställningar eller levande givare, och frågar efter skalningsinformation för nyupptäckta punkter.
+3. **Verifiering och skalningskontroll**: Läser om föränderliga värden för att se om de är fasta inställningar eller aktiva givare, och frågar efter skalningsinformation för nyupptäckta punkter.
 
 ### Övervakning över tid (Watch)
 
 När du övervakar en grupp datapunkter över tid (standard är 30 prov med 10 sekunders mellanrum,
-justerbart ned till fyra gånger per sekund) analyserar Hanterill automatiskt hur varje byte beter sig:
+justerbart upp till fyra gånger per sekund) analyserar Hanterill automatiskt hur varje byte beter sig:
 
-- **Fasta värden**: Bytes som aldrig ändras under körningen (oftast artikelnummer, konfiguration eller kalibreringskonstanter).
+- **Fasta värden**: Värden som aldrig ändras under körningen (oftast artikelnummer, konfiguration eller kalibreringskonstanter).
 - **Räknare**: Värden som räknar uppåt steg för steg (exempelvis drifttidsräknare).
 - **Rörliga givarvärden**: Värden som varierar med fordonets tillstånd (spänningar, temperaturer, tryck eller lägesgivare).
 
@@ -96,4 +96,4 @@ justerbart ned till fyra gånger per sekund) analyserar Hanterill automatiskt hu
 
 - [Styrmodulregister](/docs/ecu-reference): styrenheterna som svarar på dessa datapunkter.
 - [Mjukvara och inventering](/docs/firmware-and-inventory): hur identitetsposterna bygger upp en komplett mjukvarukarta.
-- [Funktioner och stöd](/docs/capabilities-and-gating): varför vissa funktioner visas för din bil.
+- [Funktioner och stöd](/docs/capabilities-and-gating): varför vissa funktioner visas för ditt fordon.

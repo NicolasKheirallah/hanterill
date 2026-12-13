@@ -42,7 +42,7 @@ fordon.
 Stödet för Polestar 4 byggs med hjälp av bidragsgivaren Kyle Gordon, vars skrivskyddade kartläggning av hans egen Polestar 4 (Storbritannien, 2026) är källan till appens Polestar 4-avläsningar.
 
 - **Identifiering (sedan 0.3.2)**: En Polestar 4 skickar ett VIN med bara nollor som platshållare vid upptäckt i nätverket. Hanterill bortser från det, läser det riktiga VIN-numret från fordonet, känner igen Polestar 4-modellkoden och väljer Polestar 4-profilen automatiskt. Identifieringen är verifierad på en Polestar 4.
-- **Batteri**: Cellmatrisen med 110 cellgrupper, packspänning och ström, celltemperaturer, laddnings- och urladdningsräknare och 12 V-skenorna avkodas i Polestar 4-profilen. Avkodningarna kommer från forskningskällan och har ännu inte bekräftats i en insamling gjord med Hanterill. Batteriets avläsningar av hälsotillstånd visar fasta värden i detta fordon, så Hanterill ger ingen bedömning av batterihälsan för en Polestar 4.
+- **Batteri**: Cellmatrisen med 110 cellgrupper, paketspänning och ström, celltemperaturer, laddnings- och urladdningsräknare och 12 V-kretsarna avkodas i Polestar 4-profilen. Avkodningarna kommer från forskningskällan och har ännu inte bekräftats i en insamling gjord med Hanterill. Batteriets avläsningar av hälsotillstånd visar fasta värden i detta fordon, så Hanterill ger ingen bedömning av batterihälsan för en Polestar 4.
 - **Kaross, chassi och parkeringsbroms**: Dörrar, fönster, speglar, lampor, säten, fjädring, styrning och bromsar är kartlagda från samma källa. Avkodningen av parkeringsbromsens läge har kontrollerats mot fem registrerade cykler där bromsen ansattes och släpptes.
 - **Status**: Testas. Se Polestar 4-avläsningarna som preliminära tills de har återskapats i Hanterills egna insamlingar.
 
@@ -56,8 +56,8 @@ från en annan plattform.
 ## SEA2/PMA2 och nyare (Zeekr X, smart #1/#3-generationen) – Forskning
 
 Appen känner också igen den nyare SEA2/PMA2-arkitekturen, med en egen gatewayadressbok och en
-uppsättning forskningsnivå-avkodare byggda från publika EX30-källor. Innehållet på den här nivån är
-endast forskning: en liten uppsättning karantänskontrollerade batteri- och gateway-signaler, utan
+uppsättning avkodare på forskningsnivå byggda från publika EX30-källor. Innehållet på den här nivån är
+endast forskning: en liten uppsättning avgränsade batteri- och gateway-signaler, utan
 vardagsdiagnostik. De nyaste plattformarna i familjen (Zeekr 007 / 7X och smart #5-generationen)
 känns igen endast för detektering.
 

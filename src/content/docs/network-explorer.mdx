@@ -11,7 +11,7 @@ reading from your car. It includes:
 - **170 reference bus message routes**: Illustrating how common signals travel between modules.
 
 While Hanterill's live diagnostic screens talk to modules by their logical network addresses,
-the Network Explorer organizes the car by physical hardware positions, wiring harnesses, and
+the Network Explorer organises the car by physical hardware positions, wiring harnesses, and
 connector numbers. You can use both views side by side when troubleshooting a communication
 or wiring fault.
 
@@ -34,7 +34,7 @@ Three tools at the top of the explorer help you find what you need quickly:
 
 <SpecList rows={[
   ["Bus filter", "Toggle each of the nine networks on or off. Power (12 V / ground) and discrete signal wires are turned off by default so they do not clutter the data buses."],
-  ["Search", "Find any unit name, module abbreviation, connector code, signal name, or pin number. Open search anytime with Ctrl+K or Cmd+K."],
+  ["Search", "Find any unit name, module abbreviation, connector code, signal name, or pin number. Open search at any time with Ctrl+K or Cmd+K."],
   ["Path trace", "Pick any two units on the map to highlight the shortest wiring and gateway path connecting them."],
 ]} />
 
@@ -49,7 +49,7 @@ at a time:
 <SpecList rows={[
   ["CAN", "The main control buses for body, chassis, drivetrain, and diagnostics across eleven named segments (most running at 500 kbps)."],
   ["LIN", "Thirteen low-speed local single-wire buses connecting door switches, seat motors, climate flaps, and rain/light sensors to their parent modules."],
-  ["FlexRay", "A high-speed, time-synchronized backbone linking the central computers, gateway, driver assistance, and chassis controllers."],
+  ["FlexRay", "A high-speed, time-synchronised backbone linking the central computers, gateway, driver assistance, and chassis controllers."],
   ["MOST", "The high-bandwidth digital audio and media ring connecting infotainment and amplifier modules."],
   ["Video / LVDS", "Dedicated high-speed coaxial video links for the 360-degree parking cameras, forward camera, and dashboard displays."],
   ["Ethernet", "The high-speed diagnostic link between the OBD-II port and the Vehicle Gateway Module."],

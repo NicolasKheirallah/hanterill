@@ -108,25 +108,12 @@ export function ProtocolFlow({
           const isCurrent = phase === "running" && i === activeHop;
           return (
             <div key={`${s.node}-${i}`} className="hx-flow-node">
-              <div className="flex items-center justify-between gap-2">
-                <span
-                  className={cn(
-                    "font-mono text-[14.5px] font-medium transition-colors",
-                    isCurrent
-                      ? "text-[var(--live)]"
-                      : isLit
-                        ? "text-text-primary"
-                        : "text-text-muted",
-                  )}
-                >
-                  {s.node}
-                </span>
-                <span className="font-mono text-[11px] tabular-nums text-text-muted">
-                  0{i + 1}
-                </span>
+              <div className="hx-flow-top">
+                <span className={cn("hx-flow-name", isCurrent ? "live" : isLit ? "lit" : undefined)}>{s.node}</span>
+                <span className="hx-flow-n">{i + 1}</span>
               </div>
               {s.detail ? (
-                <p className="mt-1 text-[12.5px] leading-snug text-text-muted">{s.detail}</p>
+                <p className="hx-flow-detail">{s.detail}</p>
               ) : null}
             </div>
           );
@@ -145,32 +132,18 @@ export function ProtocolFlow({
       </div>
 
       {/* Request / response readout + interactive trigger */}
-      <div className="flex flex-wrap items-center justify-between gap-4 py-3.5">
-        <dl className="min-w-0 space-y-1 font-mono text-[12.5px]">
+      <div className="hx-flow-foot">
+        <dl className="hx-flow-io">
           {request ? (
-            <div className="flex flex-wrap gap-3">
-              <dt className="min-w-[76px] text-text-muted">{t("flowRequest")}</dt>
-              <dd
-                className={cn(
-                  "transition-colors",
-                  phase !== "idle" ? "text-text-primary" : "text-text-secondary",
-                )}
-              >
-                {request}
-              </dd>
+            <div>
+              <dt>{t("flowRequest")}</dt>
+              <dd className={phase !== "idle" ? "lit" : undefined}>{request}</dd>
             </div>
           ) : null}
           {response ? (
-            <div className="flex flex-wrap gap-3">
-              <dt className="min-w-[76px] text-text-muted">{t("flowResponse")}</dt>
-              <dd
-                className={cn(
-                  "transition-colors",
-                  phase === "done" ? "text-status-ok" : "text-text-secondary",
-                )}
-              >
-                {response}
-              </dd>
+            <div>
+              <dt>{t("flowResponse")}</dt>
+              <dd className={phase === "done" ? "ok" : undefined}>{response}</dd>
             </div>
           ) : null}
         </dl>
@@ -178,12 +151,12 @@ export function ProtocolFlow({
         <button
           type="button"
           onClick={runTrace}
-          className="no-print inline-flex h-9 shrink-0 items-center gap-2 border border-text-primary px-3.5 text-[12.5px] font-medium text-text-primary transition-colors hover:bg-bg-secondary"
+          className="no-print hx-flow-btn"
         >
           {phase === "done" ? (
-            <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden />
+            <RotateCcw className="ico" strokeWidth={1.75} aria-hidden />
           ) : (
-            <Play className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden />
+            <Play className="ico" strokeWidth={1.75} aria-hidden />
           )}
           <span>
             {phase === "running"

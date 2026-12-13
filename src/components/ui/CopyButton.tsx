@@ -34,7 +34,7 @@ export function CopyButton({ text, className }: { text: string; className?: stri
       onClick={copy}
       aria-label={copied ? t("copied") : t("copy")}
       className={cn(
-        "relative inline-flex h-9 min-w-[76px] items-center justify-center overflow-hidden border border-line bg-surface px-2.5 text-[length:var(--text-meta)] font-medium text-text-muted transition-colors hover:border-text-primary hover:text-text-primary",
+        "copy-hx relative inline-flex h-11 min-w-[76px] items-center justify-center overflow-hidden px-2 text-[13px] font-medium text-text-muted transition-colors hover:text-text-primary",
         className,
       )}
     >

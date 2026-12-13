@@ -1,8 +1,8 @@
-**Nätverksutforskaren** är en karta över styrenheter och anslutningar i CMA-bilar. Använd den för att se vilka system som delar nätverk och var en styrenhet sitter. Kartan är ett uppslagsverk, inte en livekontroll av bilens kablar.
+**Nätverksutforskaren** är en karta över styrenheter och anslutningar i CMA-fordon. Använd den för att se vilka system som delar nätverk och var en styrenhet sitter. Kartan är ett uppslagsverk, inte en livekontroll av fordonets kablage.
 
 ## Vad kartan innehåller
 
-Den interaktiva kartan är en inbyggd referensdokumentation över CMA-plattformen snarare än en
+Den interaktiva kartan är ett inbyggt referensschema över CMA-plattformen snarare än en
 liveavläsning från ditt fordon. Den omfattar:
 
 - **170 elektriska enheter**: Styrenheter, givare, strömställare, ställdon samt säkrings- och elcentraler.
@@ -48,7 +48,7 @@ Varje nätverkstyp ritas med egen färg och linjetjocklek så att du kan granska
   ["CAN", "De primära styrbussarna för kaross, chassi, drivlina och diagnostik över elva namngivna segment (flertalet i 500 kbps)."],
   ["LIN", "Tretton lokala låghastighetsbussar för dörrknappar, sätesmotorer, klimatspjäll samt regn- och ljussensorer."],
   ["FlexRay", "Ett tidssynkroniserat höghastighetsnät som binder samman centraldatorerna, gatewayen, förarstödet och chassistyrningen."],
-  ["MOST", "Den digitala medieringen för infotainment och ljudförstärkare."],
+  ["MOST", "Den digitala ljud- och mediaringen för infotainment och ljudförstärkare."],
   ["Video / LVDS", "Dedikerade koaxiallänkar för 360-graders parkeringskameror, framåtriktad kamera och displayer."],
   ["Ethernet", "Höghastighetslänken för diagnostik mellan OBD-II-uttaget och gatewaymodulen (VGM)."],
   ["400 V HV", "Orange högspänningskablar mellan batteripaket, ombordladdare, snabbladdningsuttag, AC-kompressor, värmare och växelriktare."],
@@ -58,7 +58,7 @@ Varje nätverkstyp ritas med egen färg och linjetjocklek så att du kan granska
 
 ## Hur diagnostiktrafiken når fordonets inre
 
-När du ansluter en Ethernet-kabel till OBD-II-uttaget pratar din dator direkt med
+När du ansluter en Ethernet-kabel till OBD-II-uttaget kommunicerar din dator direkt med
 **gatewaymodulen (VGM)** över OBD-Ethernet-länken. Därifrån vidarebefordrar VGM och
 **centraldatorn (CEM)** dina diagnostikfrågor ut på de interna FlexRay-, CAN- och LIN-bussarna.
 

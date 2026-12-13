@@ -1,4 +1,4 @@
-A car's control units hold individual readings such as battery voltage, temperature and software version. Each reading has a reference number, which the app calls a **data identifier**. Hanterill can read one value or collect many values during a scan. This page explains how those readings become the numbers you see on screen and why some cannot yet be interpreted.
+A car's control units hold individual readings such as battery voltage, temperature, and software version. Each reading has a reference number, which the app calls a **data identifier**. Hanterill can read one value or collect many values during a scan. This page explains how those readings become the numbers you see on screen and why some cannot yet be interpreted.
 
 ## What a Data Identifier is
 
@@ -44,9 +44,9 @@ the raw response and labels its meaning as unconfirmed rather than hiding it or 
 
 For identifiers that are not yet decoded in the built-in catalogue, Hanterill can also ask the control
 unit whether it provides its own scaling description. If the module supports this read-only request,
-Hanterill records the descriptor with the reading and names the first type and, when the module
-declares one, the width it reports. It does not yet use that descriptor to convert the value, and a module that says it has no
-scaling information is reported as such rather than as a missing connection.
+Hanterill stores the descriptor alongside the reading and shows the first reported type along with
+its width when declared. It does not yet use that descriptor to convert the value, and a module that
+reports no scaling information is recorded as such rather than as a failed connection.
 
 Inside the **DID Explorer** screen, you can also inspect any raw response using built-in viewing helpers
 (such as plain text, whole numbers, millivolts-to-volts, or tenths-of-a-degree) to see how raw data
@@ -61,7 +61,7 @@ Every time Hanterill requests a Data Identifier, it records the exact outcome so
   ["Unvalidated reply", "The module answered with data, but there is no confirmed formula in the catalogue yet, so raw bytes are shown."],
   ["Unexpected length", "The module returned a different number of bytes than expected for this software version, so Hanterill safely skipped decoding rather than showing a wrong number."],
   ["Out-of-range value", "The decoded value fell outside realistic physical bounds (for example, an unplugged sensor reporting an extreme number)."],
-  ["Unsupported by module", "The module politely replied that this specific car or trim level does not support that data point."],
+  ["Unsupported by module", "The module responded that this specific car or trim level does not support that data point."],
   ["No response / timeout", "The module did not answer in time, usually because the module is not fitted on this car or is asleep."],
 ]} />
 
@@ -98,14 +98,14 @@ sharing publicly.
 ### 3. Live watch (tracking changes over time)
 
 A **Live watch** repeatedly reads a small group of identifiers on one module at a steady interval (by
-default 30 samples spaced 10 seconds apart, or adjustable down to four times per second). Across the
+default 30 samples spaced 10 seconds apart, or adjustable up to four reads per second). Across the
 samples, Hanterill automatically highlights how each value behaves:
 
 - **Static values**: Numbers that never change across the run (usually part numbers, configuration settings, or calibration constants).
 - **Counters**: Values that step upward steadily over time (such as operating-hour timers or cycle counters).
 - **Dynamic sensor telemetry**: Values that move up and down as the car's state changes (such as voltages, temperatures, pressures, or pedal positions).
 
-If you stop a watch early, Hanterill still saves and summarizes all the rounds completed so far.
+If you stop a watch early, Hanterill still saves and summarises every sample round completed so far.
 
 ## Next
 

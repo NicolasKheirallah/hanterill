@@ -92,11 +92,11 @@ export function CommandTrigger() {
       onClick={() => ctx?.open()}
       onPointerEnter={() => void loadDialog()}
       onFocus={() => void loadDialog()}
-      className="press flex min-h-11 w-full items-center gap-2 border border-line-strong bg-surface px-3 py-2 text-left text-[length:var(--text-ui)] text-text-muted transition-colors hover:border-text-primary hover:text-text-primary"
+      className="cmd-trigger press"
     >
-      <Search className="h-3.5 w-3.5" strokeWidth={1.75} />
-      <span className="flex-1">{tsearch("searchPlaceholder")}</span>
-      <kbd className="border border-line px-1.5 py-0.5 text-[length:var(--text-micro)]">
+      <Search className="ico" strokeWidth={1.75} aria-hidden />
+      <span className="ph">{tsearch("searchPlaceholder")}</span>
+      <kbd>
         {mac ? "⌘" : "Ctrl"} K
       </kbd>
     </button>

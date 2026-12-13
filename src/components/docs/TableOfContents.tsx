@@ -91,10 +91,10 @@ export function TableOfContents({
   }
 
   return (
-    <div className="text-[13px]">
+    <div className="dt">
       {headings.length >= 2 ? (
         <nav aria-label={t("onThisPage")}>
-          <p className="mb-2.5 text-[12px] font-medium text-text-muted">{t("onThisPage")}</p>
+          <p className="dt-l">{t("onThisPage")}</p>
           <ul ref={listRef} className="hx-rail">
             <span
               aria-hidden
@@ -108,14 +108,8 @@ export function TableOfContents({
               <li key={h.id}>
                 <a
                   href={`#${h.id}`}
+                  className={h.level === 3 ? "sub" : undefined}
                   aria-current={currentActiveId === h.id ? "true" : undefined}
-                  className={cn(
-                    "block py-1 leading-[1.35] transition-colors",
-                    h.level === 3 ? "pl-6 text-[12.5px]" : "pl-3.5",
-                    currentActiveId === h.id
-                      ? "font-medium text-text-primary"
-                      : "text-text-muted hover:text-text-primary",
-                  )}
                 >
                   {h.text}
                 </a>
@@ -125,39 +119,16 @@ export function TableOfContents({
         </nav>
       ) : null}
 
-      <div
-        className={cn(
-          "space-y-2 text-[12.5px] text-text-muted",
-          headings.length >= 2 && "mt-6 border-t border-line pt-4",
-        )}
-      >
-        {readMinutes ? (
-          <p className="font-mono text-[12px] tabular-nums text-text-muted">
-            {t("minRead", { minutes: readMinutes })}
-          </p>
-        ) : null}
-
+      <div className={cn("dt-tools", headings.length >= 2 && "ruled")}>
+        {readMinutes ? <p>{t("minRead", { minutes: readMinutes })}</p> : null}
         {markdownBody ? (
-          <button
-            type="button"
-            onClick={copyMarkdown}
-            className="flex w-full items-center gap-2 py-1 text-left text-text-muted transition-colors hover:text-text-primary"
-          >
-            {copiedMd ? (
-              <Check className="h-3.5 w-3.5 text-status-ok" strokeWidth={2} aria-hidden />
-            ) : (
-              <Copy className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden />
-            )}
+          <button type="button" onClick={copyMarkdown}>
+            {copiedMd ? <Check className="ico ok" strokeWidth={2} aria-hidden /> : <Copy className="ico" strokeWidth={1.75} aria-hidden />}
             <span>{copiedMd ? t("copiedMarkdown") : t("copyMarkdown")}</span>
           </button>
         ) : null}
-
-        <button
-          type="button"
-          onClick={() => window.print()}
-          className="flex w-full items-center gap-2 py-1 text-left text-text-muted transition-colors hover:text-text-primary"
-        >
-          <Printer className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden />
+        <button type="button" onClick={() => window.print()}>
+          <Printer className="ico" strokeWidth={1.75} aria-hidden />
           <span>{t("printPage")}</span>
         </button>
       </div>

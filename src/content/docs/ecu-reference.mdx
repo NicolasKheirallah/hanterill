@@ -1,7 +1,8 @@
 import { EcuReference } from "@/components/docs/mdx/EcuReference";
 
-A car has many control units. Some manage the battery or brakes; others handle climate control, lights or doors. Hanterill checks which ones respond when you connect. This guide explains what the units do and why one may be absent from a scan.
-The catalogue below names the control units Hanterill knows about on CMA cars. A listed unit is not necessarily fitted to every car.
+A car has many control units. Some manage the battery or brakes; others handle climate control, lights, or doors. Hanterill checks which ones respond when you connect, and this guide explains what they do and why one may stay silent during a scan.
+
+The catalogue below lists the control units Hanterill knows about on CMA vehicles. A listed unit is not necessarily fitted to every car.
 
 ## How the module registry works
 
@@ -33,7 +34,7 @@ read-only mode without unlocking any security levels.
 This group covers the high-voltage battery and electric drive system. The **Battery Energy
 Control Module (BECM)** monitors the high-voltage pack and individual cell voltages, the
 **Vehicle Computational Unit (VCU)** coordinates driver torque requests and driving modes, and
-the front and rear **inverters (yarns/drive control modules)** convert DC battery power into
+the front and rear **inverters (drive control modules)** convert DC battery power into
 AC power for the electric motors and capture regenerative braking energy.
 
 <EcuReference
@@ -96,7 +97,7 @@ When you select an individual module in the **ECUs** screen inside the app, you 
 - **Check security lock status (read-only)**: Query whether the module's protected maintenance levels are currently locked or unlocked without attempting to unlock them or changing anything on the car.
 - **Reset a single module**: Send a targeted module restart command when you need to reboot one specific control unit after troubleshooting, behind an explicit confirmation dialog.
 
-Modules with named readout groups show them on their detail page and in [Module data](/docs/module-data). That includes the battery, gateway, display, climate, charger, engine and drive units. The **Gateway** screen shows security and diagnostic-access events, network and Ethernet histories, and resets with an odometer reading and reason where the car recorded them. Review the dates and coverage before drawing conclusions about a car's past.
+Modules with named readout groups show them on their detail page and in [Module data](/docs/module-data). That includes the battery, gateway, display, climate, charger, engine, and drive units. The **Gateway** screen shows security and diagnostic-access events, network and Ethernet histories, and recorded resets with an odometer reading and reason where available. Review the dates and coverage before drawing conclusions about a vehicle's history.
 
 ## Separate registries for SPA and SEA1
 

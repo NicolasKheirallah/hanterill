@@ -119,7 +119,7 @@ export function DocsMobileSheet({ items }: { items: DocsNavItem[] }) {
                     )}
                   >
                     {t("mobileOnThisPage")}{" "}
-                    <span className="ml-1 font-mono text-[11px] tabular-nums text-text-muted">
+                    <span className="ml-1 text-[12px] tabular-nums text-text-muted">
                       {headings.length}
                     </span>
                   </button>
@@ -145,7 +145,7 @@ export function DocsMobileSheet({ items }: { items: DocsNavItem[] }) {
                         href={`#${h.id}`}
                         onClick={() => setOpen(false)}
                         className={cn(
-                          "block py-2.5 text-[14px] text-text-secondary transition-colors hover:text-text-primary",
+                          "block py-2.5 text-[14px] text-text-muted transition-colors hover:text-text-primary",
                           h.level === 3 && "pl-4 text-[13px] text-text-muted",
                         )}
                       >

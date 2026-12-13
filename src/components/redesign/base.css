@@ -53,7 +53,10 @@
 .hx .notice.warn { border-color: var(--warn); } .hx .notice.warn .tag { color: var(--warn); }
 .hx .notice[hidden] { display: none; }
 .hx .ul { position: absolute; left: 0; bottom: -1px; height: var(--underline); background: var(--ink); width: 1px; transform-origin: 0 0; will-change: transform; }
-.hx .choice { position: relative; display: flex; gap: 24px; border-bottom: 1px solid var(--hair); }
+.hx .choice { position: relative; display: flex; gap: 24px; box-shadow: inset 0 -1px 0 var(--hair); max-width: 100%; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+.hx .choice::-webkit-scrollbar { display: none; }
+/* the row scrolls, so the underline sits inside it, over the hairline */
+.hx .choice .ul { bottom: 0; }
 .hx .choice button { height: 40px; color: var(--muted); font-weight: 500; white-space: nowrap; }
 .hx .choice button[aria-pressed="true"] { color: var(--ink); }
 
@@ -177,3 +180,6 @@
 .hx .status.ok i { background: var(--ok); } .hx .status.part i { background: var(--ink); } .hx .status.test i { background: var(--warn); }
 .hx .status.prog i { background: transparent; border: 1.5px solid var(--warn); box-sizing: border-box; }
 .hx .status.fault i { background: var(--fault); }
+/* outlined: nothing verified yet */
+.hx .status.out i { background: transparent; border: 1px solid var(--hair-strong); box-sizing: border-box; }
+.hx .status b { font-weight: inherit; }

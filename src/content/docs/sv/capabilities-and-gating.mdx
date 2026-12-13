@@ -1,4 +1,4 @@
-Vilka vyer och åtgärder du ser beror på Hanterill-versionen och bilens utrustning. Eftersom appen kontrollerar vilka styrenheter som svarar innan den visar bilspecifika val kan en funktion finnas för en bil men saknas för en annan; den här sidan förklarar varför.
+Vilka vyer och åtgärder du ser beror på Hanterill-versionen och fordonets utrustning. Eftersom appen kontrollerar vilka styrenheter som svarar innan den visar fordonsspecifika val kan en funktion finnas för ett fordon men saknas för ett annat. Den här sidan förklarar varför.
 
 ## Så redovisas tillgänglighet
 
@@ -11,13 +11,13 @@ Hanterill beskriver varje funktion med en av tre nivåer:
 ]} />
 
 När en egenskap inte kan bekräftas genom en skrivskyddad avläsning markerar Hanterill den som
-**okänd (unknown)** och berättar vilken indata som saknas, i stället för att felaktigt påstå att
+**okänd** och anger vilken information som saknas, i stället för att felaktigt påstå att
 ditt fordon saknar utrustningen.
 
 ## Hur Hanterill upptäcker vad som sitter i ditt fordon
 
 I stället för att lita på en statisk tabell kontrollerar Hanterill vilka styrenheter som faktiskt
-svarar på fordonets nätverk. Utifrån dessa svar fastställer kapabilitetskontrollen om ditt fordon
+svarar på fordonets nätverk. Utifrån dessa svar fastställer kapacitetskontrollen om ditt fordon
 har:
 
 - Elektriska drivmoduler och batteristyrenhet för högspänningsbatteri
@@ -34,7 +34,7 @@ helt uteblivet svar (timeout) eller en plattform där modulen inte existerar rä
 ### Varför några få tillval visas som "okända" tills de avkodats
 
 Ett fåtal utrustningsdetaljer (exempelvis om fordonet har panoramaglastak eller vilken typ av
-däcktrycksövervakning som används) lagras inuti ett kompakt konfigurationsblock i centraldatorn i
+däcktrycksövervakning som används) lagras i ett kompakt konfigurationsblock i centraldatorn i
 stället för att ha en egen separat styrenhet. När en sådan flagga ännu inte är avkodad för din
 plattform visar Hanterill statusen som **okänd** i stället för att gissa.
 
@@ -50,9 +50,9 @@ ut mjukvarunivåer direkt från de berörda modulerna i skrivskyddat läge, blan
   ["Avgasreningsmodulens mjukvarunivå", "Läses direkt från avgasreningsmodulen (NRCM) när den är monterad på förbränningsmodeller."],
 ]} />
 
-Hanterill visar den exakta mjukvaruversion som fordonet rapporterar. Programmet fäller inga
+Hanterill visar den exakta mjukvaruversion som fordonet rapporterar. Appen fäller inga
 automatiska omdömen om huruvida en mjukvaruversion är "föråldrad" eller "buggig", eftersom
-tillverkarens interna servicemeddelanden ligger på verkstadsservrar och inte inne i fordonet.
+tillverkarens interna servicemeddelanden ligger på verkstadsservrar och inte i fordonet.
 
 ## Hur servicefamiljer och underhållsrutiner styrs
 
@@ -63,11 +63,11 @@ programmet och om den nödvändiga hårdvaran finns i ditt fordon:
   ["Skrivskyddad status tillgänglig", "Hanterill kan läsa delsystemets status- och hälsoindikatorer utan att ändra något i fordonet."],
   ["Servicefunktion som kräver bekräftelse", "Underhållsrutinen finns inbyggd och är tillgänglig bakom säkerhetskontroller och bekräftelsedialoger."],
   ["Skrivskyddad idag (rutin ej kartlagd än)", "Hanterill kan läsa givare och felkoder för delsystemet, medan själva aktiveringsrutinen ännu inte är kartlagd."],
-  ["Blockerad genom konstruktionen", "Godtyckliga minnesskrivningar och overifierade kommandon är permanent blockerade så att programmet aldrig kan skada en styrenhets minne."],
+  ["Permanent spärrad", "Godtyckliga minnesskrivningar och overifierade kommandon är permanent blockerade så att appen aldrig kan skada en styrenhets minne."],
 ]} />
 
 Utrustningskontrollen förhindrar att du försöker köra en rutin som inte passar ditt fordon:
-exempelvis kräver kamera- och radarkalibrering att framåtriktad kamera eller dödavinkelradarer
+exempelvis kräver kamera- och radarkalibrering att framåtriktad kamera eller dödavinkelradar
 faktiskt finns i fordonet.
 
 ## Granska delsystemsstatus i skrivskyddat läge

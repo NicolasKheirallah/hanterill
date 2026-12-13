@@ -1,7 +1,7 @@
 import { ProtocolFlow } from "@/components/docs/mdx/ProtocolFlow";
 import { EcuTopology } from "@/components/architecture/EcuTopologyBlock";
 
-When Hanterill reads the car, messages travel through the cable to the car's gateway and then to the right control unit. The Ethernet connection, diagnostic requests and internal vehicle networks each have a different job. This guide explains how they fit together. The connection does not need a cloud service.
+When Hanterill reads the car, messages travel through the cable to the car's gateway and then to the right control unit. The Ethernet connection, diagnostic requests, and internal vehicle networks each play a different role. This guide explains how they fit together, without requiring any cloud service.
 
 ## How the three protocols fit together
 
@@ -30,7 +30,7 @@ directly to pins on the OBD-II port.
 
 When you plug in an ENET cable and press **Connect**, five steps happen in less than a second:
 
-1. **Finding the car (Vehicle Discovery)**: Hanterill sends a discovery message over the local cable and listens for the car's gateway to announce its VIN and network address.
+1. **Finding the car (Vehicle Discovery)**: Hanterill sends a discovery message over the Ethernet cable and listens for the car's gateway to announce its VIN and network address.
 2. **Opening the link**: Hanterill opens a direct connection to the vehicle gateway.
 3. **Routing activation**: Hanterill asks the gateway for permission to route diagnostic messages into the car's internal networks. Until the gateway accepts this routing request, no control unit will answer.
 4. **Addressing the target module**: Every control unit inside the car has its own logical address (like an office phone extension). Hanterill puts the target module's address on the DoIP envelope and hands it to the gateway.
@@ -54,7 +54,7 @@ up or dropped.
 ## 2. UDS: How questions, sessions, and keep-alives work
 
 Inside each DoIP envelope is a **UDS (ISO 14229)** message. UDS is the universal language that
-modern control units understand, and almost everything Hanterill does uses six plain types of UDS
+modern control units understand, and almost everything Hanterill does uses six standard types of UDS
 messages:
 
 <SpecList rows={[
@@ -81,7 +81,7 @@ However, **opening an extended diagnostic session must always be done one module
 design, the vehicle gateway ignores broadcast requests that try to change diagnostic sessions, so a
 tool cannot accidentally place every computer in the car into an extended mode at once.
 
-### Waking sleeping modules and letting the car sleep afterward
+### Waking sleeping modules and letting the car sleep afterwards
 
 When a car is parked with the ignition off, many secondary control units (such as climate, seat, or
 door modules on quieter internal buses) go to sleep to save the 12-volt battery.

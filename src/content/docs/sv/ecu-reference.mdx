@@ -1,6 +1,8 @@
 import { EcuReference } from "@/components/docs/mdx/EcuReference";
 
-En bil har många styrenheter. Några sköter batteri och bromsar, andra ansvarar för till exempel klimatanläggning och belysning. Hanterill kontrollerar vilka som svarar när du ansluter. Listan nedan visar de styrenheter som appen känner till på CMA-bilar. Alla finns inte i varje bil.
+Ett fordon har många styrenheter. Några sköter batteri och bromsar, medan andra ansvarar för klimatanläggning, belysning eller dörrar. Hanterill kontrollerar vilka som svarar när du ansluter, och den här guiden förklarar vad de gör och varför en styrenhet kan utebli vid en skanning.
+
+Listan nedan visar de styrenheter som Hanterill känner till på CMA-fordon. Alla är inte monterade i varje fordon.
 
 ## Hur styrmodulregistret är uppbyggt
 
@@ -59,7 +61,7 @@ radiokommunikation.
   caption="Även där den offentliga dokumentationen lämnar artikelnummer tomma läser Hanterill ut faktiska hårdvaru- och mjukvarunummer direkt från styrenheten vid en skanning."
 />
 
-## Hur Hanterill pratar med varje styrenhet
+## Hur Hanterill kommunicerar med varje styrenhet
 
 Under en vanlig skanning använder Hanterill fyra grundläggande diagnostikförfrågningar:
 
@@ -67,7 +69,7 @@ Under en vanlig skanning använder Hanterill fyra grundläggande diagnostikförf
   ["Läs mätvärden och identitet", "Ber en styrenhet om en specifik uppgift, exempelvis chassinummer (VIN), mjukvaruversion eller ett aktuellt givarvärde."],
   ["Läs felkoder", "Ber en styrenhet att lista sina lagrade, väntande eller permanenta felkoder (DTC) och deras status."],
   ["Öppna diagnostiksession", "Sätter en styrenhet i sitt vanliga eller utökade diagnostikläge så att alla givare och identitetsposter kan läsas ut."],
-  ["Håll-vaket-puls (Tester Present)", "Skickar en tyst periodisk puls så länge en skanning pågår så att styrenheterna inte somnar om mitt i avläsningen."],
+  ["Närvaropuls (Tester Present)", "Skickar en tyst periodisk puls så länge en skanning pågår så att styrenheterna inte somnar om mitt i avläsningen."],
 ]} />
 
 Från varje styrenhet som svarar läser Hanterill av standardiserade identitetsposter:
@@ -83,19 +85,19 @@ Hanterill hämtar identitet från de styrenheter som svarar. Inventeringen visar
 mjukvaruversioner som lästes, och [Mjukvara och inventering](/docs/firmware-and-inventory) kan
 jämföra dem mellan besök. Kontrollera täckningen innan du tolkar en saknad styrenhet som borttagen.
 
-## Verktyg inne i vyn Styrenheter (ECUs)
+## Verktyg i vyn Styrmodulregister
 
-När du klickar på en enskild styrenhet under **Styrenheter** i programmet kan du:
+När du väljer en enskild styrenhet under **Styrmodulregister** i appen kan du:
 
-- **Granska identitet och felantal**: Se modulens fullständiga namn, nätverksdomän, avlästa mjukvaru- och hårdvaruversioner samt aktuellt antal felkoder.
+- **Granska identitet och antal felkoder**: Se styrenhetens fullständiga namn, nätverksdomän, avlästa mjukvaru- och hårdvaruversioner samt aktuellt antal felkoder.
 - **Kontrollera säkerhetslås (skrivskyddat)**: Fråga styrenheten om dess skyddade underhållsnivåer för närvarande är låsta eller upplåsta, helt utan att skicka upplåsningsnycklar eller ändra något i fordonet.
 - **Starta om en enskild styrenhet**: Skicka ett riktat omstartskommando när du behöver starta om en specifik modul efter felsökning, skyddat av en tydlig bekräftelsedialog.
 
 Styrenheter med namngivna avläsningsgrupper visar dem på sin detaljsida och i [Moduldata](/docs/module-data).
 Det gäller bland annat batteri, gateway, display, klimat, laddare, motorstyrning och drivenheter.
 Vyn **Gateway** visar säkerhets- och diagnostikhändelser, nätverks- och Ethernet-historik samt
-omstarter med mätarställning och orsak där bilen har sparat dem. Kontrollera datum och täckning
-innan du drar slutsatser om bilens tidigare användning.
+omstarter med mätarställning och orsak där fordonet har sparat dem. Kontrollera datum och täckning
+innan du drar slutsatser om fordonets historik.
 
 ## Egna styrmodulregister för SPA och SEA1
 
@@ -112,6 +114,6 @@ Alla styrenheter i katalogen sitter inte i varje fordon:
 
 <Callout kind="note" title="En tyst styrenhet är inte nödvändigtvis trasig">
 När en styrenhet inte svarar beror det oftast på att tillvalet inte sitter i ditt fordon eller att
-modulen sover för att tändningen är avslagen. Hanterill rapporterar ärligt "Inget svar" och lämnar
+modulen sover för att tändningen är avslagen. Hanterill rapporterar "Inget svar" och lämnar
 bedömningen till dig.
 </Callout>

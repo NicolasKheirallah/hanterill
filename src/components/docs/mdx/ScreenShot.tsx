@@ -41,7 +41,7 @@ export function ScreenShot({
 }) {
   return (
     <figure className="my-6">
-      <div className="bezel overflow-hidden bg-surface">
+      <div className="bezel overflow-hidden">
         <Shot
           root={root}
           alt={alt}
@@ -51,7 +51,7 @@ export function ScreenShot({
         />
       </div>
       {caption ? (
-        <figcaption className="mt-2 font-mono text-[12px] text-text-muted">{caption}</figcaption>
+        <figcaption className="mt-2 plate text-[12px] text-text-muted">{caption}</figcaption>
       ) : null}
     </figure>
   );

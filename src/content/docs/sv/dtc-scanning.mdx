@@ -1,17 +1,17 @@
-En styrenhet kan spara en felkod när den upptäcker ett problem. **Felkoder** visar koderna från de enheter som svarade vid avläsningen. En kod ger en ledtråd om vilket system som märkte problemet. Den pekar inte ensam ut vilken del som ska bytas.
+En styrenhet kan lagra en felkod när den upptäcker ett problem. **Felkoder** visar koderna från de styrenheter som svarade vid avläsningen. En felkod ger en ledtråd om vilket system som märkte problemet, men pekar inte ensam ut vilken del som behöver bytas.
 
 ## Läs listan
 
-Vyn börjar med fel som behöver uppmärksamhet, främst aktiva och väntande koder. Du kan ta med lagrade koder och filtrera efter status eller system. En **aktiv** kod betyder att felvillkoret rapporterades vid avläsningen. **Väntande** betyder att enheten har sett ett villkor som ännu inte bekräftats. En **lagrad** kod beskriver en bekräftad händelse och kan finnas kvar efter att villkoret upphört. Den exakta betydelsen beror på statusen som just den enheten lämnar.
+Vyn börjar med fel som kräver uppmärksamhet, främst aktiva och väntande koder. Du kan ta med lagrade koder och filtrera efter status eller system. En **aktiv** kod betyder att feltillståndet rapporterades vid avläsningen. **Väntande** betyder att styrenheten har sett ett feltillstånd som ännu inte bekräftats. En **lagrad** kod beskriver en bekräftad händelse och kan ligga kvar efter att felet upphört. Den exakta betydelsen beror på den status som just den styrenheten rapporterar.
 
-Välj en kod för att se Hanterills förklaring och de kompletterande uppgifter bilen lämnar. Vissa enheter sparar förhållandena när koden sattes, till exempel körsträcka eller spänning. Andra lämnar få eller inga sådana värden. En ögonblicksbild hör till just den koden och enheten. Utgå inte från att varje kod innehåller hastighet, temperatur eller samma räknare. **Koduppslagning** kan förklara en känd kod utan anslutning till bilen.
+Välj en kod för att se Hanterills förklaring och de kompletterande uppgifter fordonet lämnar. Vissa styrenheter sparar frysta ramdata med förhållandena när koden sattes, till exempel mätarställning eller spänning, medan andra lämnar få eller inga sådana värden. Varje uppsättning frysta ramdata hör till just den koden och styrenheten; utgå inte från att varje kod innehåller hastighet, temperatur eller samma räknare. **Koduppslagning** kan förklara en känd kod utan anslutning till fordonet.
 
 ## Jämför avläsningar
 
-Jämförelseverktygen kan visa koder som tillkommit, försvunnit eller ändrat status mellan två avläsningar. Kontrollera att båda kommer från samma bil. En kod som saknas i en ofullständig avläsning är inget bevis för att felet är borta.
+Jämförelseverktygen visar koder som tillkommit, försvunnit eller ändrat status mellan två avläsningar. Kontrollera att båda kommer från samma fordon. En kod som saknas i en ofullständig avläsning är inget bevis för att felet är borta.
 
-## Rensa koder när det är lämpligt
+## Rensa koder bara när det är lämpligt
 
-Rensning ändrar bilens sparade felminne och kan ta bort uppgifter som behövs vid felsökning. I en appversion som tillåter skrivåtgärder måste du bekräfta åtgärden. Appen riktar den normalt till enheter som rapporterade fel, men du kan välja bredare omfattning. Säkerhetskopiering av tillgängliga felögonblicksbilder och ny kontroll efter rensningen är påslagna från början; du kan ändra valen. Omstart av en enhet är ett separat val och bilen kan neka den.
+Rensning ändrar fordonets lagrade felminne och kan radera uppgifter som behövs vid felsökning. I en appversion som tillåter skrivåtgärder kräver åtgärden bekräftelse. Appen riktar den normalt mot styrenheter som rapporterat fel, men du kan välja en bredare omfattning. Säkerhetskopiering av tillgängliga frysta ramdata och en ny kontrollskanning efteråt är påslagna som standard, men du kan ändra valen. Omstart av en styrenhet är ett separat val som fordonet kan neka.
 
-I en skrivskyddad appversion skickar **Rensa felkoder** inget rensningskommando. Appen erbjuder i stället ett jämförelseflöde. Efter ett rensningsförsök bör du läsa resultatet för varje enhet och skanna igen. En kod som kommer tillbaka tyder på ett villkor som fortfarande behöver undersökas.
+I en skrivskyddad appversion skickar **Rensa felkoder** inget rensningskommando, utan erbjuder i stället ett jämförelseflöde. Efter ett rensningsförsök bör du kontrollera resultatet för varje styrenhet och skanna igen. En kod som kommer tillbaka tyder på ett problem som fortfarande behöver undersökas.

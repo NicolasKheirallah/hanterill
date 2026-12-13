@@ -225,3 +225,29 @@
 .pg.nf .nf-lang { margin-top: 32px; font-size: 13.5px; }
 .pg.nf .nf-lang a { color: var(--muted); }
 .pg.nf .nf-lang a:hover { color: var(--ink); }
+
+/* ---------- download panel ---------- */
+.pg .dl-panel { margin-top: 56px; border-top: 1px solid var(--ink); }
+.pg .dl-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; padding: 18px 0; border-bottom: 1px solid var(--hair-strong); }
+.pg .dl-title { font-size: 22px; letter-spacing: var(--track-display); }
+.pg .dl-os { list-style: none; }
+.pg .dl-os > li { padding: 20px 0; border-bottom: 1px solid var(--hair); position: relative; }
+.pg .dl-os > li.here::before { content: ""; position: absolute; left: -16px; top: 20px; bottom: 20px; width: 2px; background: var(--live); }
+@media (max-width: 760px) { .pg .dl-os > li.here::before { left: -10px; } }
+.pg .dl-os-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; font-size: 20px; letter-spacing: var(--track-display); }
+.pg .dl-os-name .label { letter-spacing: 0; }
+.pg .dl-here { font-size: 13.5px; font-weight: 500; color: var(--live); letter-spacing: 0; }
+.pg .dl-builds { list-style: none; margin-top: 10px; }
+.pg .dl-builds > li, .pg .dl-none { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 12px 0; border-top: 1px solid var(--hair); }
+.pg .dl-builds > li:first-child { border-top: 0; }
+.pg .dl-arch { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-weight: 500; }
+.pg .dl-arch .status { font-size: 13.5px; font-weight: 400; }
+.pg .dl-file { font-family: var(--mono); font-size: 13px; color: var(--muted); overflow-wrap: anywhere; margin-top: 2px; }
+.pg .dl-row { padding: 18px 0; border-bottom: 1px solid var(--hair); display: grid; gap: 8px; }
+.pg .dl-sub { font-weight: 500; }
+.pg .dl-marks { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 13.5px; }
+.pg .dl-marks .status { font-weight: 400; }
+.pg .dl-row a { color: var(--ink); text-underline-offset: 3px; }
+.pg .dl-src { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; }
+.pg .dl-src a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; text-decoration: none; }
+.pg .dl-src a:hover { text-decoration: underline; }

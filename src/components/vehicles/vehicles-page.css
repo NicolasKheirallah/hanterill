@@ -2,9 +2,6 @@
    the template comes from redesign/page.css, the checker, matrix, platforms,
    service list and labels are here, prefixed vh-. */
 
-/* an outlined mark for states with nothing verified yet */
-.hx .status.out i { background: transparent; border: 1px solid var(--hair-strong); box-sizing: border-box; }
-.hx .status b { font-weight: inherit; }
 
 /* ---------- checker ---------- */
 .vh .vh-checker { margin-top: 64px; border-top: 1px solid var(--ink); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }

@@ -32,10 +32,10 @@ export function PlatformSupport({ platform }: { platform: Platform }) {
   return (
     <div className="my-5 overflow-hidden border border-line">
       <div className="flex items-center justify-between gap-3 border-b border-line bg-bg-secondary px-4 py-3">
-        <p className="font-mono text-[13px] text-text-primary">{meta.label}</p>
+        <p className="plate text-[13px] text-text-primary">{meta.label}</p>
         <p
           className={cn(
-            " text-[11px] ",
+            " text-[12px] ",
             toneText[statusMeta[meta.status].tone],
           )}
         >
@@ -43,10 +43,10 @@ export function PlatformSupport({ platform }: { platform: Platform }) {
         </p>
       </div>
 
-      <p className="px-4 py-3 text-[13px] leading-relaxed text-text-secondary">{BLURB[platform]}</p>
+      <p className="px-4 py-3 text-[13px] leading-relaxed text-text-muted">{BLURB[platform]}</p>
 
       {meta.testedAgainst.length > 0 ? (
-        <p className="border-t border-line px-4 py-3 text-[11px] text-text-muted">
+        <p className="border-t border-line px-4 py-3 text-[12px] text-text-muted">
           Tested against: <span className="normal-case tracking-normal">{meta.testedAgainst.join(", ")}</span>
         </p>
       ) : null}
@@ -60,7 +60,7 @@ export function PlatformSupport({ platform }: { platform: Platform }) {
                 <td className="px-4 py-2 text-text-muted">{v.powertrain}</td>
                 <td
                   className={cn(
-                    "px-4 py-2 text-right font-mono text-[12px]",
+                    "px-4 py-2 text-right plate text-[12px]",
                     toneText[statusMeta[v.status].tone],
                   )}
                 >

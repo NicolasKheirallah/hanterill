@@ -2,7 +2,6 @@
 
 import { useCallback, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
-import { cn } from "@/lib/cn";
 
 export type ChecklistItem = {
   id: string;
@@ -81,81 +80,38 @@ export function Checklist({
   const allDone = done === items.length && items.length > 0;
 
   return (
-    <div className="my-6">
-      <div className="flex flex-wrap items-baseline justify-between gap-3 pb-2.5">
-        {title ? (
-          <p className="text-[13px] font-medium text-text-primary">{title}</p>
-        ) : (
-          <span />
-        )}
-        <div className="flex items-center gap-3 font-mono text-[12px] tabular-nums">
-          <span className={cn(allDone ? "text-status-ok" : "text-text-muted")}>
+    <div className="mx-check">
+      <div className="mx-check-head">
+        {title ? <p className="t">{title}</p> : <span />}
+        <div className="s">
+          <span className={allDone ? "ok" : undefined}>
             {allDone
               ? `${done} / ${items.length} · ${t("checklistAllReady")}`
               : t("checklistReady", { done, total: items.length })}
           </span>
           {done > 0 ? (
-            <button
-              type="button"
-              onClick={reset}
-              className="no-print text-text-muted underline underline-offset-2 hover:text-text-primary"
-            >
+            <button type="button" onClick={reset} className="no-print">
               {t("checklistReset")}
             </button>
           ) : null}
         </div>
       </div>
 
-      <ul className="hx-clean-list my-0 divide-y divide-line border-t border-text-primary border-b border-b-line">
+      <ul className="hx-clean-list">
         {items.map((item) => {
           const isChecked = Boolean(checked[item.id]);
           return (
-            <li key={item.id}>
-              <label className="grid cursor-pointer grid-cols-[28px_minmax(0,1fr)] items-start gap-3 py-3.5 transition-colors hover:bg-bg-secondary/60">
-                <input
-                  type="checkbox"
-                  checked={isChecked}
-                  onChange={() => toggle(item.id)}
-                  className="sr-only"
-                />
-                <span
-                  aria-hidden
-                  className={cn(
-                    "mt-0.5 grid h-[22px] w-[22px] place-items-center border transition-colors",
-                    isChecked
-                      ? "border-text-primary bg-text-primary text-[var(--canvas)]"
-                      : "border-line-strong bg-surface",
-                  )}
-                >
-                  <svg
-                    viewBox="0 0 16 16"
-                    className="h-3.5 w-3.5 fill-none stroke-current"
-                    strokeWidth={2.4}
-                  >
-                    <path
-                      d="M3.2 8.4 6.5 11.6 13 4.6"
-                      style={{
-                        strokeDasharray: 20,
-                        strokeDashoffset: isChecked ? 0 : 20,
-                        transition: "stroke-dashoffset 220ms cubic-bezier(0.2, 0.7, 0.2, 1)",
-                      }}
-                    />
+            <li key={item.id} className={isChecked ? "on" : undefined}>
+              <label>
+                <input type="checkbox" checked={isChecked} onChange={() => toggle(item.id)} className="sr-only" />
+                <span aria-hidden className="box">
+                  <svg viewBox="0 0 16 16" strokeWidth={2.4}>
+                    <path d="M3.2 8.4 6.5 11.6 13 4.6" style={{ strokeDasharray: 20, strokeDashoffset: isChecked ? 0 : 20 }} />
                   </svg>
                 </span>
-                <span className="min-w-0">
-                  <span
-                    className={cn(
-                      "block text-[15px] font-medium transition-colors",
-                      isChecked ? "text-text-muted line-through" : "text-text-primary",
-                    )}
-                  >
-                    {item.title}
-                  </span>
-                  {item.detail ? (
-                    <span className="mt-1 block text-[13.5px] leading-relaxed text-text-muted">
-                      {item.detail}
-                    </span>
-                  ) : null}
+                <span>
+                  <span className="it">{item.title}</span>
+                  {item.detail ? <span className="id">{item.detail}</span> : null}
                 </span>
               </label>
             </li>

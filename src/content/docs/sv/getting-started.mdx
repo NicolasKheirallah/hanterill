@@ -1,4 +1,4 @@
-Den här guiden visar hur du ansluter datorn till en bil som Hanterill stöder, läser av bilens hälsa och felkoder och sparar resultatet på din dator.
+Den här guiden visar hur du ansluter datorn till ett fordon som Hanterill stöder, läser av fordonets hälsa och felkoder och sparar resultatet på datorn.
 
 ## Det här behöver du
 
@@ -14,17 +14,16 @@ Den här guiden visar hur du ansluter datorn till en bil som Hanterill stöder, 
 />
 
 - **Ett fordon som stöds**: Kontrollera [fordonslistan](/docs/supported-vehicles) för att se vad som har testats på din modell. Vissa modeller har bara delvis stöd.
-- **En ENET-kabel**: Den ansluter bilens diagnosuttag till en Ethernet-port. Samma kabeltyp används för alla modeller som stöds, även Volvo EX30, Polestar 4 och Zeekr. Se [Hårdvara och adaptrar](/docs/hardware-and-adapters) för anslutningen.
-- **En Ethernet-port på datorn**: Använd datorns port eller en USB-till-Ethernet-adapter.
+- **En ENET-kabel**: Den kopplar fordonets diagnosuttag till en Ethernet-port. Samma kabeltyp används för alla modeller som stöds, även Volvo EX30, Polestar 4 och Zeekr. Se [Hårdvara och adaptrar](/docs/hardware-and-adapters) för anslutningen.
+- **En Ethernet-port på datorn**: Använd datorns inbyggda port eller en USB-till-Ethernet-adapter.
 - **Hanterill installerat**: Hämta appen via [nedladdningssidan](/download). [Installationsguiden](/docs/installation) hjälper dig om datorn visar en fråga vid första starten.
 
-Hanterill talar bara med riktiga fordon: det finns inget demoläge i appen du laddar ner, och varje
-värde på varje vy kommer från bilen appen är ansluten till.
+Hanterill talar bara med riktiga fordon: det finns inget demoläge i appen du laddar ner, och varje värde i varje vy kommer från det anslutna fordonet.
 
 ## Steg 1: Anslut kabeln
 
-1. Leta upp bilens diagnosuttag under instrumentpanelen på förarsidan.
-2. Sätt kabelns breda kontakt ordentligt i bilens uttag.
+1. Leta upp fordonets diagnosuttag under instrumentpanelen på förarsidan.
+2. Sätt i kabelns breda kontakt ordentligt i diagnosuttaget.
 3. Anslut kabelns Ethernet-ände till datorn eller USB-adaptern.
 
 ## Steg 2: Väck bilen
@@ -34,28 +33,28 @@ Bilen stänger av delar av sitt nätverk när den står parkerad för att spara 
 - **Eldriven Volvo eller Polestar**: Sätt dig i förarsätet med nyckeln i bilen, eller tryck kort på bromsen så att förardisplayen tänds. Låt bilen stå i parkeringsläge.
 - **Hybrid eller bensindriven Volvo**: Slå på tändningen utan att starta motorn.
 
-På Linux, följ [Ethernet-inställningar för Linux](/docs/installation#linux-ställ-in-ethernet-adressen) om den trådbundna adaptern saknar en `169.254.x.x`-adress.
+På Linux följer du [Ethernet-inställningar för Linux](/docs/installation#linux-ställ-in-ethernet-adressen) om den trådbundna adaptern saknar en `169.254.x.x`-adress.
 
-På Windows och macOS, vänta en kort stund efter att du satt i kabeln. Datorn och bilen skapar en lokal anslutning automatiskt. Om datorn skriver att Ethernet-anslutningen saknar internet är det normalt. Du behöver varken Wi-Fi, router eller internet för att läsa bilen.
+På Windows och macOS väntar du en kort stund efter att du har satt i kabeln. Datorn och fordonet skapar en lokal anslutning automatiskt. Om datorn visar att Ethernet-anslutningen saknar internet är det helt normalt. Du behöver varken Wi-Fi, router eller internet för att läsa av fordonet.
 
 ## Steg 3: Anslut i Hanterill
 
 1. Öppna Hanterill och gå till **Anslutning**.
 2. Välj din kabelanslutna Ethernet-adapter och starta sökningen efter fordon.
-3. När bilen visas i listan, välj **Anslut**. Hanterill identifierar bilen och läser in de styrenheter och batterivyer som passar modellen.
+3. När fordonet visas i listan väljer du **Anslut**. Hanterill identifierar fordonet och läser in de styrenheter och batterivyer som hör till modellen.
 
 ## Steg 4: Gör den första avläsningen
 
 1. Öppna fliken **Översikt** högst upp i fönstret och klicka på **Kör en fullständig kontroll**.
-2. Hanterill frågar bilens styrenheter vilka de är, läser felkoder och kontrollerar batterierna.
+2. Hanterill identifierar fordonets styrenheter, läser av felkoder och kontrollerar batterierna.
 3. När kontrollen är klar sparas resultatet på datorn. Du kan lägga till en egen anteckning och gå vidare till **Batterihälsa**, **Felkoder** eller **Inspektionsrapport**.
 
-<Callout kind="note" title="Vanliga avläsningar ändrar inte bilen">
-Att ansluta, läsa batterivärden och kontrollera felkoder är avläsningar. Åtgärder som kan ändra bilen, till exempel att radera felkoder, finns i separata vyer och kräver din bekräftelse.
+<Callout kind="note" title="Vanliga avläsningar ändrar inte fordonet">
+Att ansluta, läsa av batterivärden och kontrollera felkoder är skrivskyddade åtgärder som inte ändrar något i fordonet. Åtgärder som påverkar fordonet, till exempel att radera felkoder, ligger i separata vyer och kräver alltid din bekräftelse.
 </Callout>
 
 ## Läs vidare
 
 - [Rundtur i appen](/docs/workspace-tour): vad de olika vyerna är till för.
 - [Vanliga uppgifter](/docs/common-tasks): vägen genom appen för en kontroll eller felsökning.
-- [Felsökning](/docs/troubleshooting): vad du kan prova om bilen inte hittas.
+- [Felsökning](/docs/troubleshooting): vad du kan kontrollera om fordonet inte hittas.

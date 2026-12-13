@@ -213,7 +213,12 @@ export function ReleaseNotes({
   // shape deeper in the body is content and stays.
   let start = 0;
   while (start < parsed.length && isVersionHeading(parsed[start])) start += 1;
-  const all = parsed.slice(start);
+  // Headings sit under the release's h2: whatever level the notes open on
+  // becomes h3, so a body that starts at ### never skips a level.
+  const top = Math.min(4, ...parsed.slice(start).flatMap((b) => (b.kind === "heading" ? [b.level] : [])));
+  const all = parsed
+    .slice(start)
+    .map((b) => (b.kind === "heading" && top === 4 ? { ...b, level: 3 as const } : b));
   const head = limit ? all.slice(0, limit) : all;
   const tail = limit ? all.slice(limit) : [];
 

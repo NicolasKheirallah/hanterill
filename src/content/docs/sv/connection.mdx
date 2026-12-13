@@ -1,87 +1,62 @@
 import { ProtocolFlow } from "@/components/docs/mdx/ProtocolFlow";
 
-Hanterill ansluter till bilar som stöds via en vanlig ENET-kabel, och samma kabel fungerar för alla
-modeller, bland annat Volvo EX30, Polestar 4 och Zeekr. Bilens centralgateway tar emot appens
-förfrågningar och vidarebefordrar dem till rätt styrenhet. Den här sidan beskriver
-anslutningen och vad du kan kontrollera när den inte fungerar.
+Hanterill ansluter till fordon som stöds via en vanlig ENET-kabel, och samma kabel fungerar för alla modeller, bland annat Volvo EX30, Polestar 4 och Zeekr. Fordonets centralgateway tar emot appens förfrågningar och vidarebefordrar dem till rätt styrenhet. Den här sidan beskriver hur anslutningen fungerar och vad du kan kontrollera om den inte går igenom.
 
 ## Så fungerar den fysiska anslutningen
 
-När du kopplar in en ENET-kabel mellan bilens OBD-II-uttag och datorns Ethernet-adapter händer tre
-saker, i ordning:
+När du kopplar in en ENET-kabel mellan fordonets OBD-II-uttag och datorns Ethernet-adapter händer tre saker i följd:
 
-1. **Bilen upptäcker anslutningen**: Samma ENET-kabel förbinder modellerna som stöds med din
-   dator. Håll bilen vaken så att dess diagnostiska anslutning är tillgänglig.
-2. **Båda sidor behöver lokala nätverksadresser**: Varken din dator eller bilen kör en
-   hemrouter (DHCP-server). På Windows och macOS väljer datorn och bilen efter några sekunder automatiskt
-   **länk-lokala IP-adresser** i intervallet `169.254.x.x`. Operativsystemet kallar det ofta
-   "Självvald adress" eller "Oidentifierat nätverk utan internetåtkomst". Det är normalt. På Linux kan du först behöva
-   [ställa in adapterns länk-lokala adress](/docs/installation#linux-ställ-in-ethernet-adressen).
-3. **Hanterill öppnar anslutningen**: Bilens gateway accepterar anslutningen och skickar
-   förfrågningarna vidare till batteri-, broms- och övriga styrenheter.
+1. **Fordonet upptäcker anslutningen**: Samma ENET-kabel ansluter modellerna som stöds till din dator. Håll fordonet vaket så att diagnosanslutningen är aktiv.
+2. **Båda sidor behöver lokala nätverksadresser**: Varken datorn eller fordonet kör en DHCP-server (som en hemrouter gör). På Windows och macOS väljer datorn och fordonet efter några sekunder automatiskt **länklokala IP-adresser** i intervallet `169.254.x.x`. Operativsystemet kallar det ofta "Självvald adress" eller "Oidentifierat nätverk utan internetåtkomst". Det är helt normalt. På Linux kan du först behöva [ställa in adapterns länklokala adress](/docs/installation#linux-ställ-in-ethernet-adressen).
+3. **Hanterill öppnar anslutningen**: Fordonets gateway tar emot anslutningen och skickar förfrågningarna vidare till batteri-, broms- och övriga styrenheter.
 
 <ProtocolFlow
   steps={[
-    { node: "Dator", detail: "169.254.x.x länk-lokal" },
+    { node: "Dator", detail: "169.254.x.x länklokal" },
     { node: "ENET-kabel", detail: "samma kabel för alla modeller" },
-    { node: "Fordongateway", detail: "CEM / VGM på port 13400" },
+    { node: "Fordonsgateway", detail: "CEM / VGM på port 13400" },
     { node: "Styrenheter", detail: "Batteri, bromsar, klimat, kaross" },
   ]}
-  request="hitta fordon och aktivera diagnostisk routing"
-  response="routing aktiv, redo att läsa moduler"
+  request="hitta fordon och aktivera diagnostisk routning"
+  response="routning aktiv, redo att läsa moduler"
 />
 
 ## Steg för steg: anslut i appen
 
 <StepRail
   steps={[
-    { title: "Koppla in ENET-kabeln", body: "Sätt den 16-poliga OBD-II-kontakten under förarplatsens instrumentpanel och anslut RJ45-kontakten till datorns trådbundna Ethernet-adapter." },
-    { title: "Väck fordonet", body: "Sätt dig i förarsätet eller tryck på bromspedalen så att instrumenteringen tänds och bilens gateway vaknar." },
-    { title: "Välj den trådbundna Ethernet-adaptern", body: "Hanterill listar trådbundna adaptrar med länk-lokal adress överst och filtrerar bort Wi-Fi, VPN och virtuella adaptrar.", code: "169.254.x.x" },
-    { title: "Hitta fordon och aktivera routing", body: "Hanterill skickar en sökning på kabeln och provar automatiskt direkta gateway-adresser när en plattform inte svarar på broadcast.", code: "169.254.19.1 · 169.254.1.1 (TCP 13400)" },
+    { title: "Koppla in ENET-kabeln", body: "Sätt den 16-poliga OBD-II-kontakten under instrumentpanelen på förarsidan och anslut RJ45-kontakten till datorns trådbundna Ethernet-adapter." },
+    { title: "Väck fordonet", body: "Sätt dig i förarsätet eller tryck på bromspedalen så att instrumenteringen tänds och fordonets gateway vaknar." },
+    { title: "Välj den trådbundna Ethernet-adaptern", body: "Hanterill listar trådbundna adaptrar med länklokal adress överst och filtrerar bort Wi-Fi, VPN och virtuella adaptrar.", code: "169.254.x.x" },
+    { title: "Hitta fordon och aktivera routning", body: "Hanterill skickar en sökning på kabeln och provar automatiskt direkta gatewayadresser när en plattform inte svarar på broadcast.", code: "169.254.19.1 · 169.254.1.1 (TCP 13400)" },
   ]}
 />
 
-1. **Koppla in**: Sätt OBD-II-kontakten under förarplatsens instrumentbräda och RJ45-kontakten på
-   din dator.
-2. **Väck bilen**: Sätt dig i förarsätet eller tryck på bromspedalen så att instrumenteringen
-   tänds.
-3. **Välj Ethernet-adapter**: På skärmen **Anslutning** i Hanterill väljer du din trådbundna
-   Ethernet-adapter. Appen rangordnar automatiskt trådbundna adaptrar med en `169.254.x.x`-adress
-   först och filtrerar bort Wi-Fi, VPN och virtuella adaptrar.
+1. **Koppla in**: Sätt OBD-II-kontakten i uttaget under instrumentpanelen på förarsidan och anslut RJ45-kontakten till datorn.
+2. **Väck fordonet**: Sätt dig i förarsätet eller tryck på bromspedalen så att instrumenteringen tänds.
+3. **Välj Ethernet-adapter**: I vyn **Anslutning** i Hanterill väljer du din trådbundna Ethernet-adapter. Appen lägger automatiskt trådbundna adaptrar med en `169.254.x.x`-adress överst och filtrerar bort Wi-Fi, VPN och virtuella adaptrar.
 4. **Klicka på Hitta fordon**:
-   - Hanterill skickar först ett identifieringsanrop över kabeln och ber varje fordonsproxy att
-     meddela sitt VIN och sin adress.
-   - Om inget svar kommer inom tidsfönstret (vilket är vanligt på nyare SEA-fordon som Volvo EX30,
-     Polestar 4 och Zeekr, som är tysta på broadcast) försöker Hanterill automatiskt ansluta direkt
-     till plattformens standardgatewayadresser (`169.254.19.1` och `169.254.1.1`), så att du slipper
-     mata in IP-adresser för hand.
-5. **Klicka på Anslut**: Hanterill aktiverar routing mot gatewayen, identifierar fordonsplattformen
-   och visar **Ansluten**.
+   - Hanterill skickar först ett identifieringsanrop över kabeln och ber fordonets gateway att meddela sitt VIN och sin adress.
+   - Om inget svar kommer inom tidsgränsen (vilket är vanligt på nyare SEA-fordon som Volvo EX30, Polestar 4 och Zeekr, som inte svarar på broadcast) försöker Hanterill automatiskt ansluta direkt till plattformens standardadresser för gatewayen (`169.254.19.1` och `169.254.1.1`), så att du slipper mata in IP-adresser för hand.
+5. **Klicka på Anslut**: Hanterill aktiverar routning mot gatewayen, identifierar fordonsplattformen och visar **Ansluten**.
 
 ## Förstå anslutningsloggen och statusmarkeringarna
 
-Medan anslutningen byggs visar skärmen **Anslutning** en live-logg i klarspråk, så att du aldrig
-behöver gissa varför en anslutning väntar:
+Medan anslutningen upprättas visar vyn **Anslutning** en löpande logg i klarspråk, så att du inte behöver gissa varför anslutningen väntar:
 
 | Status i appen | Vad det betyder | Vad du kan göra |
 | :--- | :--- | :--- |
 | **Väntar på nätverksadress (DHCP)** | Datorn har just upptäckt kabeln och väntar några sekunder på en eventuell hemrouter innan den väljer sin `169.254.x.x`-adress. | Vänta 5–10 sekunder och klicka på **Hitta fordon** igen. |
-| **Länk nere / ingen bärare** | Ethernet-adaptern ser ingen elektrisk signal från bilen. | Kontrollera att bilen är vaken, att båda kontakter sitter i och att datorns adapter är ansluten. |
-| **Port stängd hos gateway** | Bilen är på nätverket, men dess diagnostiska port sover eller nekade anslutningen. | Väck instrumenteringen (tryck på bromspedalen eller slå på tändningen) och försök igen. |
-| **Oläslig trafik** | Data kom på kabeln som inte är giltig diagnostiktrafik. | Koppla från VPN-klienter eller virtuella nätverksbryggor som kan störa lokal trafik. |
-| **Ansluten (DoIP)** | Routing är aktiv och bilens gateway är redo att svara på diagnostikförfrågningar. | Fortsätt till **Översikt**, **Batterihälsa** eller **Felkoder**. |
+| **Länk nere / ingen bärsignal** | Ethernet-adaptern ser ingen elektrisk signal från fordonet. | Kontrollera att fordonet är vaket, att båda kontakterna sitter i ordentligt och att datorns adapter är ansluten. |
+| **Port stängd hos gateway** | Fordonet finns på nätverket, men dess diagnosport sover eller nekade anslutningen. | Väck instrumenteringen (tryck på bromspedalen eller slå på tändningen) och försök igen. |
+| **Oläslig trafik** | Trafiken på kabeln känns inte igen som giltig diagnostikdata. | Koppla från VPN-klienter eller virtuella nätverksbryggor som kan störa lokal trafik. |
+| **Ansluten (DoIP)** | Routning är aktiv och fordonets gateway är redo att svara på diagnostikförfrågningar. | Fortsätt till **Översikt**, **Batterihälsa** eller **Felkoder**. |
 
-## Automatisk återanslutning om bilen tappar länken
+## Automatisk återanslutning om fordonet tappar länken
 
-Fordons-gateways stänger inaktiva anslutningar om inget meddelande skicks på några sekunder, eller
-om en modul startar om mitt i en felkodsradering. Hanterill hanterar båda fallen automatiskt:
+Fordonsgateways stänger inaktiva anslutningar om inget meddelande skickas under några sekunder, eller om en modul startar om mitt under en felkodsradering. Hanterill hanterar båda fallen automatiskt:
 
-- **Automatisk keep-alive**: Medan du är ansluten skickar Hanterill en lättviktig heartbeat i
-  bakgrunden så att bilens gateway inte somnar medan du läser en vy.
-- **Automatisk återanslutning**: Om en modulomstart eller ett kort spänningsbrott avbryter
-  anslutningen under en skanning väntar Hanterill en stund, öppnar den diagnostiska kanalen igen och
-  fortsätter utan att förlora det insamlade arbetet.
+- **Automatisk keep-alive**: Medan du är ansluten skickar Hanterill en enkel livssignal i bakgrunden så att fordonets gateway inte somnar medan du läser en vy.
+- **Automatisk återanslutning**: Om en modulomstart eller ett kort spänningsfall avbryter anslutningen under en skanning väntar Hanterill en stund, öppnar diagnoskanalen igen och fortsätter utan att förlora det som redan samlats in.
 
-Släppta byggen av Hanterill talar bara med riktiga fordon – det finns inget demoläge, och inget i
-appen låtsas vara en bil.
+Den skarpa versionen av Hanterill kommunicerar bara med riktiga fordon. Det finns inget demoläge i appen, och inga simulerade värden.

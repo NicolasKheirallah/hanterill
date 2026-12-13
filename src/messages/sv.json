@@ -89,7 +89,7 @@
           "screen": "Felkoder (DTC)"
         },
         "repairCleared": {
-          "task": "Rensade min reparation faktiskt felet?",
+          "task": "Försvann felet efter reparationen?",
           "screen": "DTC-historikdiff"
         },
         "dealerUpdate": {
@@ -105,7 +105,7 @@
           "screen": "Livedata, förinställningen Batteri"
         },
         "intermittent": {
-          "task": "Den felar bara ibland under körning",
+          "task": "Felet uppstår bara ibland under körning",
           "screen": "Livedata, spela in och spela upp"
         },
         "modulesFitted": {
@@ -121,7 +121,7 @@
           "screen": "Sessioner & rapporter, exportera PDF"
         },
         "buildLimits": {
-          "task": "Vad kan den här versionen faktiskt göra med fordonet?",
+          "task": "Vad kan den här versionen göra på fordonet?",
           "screen": "Kapaciteter"
         }
       }
@@ -152,11 +152,11 @@
     },
     "inspect": {
       "title": "Kontroll före köp",
-      "desc": "Kontrollera en begagnad Volvo eller Polestar elbil före köp: batterihälsa, 108 cellgrupper, snabbladdningsandel, 12 V vilström och lagrade felkoder."
+      "desc": "Kontrollera en begagnad elbil från Volvo eller Polestar före köp: batterihälsa, 108 cellgrupper, snabbladdningsandel, 12 V vilström och lagrade felkoder."
     },
     "adapters": {
       "title": "ENET-kabel och adapter",
-      "desc": "Välj rätt ENET-kabel, USB-C-nätverksadapter och länk-lokala nätverksinställningar för macOS, Windows och Linux."
+      "desc": "Välj rätt ENET-kabel, USB-C-nätverksadapter och länklokala nätverksinställningar för macOS, Windows och Linux."
     },
     "sandbox": {
       "title": "Interaktiv diagnostikbänk",
@@ -164,7 +164,7 @@
     },
     "dtc": {
       "title": "Felkodsutforskare",
-      "desc": "Sök vanliga felkoder för Volvo och Polestar efter styrenhet, klartext, allvarlighetsgrad och stöd för frysta ramdata."
+      "desc": "Sök bland vanliga felkoder för Volvo och Polestar efter styrenhet, beskrivning, allvarlighetsgrad och stöd för frysta ramdata."
     },
     "compare": {
       "title": "Jämför diagnostikverktyg",
@@ -195,7 +195,7 @@
     "themeDark": "mörkt",
     "simulated": "Simulerad session",
     "sampleData": "Fasta exempelvärden, inte en avläsning från ett fordon",
-    "representative": "Representativt gränssnitt med exempelvärden. Inte en avläsning från ett fordon i realtid.",
+    "representative": "Exempelvy med fasta värden, inte en avläsning i realtid från ett fordon.",
     "privateUse": "Gratis för privat bruk, alltid",
     "rangeTo": "till",
     "mainNav": "Huvudmeny",
@@ -237,7 +237,7 @@
           "screen": "Felkoder (DTC)"
         },
         "repairCleared": {
-          "task": "Rensade min reparation faktiskt felet?",
+          "task": "Försvann felet efter reparationen?",
           "screen": "DTC-historikdiff"
         },
         "dealerUpdate": {
@@ -253,7 +253,7 @@
           "screen": "Livedata, förinställningen Batteri"
         },
         "intermittent": {
-          "task": "Den felar bara ibland under körning",
+          "task": "Felet uppstår bara ibland under körning",
           "screen": "Livedata, spela in och spela upp"
         },
         "modulesFitted": {
@@ -269,7 +269,7 @@
           "screen": "Sessioner & rapporter, exportera PDF"
         },
         "buildLimits": {
-          "task": "Vad kan den här versionen faktiskt göra med fordonet?",
+          "task": "Vad kan den här versionen göra på fordonet?",
           "screen": "Kapaciteter"
         }
       }
@@ -299,7 +299,7 @@
   "hero": {
     "eyebrow": "Oberoende fordonsdiagnostik",
     "title": "Läs av din Volvo eller Polestar själv.",
-    "lead": "Anslut en Volvo eller Polestar som stöds till datorn med en ENET-kabel. Läs batterivärden, felkoder och levande mätvärden; sessionen stannar på din dator.",
+    "lead": "Anslut en Volvo eller Polestar som stöds till datorn med en ENET-kabel. Läs batterivärden, felkoder och mätvärden i realtid; sessionen stannar på din dator.",
     "platforms": "Windows, macOS, Linux",
     "principles": "Gratis för privat bruk, alltid. Bara lokalt, ingen telemetri.",
     "captures": "Skärmbilder från referensfordonet",
@@ -405,12 +405,12 @@
     "dtcHistorical": "Historisk",
     "dtcSnapshot": "Ögonblicksbild finns",
     "dtcPresent": "Fanns vid skanning",
-    "dtcSeenOnce": "Sedd en gång",
-    "dtcRetained": "Raderad, bevarad",
+    "dtcSeenOnce": "Registrerad en gång",
+    "dtcRetained": "Raderad, kvar i historik",
     "routineEpb": "Elektrisk parkeringsbroms",
     "routineEpbAction": "Serviceläge",
     "routine12v": "12 V-batteri",
-    "routine12vAction": "Återställ adaptation",
+    "routine12vAction": "Återställ anpassning",
     "routineClimate": "Klimatanläggning",
     "routineClimateAction": "Spjällkalibrering",
     "routineSunroof": "Taklucka",
@@ -449,7 +449,7 @@
       ],
       [
         "Serviceintervall",
-        "förfaller om 9 400 km",
+        "om 9 400 km",
         "ok"
       ]
     ],
@@ -621,7 +621,7 @@
     "stageIdle": "Väntar",
     "stageDiscovering": "Söker efter fordon",
     "stageDetected": "Fordon hittat",
-    "stageRouting": "Aktiverar diagnosväg",
+    "stageRouting": "Aktiverar routning",
     "stageScanning": "Skannar styrenheter",
     "stageComplete": "Skanning klar",
     "start": "Starta",
@@ -669,7 +669,7 @@
       "batt_t": "Batteritemperatur",
       "inv_t": "Växelriktartemperatur",
       "motor_nm": "Motormoment",
-      "lv_v": "12 V-skena"
+      "lv_v": "12 V-system"
     }
   },
   "platforms": {
@@ -750,35 +750,35 @@
       "epb": "Serviceposition för parkeringsbroms",
       "steering": "Nollpunktskalibrering av styrvinkel",
       "sri": "Återställning av servicemeddelande",
-      "battery12v": "Återställning av 12 V-batteriets adaption",
+      "battery12v": "Återställning av 12 V-batteriets anpassning",
       "tcam": "Konditionering av reservbatteri",
-      "climate": "Kalibrering av klimatspjäll och kylmedelsluftning",
+      "climate": "Kalibrering av klimatspjäll och luftning av kylsystemet",
       "camera": "Kalibrering av kamera och radar",
       "sunroof": "Normalisering av soltak och fönster",
       "grille": "Kalibrering av aktiv grilljalusi",
       "usage": "Gateway-läge för användning, aktivt och återställning",
       "dpf": "Regenerering av dieselpartikelfilter",
       "aftertreatment": "Service av urea-efterbehandling",
-      "transmission": "Service av växellådans adaption",
+      "transmission": "Service av växellådans anpassning",
       "mildhybrid": "Service av 48 V-mildhybrid",
       "generic": "Generiska skrivtjänster"
     },
     "serviceNotes": {
-      "epb": "Drar tillbaka de bakre bromsoken för byte av belägg eller skivor, och klämmer sedan åt och lär om dem.",
-      "steering": "Lär om referensen för rakt fram efter styrarbete. Säkerhetskritiskt: följ tillverkarens procedur.",
-      "sri": "Rensar meddelandet om förestående underhåll och nollställer servicenedräkningen.",
-      "battery12v": "Lär om batterisensorn efter byte av 12 V-batteri.",
+      "epb": "Drar tillbaka de bakre bromsoken för byte av belägg eller skivor, och klämmer sedan åt och kalibrerar om dem.",
+      "steering": "Kalibrerar om referensen för rakt fram efter styrarbete. Säkerhetskritiskt: följ tillverkarens procedur.",
+      "sri": "Rensar meddelandet om kommande service och nollställer servicenedräkningen.",
+      "battery12v": "Kalibrerar om batterisensorn efter byte av 12 V-batteri.",
       "tcam": "Konditionerar reservbatteriet i telematikmodulen.",
-      "climate": "Kör spjällmotorerna genom hela slaget för att lära om ändlägena, och kör luftningspumpen för kylmedel.",
-      "camera": "Lär om inriktningen för framåtkameran, radarn och surroundvyn. Säkerhetskritiskt: följ tillverkarens procedur.",
+      "climate": "Kör spjällmotorerna genom hela slaget för att kalibrera ändlägena, och kör pumpen för luftning av kylsystemet.",
+      "camera": "Kalibrerar om inriktningen för framåtkameran, radarn och surroundvyn. Säkerhetskritiskt: följ tillverkarens procedur.",
       "sunroof": "Återställer klämskyddens rörelsegränser efter ett strömavbrott.",
-      "grille": "Lär om ändlägena för den aktiva grilljalusin.",
+      "grille": "Kalibrerar om ändlägena för den aktiva grilljalusin.",
       "usage": "Ställer in gateway-läget för en diagnostiksession och återställer det sedan. Återställningen är det säkra standardvalet.",
-      "dpf": "Rutinidentifierare finns inte i något återvunnet datalager, så ingen version kan starta en regenerering. Värden för aska, sot och avstånd finns.",
-      "aftertreatment": "Identifierare för värmare, injektor, pump och tank är inte återvunna. Avläsning av ureanivå finns.",
-      "transmission": "Identifierare för adaptionsläge och rensning av adaption är inte återvunna. Avläsning av adaptionsmiltal finns.",
-      "mildhybrid": "Identifierare för reläupplåsning och startspärr är inte återvunna. Avläsning av laddningstillstånd och hälsotillstånd finns.",
-      "generic": "Att skriva värden via identifierare avvisas helt. Det finns inget användningsfall och inget planeras utan en säkerhetsdesign per operation."
+      "dpf": "Rutinidentifierarna är inte kartlagda ännu, så ingen version kan starta en regenerering. Värden för aska, sot och körsträcka finns.",
+      "aftertreatment": "Identifierare för värmare, injektor, pump och tank är inte kartlagda ännu. Avläsning av ureanivå finns.",
+      "transmission": "Identifierare för anpassningsläge och återställning av anpassning är inte kartlagda ännu. Avläsning av körsträcka för anpassning finns.",
+      "mildhybrid": "Identifierare för reläupplåsning och startspärr är inte kartlagda ännu. Avläsning av laddningsnivå och hälsotillstånd finns.",
+      "generic": "Att skriva värden via identifierare avvisas helt. Det finns inget behov av det, och inget planeras utan en särskild säkerhetsutformning för varje åtgärd."
     }
   },
   "protocolStack": {
@@ -805,7 +805,7 @@
       "session": "Styrning av diagnostiksession",
       "read": "Läs data via identifierare",
       "dtc": "Läs DTC-information",
-      "periodic": "Ett periodiskt prov på begäran",
+      "periodic": "Periodisk mätning på begäran",
       "routineResult": "Resultat av en rutin som redan körts"
     },
     "wireLabels": {
@@ -814,12 +814,12 @@
       "identifierRead": "Identifierarläsning",
       "dtcRead": "DTC-läsning",
       "periodicRead": "Periodisk läsning",
-      "routineResultRead": "Rutineresultat"
+      "routineResultRead": "Rutinresultat"
     }
   },
   "privacy": {
     "title": "Dina fordonsdata stannar hos dig.",
-    "lead": "Hanterill läser fordonet och sparar diagnosdata på din dator. Ingen fordonsdata laddas upp eller säljs. VIN maskeras i loggar och exporter där numret inte behövs.",
+    "lead": "Hanterill läser fordonet och sparar diagnosdata på din dator. Inga fordonsdata laddas upp eller säljs. VIN maskeras i loggar och exporter där numret inte behövs.",
     "moreLink": "Så hanterar Hanterill data",
     "directLink": "Direkt anslutning till fordonet.",
     "vehicle": "Fordon",
@@ -845,7 +845,7 @@
     },
     "notWanted": {
       "elm": "Ingen ELM327 eller generisk OBD-dongel",
-      "j2534": "Inget J2534-genomgångsgränssnitt för vanlig DoIP",
+      "j2534": "Inget J2534-gränssnitt för vanlig DoIP",
       "bluetooth": "Ingen egenutvecklad Bluetooth-adapter",
       "driver": "Ingen drivrutinsinstallation för en passiv ENET-kabel"
     }
@@ -909,7 +909,7 @@
       },
       {
         "q": "Vilka fordon stöds egentligen?",
-        "a": "Polestar 2 och CMA-plattformens Volvo-modeller (XC40/EX40, C40/EC40) är de testade plattformarna. CMA-fordon med förbränningsmotor eller hybriddrift har delvis stöd via referensbanan för motorstyrning. SPA stöds delvis: DoIP-anslutning, styrenhetslista och felkodsskanning har testats på en V90 T6, medan hybridbatterivägen behöver testas på fler fordon. SEA1 (EX30, Polestar 4) är katalogiserad och direktanslutning mot gateway är verifierad på Zeekr 001."
+        "a": "Polestar 2 och CMA-plattformens Volvo-modeller (XC40/EX40, C40/EC40) är de testade plattformarna. CMA-fordon med förbränningsmotor eller hybriddrift har delvis stöd via referensstödet för motorstyrning. SPA stöds delvis: DoIP-anslutning, styrenhetslista och felkodsskanning har testats på en V90 T6, medan stödet för hybridbatterier behöver testas på fler fordon. SEA1 (EX30, Polestar 4) är katalogiserad och direktanslutning mot gateway är verifierad på Zeekr 001."
       },
       {
         "q": "Kan Hanterill skada min bil?",
@@ -917,7 +917,7 @@
       },
       {
         "q": "Är detta ett officiellt verktyg från Volvo eller Polestar?",
-        "a": "Nej. Hanterill är ett oberoende projekt. Det är inte anslutet till, underhållet av eller godkänt av Volvo Cars, Polestar eller Geely. Den är gratis för privat, icke-kommersiellt bruk, och källkoden delas med inbjudna bidragsgivare."
+        "a": "Nej. Hanterill är ett oberoende projekt. Det är inte anslutet till, underhållet av eller godkänt av Volvo Cars, Polestar eller Geely. Det är gratis för privat, icke-kommersiellt bruk, och källkoden delas med inbjudna bidragsgivare."
       },
       {
         "q": "Vad kan jag göra med batteridatan?",
@@ -935,7 +935,7 @@
     "compat": [
       {
         "q": "Fungerar Hanterill med vilken Volvo eller Polestar som helst?",
-        "a": "Nej. Hanterill är CMA-först. Polestar 2 och CMA-Volvorna (XC40/EX40, C40/EC40) är de testade plattformarna. SPA stöds delvis: DoIP-anslutning, styrenhetslista och felkodsskanning har testats på en V90 T6, medan hybridbatterivägen är katalogiserad och behöver testas på fler fordon. SEA1 pågår, på Polestar 4 och Zeekr 001. Lynk & Co, övriga Zeekr-modeller och SPA2 utreds."
+        "a": "Nej. Hanterill är byggt för CMA i första hand. Polestar 2 och Volvo-modellerna på CMA (XC40/EX40, C40/EC40) är de testade plattformarna. SPA stöds delvis: DoIP-anslutning, styrenhetslista och felkodsskanning har testats på en V90 T6, medan stödet för hybridbatterier är katalogiserat och behöver testas på fler fordon. SEA1 pågår, på Polestar 4 och Zeekr 001. Lynk & Co, övriga Zeekr-modeller och SPA2 utreds."
       },
       {
         "q": "Vad är skillnaden mellan plattformskompatibilitet och stöd?",
@@ -943,7 +943,7 @@
       },
       {
         "q": "Min bil är märkt Delvis, Testas eller Utreds. Kan jag använda den?",
-        "a": "Du kan kanske ansluta och läsa bilens identitet. Kontrollera stödstatus för varje funktion innan du litar på resultatet; batteri- och felkodstolkning på fordon under testning eller forskning behöver verifieras. Kör inte en servicerutin som inte har verifierats."
+        "a": "Du kan kanske ansluta och läsa bilens identitet. Kontrollera stödstatus för varje funktion innan du litar på resultatet; batteri- och felkodstolkning på fordon under testning eller utredning behöver verifieras. Kör inte en servicerutin som inte har verifierats."
       },
       {
         "q": "Är detta godkänt av Volvo eller Polestar?",
@@ -1038,8 +1038,8 @@
   "body": {
     "download": {
       "changelogLink": "Ändringslogg",
-      "hSource": "Källan",
-      "pSource": "Appens källkod delas med inbjudna bidragsgivare, för privat och icke-kommersiell användning under projektets licens. Paketerade nedladdningar kommer från utgåvesidan. Att bygga från källkod är ingen stödd installationsväg.",
+      "hSource": "Källkod",
+      "pSource": "Appens källkod delas med inbjudna bidragsgivare för privat och icke-kommersiell användning under projektets licens. Färdigpaketerade nedladdningar finns på utgåvesidan. Att bygga själv från källkod stöds inte som installationssätt.",
       "hVerify": "Verifiera en nedladdning",
       "pVerify": "Utgåvor är taggade i arkivet och publicerar kontrollsummor bredvid binärfilerna. Jämför kontrollsumman för din nedladdning med den som listas på utgåvesidan innan du kör den.",
       "hCadence": "Utgåvefrekvens",
@@ -1052,18 +1052,18 @@
       "allReleasesLink": "Alla utgåvor på GitHub"
     },
     "about": {
-      "hIndependence": "Självständighet",
+      "hIndependence": "Oberoende",
       "pIndependence": "Hanterill är ett oberoende projekt. Det är inte knutet till, underhållet av, sponsrat av eller godkänt av Volvo Cars, Polestar eller Geely. Tillverkar- och modellnamn används endast för att beskriva vilka fordon mjukvaran kan kommunicera med. Ingen tillverkarsymbol används som tecken på godkännande.",
       "hLicense": "Licens",
       "pLicense": "Hanterill är gratis för privat bruk och kommer att förbli det. Källkoden delas med inbjudna bidragsgivare under projektets licens; den är inte öppen källkod i OSI-mening. <link>Licenssidan</link> har villkoren.",
-      "hWhy": "Varför det finns",
-      "pWhy": "Diagnostikdata som en modern elbil lagrar om sitt eget batteri och drivlina är detaljerad och användbar, och det mesta är läsbart med standardprotokoll. Hanterill gör den data tillgänglig för ägare utan ett proprietärt gränssnitt eller en återkommande avgift.",
+      "hWhy": "Varför Hanterill finns",
+      "pWhy": "Den diagnostikdata som en modern elbil lagrar om batteri och drivlina är detaljerad och användbar, och det mesta går att läsa av med standardprotokoll. Hanterill gör uppgifterna tillgängliga för ägare utan tillverkarspecifikt gränssnitt eller återkommande avgifter.",
       "hFree": "Gratis för privat bruk",
-      "pFree": "Hanterill kostar ingenting för privat bruk. Det finns ingen betald nivå, ingen prenumeration, inget konto och ingen provperiod, och ingen diagnostikfunktion hålls tillbaka. En verkstad som vill fakturera för arbetet kan fråga om en kommersiell licens; det alternativet finns så att privata ägare aldrig behöver betala för det.",
-      "hHow": "Hur det är byggt",
-      "pHow": "Diagnostikmotorn, DoIP-stacken och avkodarna är skrivna i Rust. Skrivbordsskalet är Tauri v2, så ingen webbläsarmotor paketeras. Gränssnittet är React och TypeScript, typat mot motorn.",
+      "pFree": "Hanterill kostar ingenting för privat bruk. Det finns ingen betald nivå, ingen prenumeration, inget konto och ingen provperiod, och ingen diagnostikfunktion hålls tillbaka. En verkstad som vill fakturera för arbetet kan fråga om en kommersiell licens; det alternativet finns så att privata ägare aldrig behöver betala.",
+      "hHow": "Hur Hanterill är byggt",
+      "pHow": "Diagnostikmotorn, DoIP-stacken och avkodarna är skrivna i Rust. Själva appen är byggd med Tauri v2, så ingen webbläsarmotor behöver paketeras med. Gränssnittet är byggt i React och TypeScript, typat mot motorn.",
       "hContrib": "Bidra",
-      "pContrib": "De mest användbara bidragen är protokollspår, ECU-kartor och korrigeringar av avkodare. Arkivet har detaljerna.",
+      "pContrib": "De mest användbara bidragen är trafikinspelningar, styrenhetskartor och rättelser av avkodare. Kodarkivet har detaljerna.",
       "moreRepo": "Källkod",
       "moreArch": "Arkitektur"
     },
@@ -1081,27 +1081,27 @@
         "Ingen analys eller användningsspårning",
         "Inget molnkonto",
         "Ingen extern backend",
-        "Ingen diagnostikdata skickas någonstans",
-        "Ingen krashrapportering till tredje part"
+        "Inga diagnostikdata skickas någonstans",
+        "Ingen kraschrapportering till tredje part"
       ],
       "hVin": "Hantering av VIN",
-      "pVin": "VIN läses som en del av fordonsidentifieringen. I loggar och exporter maskerar Hanterill det där det inte krävs, så att en delad sessionsfil inte bär ett fullständigt VIN som standard. Per-fordons-cachar nycklas till en hash av VIN.",
+      "pVin": "VIN läses som en del av fordonsidentifieringen. I loggar och exporter maskerar Hanterill det där det inte krävs, så att en delad sessionsfil inte innehåller ett fullständigt VIN som standard. Lokala cacher per fordon kopplas till en hash av chassinumret.",
       "hNetwork": "Nätverkstrafik",
       "pNetwork": "Under en session kommunicerar Hanterill endast med fordonet över den lokala Ethernet-länken. Webbplatsen kan fråga GitHub API efter den senaste utgåvan; applikationen själv kräver ingen internetanslutning för att köras.",
       "hNoSub": "Ingen prenumeration, och inget pris",
       "pNoSub": "Hanterill är gratis för privat bruk. Du behöver inget konto eller abonnemang för att använda datorappen."
     },
     "safety": {
-      "hReadOnly": "Skrivskyddat genom konstruktion",
+      "hReadOnly": "Skrivskyddat i grunden",
       "pReadOnly": "Batterikontroller, felkodsskanningar och livedata ber bilen om information. De ändrar inte bilens konfiguration. Åtgärder som kan ändra bilen ligger i separata flöden och kräver bekräftelse.",
-      "hChanges": "Operationer som förändrar fordonet",
+      "hChanges": "Åtgärder som förändrar fordonet",
       "pChanges": "Att radera felkoder, köra en servicerutin eller starta om en styrenhet kan ändra bilen. Hanterill ber dig bekräfta varje åtgärd och visar om bilen godtog den.",
       "hHv": "Högspänning",
-      "pHv": "Elbilar har farliga högspänningssystem. Att läsa batteridata över en diagnostiklänk spänner inte upp något och gör inte fysisk högspänningsservice säker. HV-service kräver procedurer, utrustning och utbildning från tillverkaren.",
+      "pHv": "Elbilar har farliga högspänningssystem. Att läsa batteridata över en diagnostiklänk gör inte systemet spänningslöst och gör inte fysiskt arbete med högspänning säkert. Högspänningsarbete kräver rutiner, utrustning och utbildning enligt tillverkarens anvisningar.",
       "hNoSubstitute": "Ingen ersättning för tillverkarens verktyg",
       "pNoSubstitute": "Hanterill är ett oberoende projekt. Det ersätter inte det diagnostiksystem tillverkaren tillhandahåller, och det är inte knutet till Volvo Cars, Polestar eller Geely. Använd det för att förstå ditt fordon, inte som ensam grund för ett säkerhetskritiskt reparationsbeslut.",
       "hUnverified": "Overifierade plattformar",
-      "pUnverified": "På plattformar under testning eller research behöver avkodningen testas på fler fordon. Lita inte på batterisiffror eller feltolkning, och fatta inte köp- eller reparationsbeslut utifrån dem."
+      "pUnverified": "På plattformar under testning eller utredning behöver avkodningen testas på fler fordon. Lita inte på batterisiffror eller feltolkning, och fatta inte köp- eller reparationsbeslut utifrån dem."
     },
     "batteryHealth": {
       "hWhere": "Var siffran kommer ifrån",
@@ -1109,14 +1109,14 @@
       "hWhat": "Vad Hanterill läser",
       "reads": [
         "Hälsotillstånd och laddningsnivå",
-        "Packspänning och packström",
-        "Varje cellgruppotential enligt den packtopologi som gäller (108 på CMA: 27 moduler, 4 grupper vardera)",
+        "Paketspänning och paketström",
+        "Varje cellgruppsspänning enligt den batteritopologi som gäller (108 på CMA: 27 moduler, 4 grupper vardera)",
         "Minimum, maximum och delta över cellgrupper",
-        "Pack- och modultemperaturer, visade som ett termiskt rutnät",
+        "Paket- och modultemperaturer, visade som ett termiskt rutnät",
         "Inlärd cellkapacitet jämförd med batteriets referensvärde, där värdet finns",
-        "Korskontroller: rapporterad packspänning mot cellsumman, rapporterad effekt mot beräknad"
+        "Korskontroller: rapporterad paketspänning mot cellsumman, rapporterad effekt mot beräknad"
       ],
-      "hTopologies": "Packtopologier",
+      "hTopologies": "Batteritopologier",
       "pTopologies": "Batterierna är uppbyggda på olika sätt i olika modeller. Hanterill väljer rätt layout så att en förväntad skillnad inte ser ut som ett saknat mätvärde. CMA har mest verifiering på riktiga bilar; de andra layouterna behöver provas på fler fordon.",
       "pEngineering": "Välj <strong>Engineering</strong> för fler detaljer om batteristyrenheten och de enskilda avläsningarna. <docs>Batteriguiden</docs> förklarar hur du tolkar dem.",
       "moreSoh": "Hur hälsotillstånd läses"
@@ -1142,7 +1142,7 @@
       "hReading": "Läsa diagrammet",
       "pReading": "Pausa diagrammet för att granska en punkt. Luckor i inspelningen visas som luckor, utan påhittade mätvärden. Kurvan här är simulerad och kommer inte från en bil.",
       "hExport": "Export",
-      "pExport": "En körande vy kan skrivas till CSV för offlineanalys.",
+      "pExport": "En aktiv vy kan exporteras till CSV för analys offline.",
       "archDocs": "Hur pollingloopen fungerar"
     },
     "serviceFunctions": {
@@ -1159,7 +1159,7 @@
         ],
         [
           "12 V-batteri",
-          "Nollställning av adaptation efter byte",
+          "Återställning av anpassning efter byte",
           "RoutineControl"
         ],
         [
@@ -1179,7 +1179,7 @@
         ],
         [
           "Felkoder",
-          "Rensning för hela fordonet eller per modul, med verify-omläsning",
+          "Rensning för hela fordonet eller per modul, med kontrolläsning efteråt",
           "ClearDiagnosticInformation"
         ]
       ],
@@ -1190,61 +1190,61 @@
       "safetyDocs": "Säkerhetsdokumentation"
     },
     "inspectionReports": {
-      "scoredDomains": "Poängsatta domäner",
+      "scoredDomains": "Bedömda områden",
       "domains": [
         [
           "Övergripande skick",
-          "Ett enda betyg sammansatt av domänerna nedan."
+          "Ett samlat betyg baserat på områdena nedan."
         ],
         [
-          "Packhälsodegradering",
-          "Hälsotillstånd läst från BMS, betygsatt mot dokumenterade band."
+          "Batteriets degradering",
+          "Hälsotillstånd läst från BMS, bedömt mot dokumenterade intervall."
         ],
         [
           "Cellspänningsbalans",
-          "Spridning över cellgrupper enligt den topologi som gäller."
+          "Spridning mellan cellgrupper enligt den topologi som gäller."
         ],
         [
-          "DTC-allvarlighetsgrad",
-          "Fel viktade efter status och klass, inte räknade platt."
+          "Felkodernas allvarlighetsgrad",
+          "Fel viktade efter status och klass, inte bara summerade rakt av."
         ],
         [
           "Mätarställningens konsistens",
-          "Mätarställning korsläst över moduler; oenighet är ett fynd i sig."
+          "Mätarställning jämförd mellan styrenheter; avvikelser redovisas som ett eget fynd."
         ]
       ],
       "hRules": "Regler, inte gissningar",
       "pRules": "Rapporten använder dokumenterade kontroller på avläsningarna i en session. Öppna ett fynd för att se vad det bygger på. Avläsningar som fortfarande är preliminära kan inte ensamma ligga bakom det starkaste utlåtandet.",
       "hMissing": "När indata saknas",
-      "pMissing": "Om bilen inte svarade markeras värdet som saknat. För mycket saknad data gör helhetsresultatet osäkert. Servicepåminnelser och andra observationer kan visas som noteringar utan att ändra betyget.",
-      "hReport": "Rapporten själv",
+      "pMissing": "Om bilen inte svarade markeras värdet som saknat. För mycket saknade data gör helhetsresultatet osäkert. Servicepåminnelser och andra observationer kan visas som noteringar utan att ändra betyget.",
+      "hReport": "Själva rapporten",
       "pReport": "Rapporten samlar identitet, batteri, felkoder och andra tillgängliga fynd i ett dokument som går att skriva ut. Den visar när saknade avläsningar begränsar resultatet. Du kan skapa en ny rapport från en sparad session utan att ansluta bilen igen. GPS utelämnas som standard och tas bara med om du väljer det.",
       "hBuying": "Köpa en begagnad elbil",
       "pBuying": "Vid köp av en begagnad bil samlar rapporten batterivärden, felhistorik och tillgängliga kontroller av mätarställningen. Den hjälper dig att se vad du behöver fråga om eller kontrollera vidare. Den ersätter inte en fysisk besiktning. <link>Läs hur rapporten bedöms</link>.",
-      "ruleDocs": "Regeldesignen är dokumenterad",
+      "ruleDocs": "Så fungerar bedömningsreglerna",
       "sessionsLink": "Sessioner och bevis"
     },
     "systemTelemetry": {
       "pages": [
         [
           "Klimat",
-          "Värmepumpsloop, kompressorstatus, kylmedelstemperaturer per loop med uträknade differenser, kondensor mot förångare."
+          "Värmepumpskrets, kompressorstatus, kylvätsketemperaturer per krets med uträknade differenser, kondensor mot förångare."
         ],
         [
           "Drivenheter",
-          "Fram- och bakenhetens växelriktartelemetri (IHFA, IEM) med jämförelse sida vid sida: temperatur, spänning, kylning, vridmomentfördelning. En sida som inte svarade lämnas tom, aldrig noll."
+          "Växelriktartelemetri för fram- och bakaxel (IHFA, IEM) med jämförelse sida vid sida: temperatur, spänning, kylning och vridmomentfördelning. En sida som inte svarade lämnas tom, aldrig noll."
         ],
         [
           "Laddning",
-          "Uttagets lås, kabelkapacitet, onboard-laddarens status, plus en laddbegränsningsdiagnos som härleder en begränsad laddning från bevis eller tackar nej."
+          "Uttagets lås, kabelkapacitet, ombordladdarens status samt en diagnos av laddbegränsningar som anger orsaken när det finns underlag, eller meddelar när underlag saknas."
         ],
         [
           "Effekt",
-          "Laddarens AC-ingång och DC-DC-omvandlare, med 12 V-rilen spårad mot sin laddstatus."
+          "Laddarens AC-ingång och DC-DC-omvandlare, med 12 V-systemet följt mot sin laddningsnivå."
         ],
         [
           "TCAM",
-          "Nödbatteriets hälsa med en längddiskriminerande layout, rå bytebevisning och en digest; GNSS-fix endast på explicit knapptryckning."
+          "Nödbatteriets hälsa med rådata i byteformat och sammanfattning; GNSS-position hämtas bara vid en aktiv knapptryckning."
         ],
         [
           "Styrning",
@@ -1252,23 +1252,23 @@
         ],
         [
           "Serviceschema",
-          "DIM-intervall med mil- och tidsnedräkningar, och en flagga när en räknare flyttas dit den inte ska."
+          "DIM-intervall med körsträcke- och tidsnedräkningar samt en varning om en räknare ändras på ett oväntat sätt."
         ],
         [
           "Konfiguration",
-          "CEM:s 256-posters utrustningskarta med livesökning, plus fabriksbyggposten: ankare-VIN, utrustningskoder, lack och interiör."
+          "CEM:s utrustningskarta med 256 poster och livesökning, plus fabriksspecifikationen: chassinummer (VIN), utrustningskoder, lack och interiör."
         ],
         [
-          "Viloström",
-          "12 V viloströmhistorik och loggar över modulernas vakna-tillstånd för parasitströmjakt."
+          "Vilström",
+          "Historik för 12 V-vilström och loggar över modulernas vilolägesstatus för felsökning av onormal strömförbrukning."
         ]
       ],
-      "hMeasured": "Mätt, inte tillverkat",
-      "pMeasured": "Varje fält på dessa sidor är en typad observation: värde, tillstånd, källa och avkodningsversion, eller ett registrerat misslyckande. En DID som vägrar med en negativ svarskod ger en vägran, inte en nolla. Ett parkerat fordon med en drivande rotorsignal klassas som stillastående i visningslagret utan att röra råvärdet.",
+      "hMeasured": "Uppmätt, inte påhittat",
+      "pMeasured": "Varje fält på dessa sidor är en typad observation: värde, tillstånd, källa och avkodningsversion, eller ett registrerat misslyckande. En DID som svarar med en negativ svarskod visas som avvisad, inte som noll. Ett parkerat fordon med en lätt drivande rotorsignal visas som stillastående utan att råvärdet ändras.",
       "hChecks": "Konsistenskontroller",
       "pChecks": "Tio kontroller jämför värden som hör ihop, bland annat paketspänning mot summan av cellspänningarna, rapporterad effekt mot beräknad effekt och kompressorns läge mot köldmedietrycket. De använder aktuella avläsningar från batteri, drivlina och klimat. Saknas ett värde visas otillräckligt underlag; en avvikelse ger en varning att undersöka, inte en feldiagnos.",
       "hBoundaries": "Gränser",
-      "pBoundaries": "Avkodning av kabelklassning förblir experimentell. Utrustningsindex som katalogen inte namnger förblir numeriska. Okända layouter bevaras som utforskande bevis i stället för att göras till ett uttalande om ditt fordon.",
+      "pBoundaries": "Avkodning av kabelklassning är fortfarande preliminär. Utrustningsindex som katalogen inte namnger förblir numeriska. Okända layouter bevaras som utforskande underlag i stället för att användas som ett omdöme om fordonet.",
       "thermalDocs": "Termisk och celldokumentation"
     },
     "sessionsEvidence": {
@@ -1279,7 +1279,7 @@
         ],
         [
           "Cellhistorik-diff",
-          "Två cellistor matchade efter fysiskt index. En cell som bara finns på ena sidan lämnar ett gap, aldrig en nolla."
+          "Två cellistor matchade efter fysiskt index. En cell som bara finns på ena sidan lämnas tom, aldrig noll."
         ],
         [
           "Firmware-diff",
@@ -1287,7 +1287,7 @@
         ],
         [
           "Ompoängsättning av rapport",
-          "En lagrad session ombedömd under aktuell regelversion."
+          "En lagrad session bedömd på nytt med aktuell regelversion."
         ]
       ],
       "hArchive": "Arkivet",
@@ -1299,7 +1299,7 @@
       "hExports": "Exporter",
       "pExports": "Du kan spara en session eller rapport som fil för egna anteckningar. Innan du delar den, kontrollera om chassinumret är dolt och om du valt att ta med platsuppgifter.",
       "cliLink": "Så fungerar sessioner och bevis",
-      "pUsesArchive": "Inspektionsrapporten använder samma arkiv: <link>poängsatta skickbetyg</link> som kan räknas om från lagrat bevis när som helst."
+      "pUsesArchive": "Inspektionsrapporten använder samma arkiv: <link>poängsatta skickbedömningar</link> som kan räknas om från lagrat underlag när som helst."
     }
   },
   "footer": {
@@ -1353,15 +1353,15 @@
     "releaseOnGitHub": "Utgåvenoteringar på GitHub",
     "unavailable": "Utgåvorna kunde inte hämtas från GitHub. Utgåvesidan har den aktuella listan.",
     "viewAll": "Alla utgåvor på GitHub",
-    "noReleasesYet": "Inga GitHub-utgåvor har publicerats än. Installationsfiler fästs vid utgåvorna när de publiceras.",
-    "changelogFile": "CHANGELOG.md i appens repository",
+    "noReleasesYet": "Inga GitHub-utgåvor har publicerats än. Installationsfiler läggs till i utgåvorna när de publiceras.",
+    "changelogFile": "CHANGELOG.md i appens kodarkiv",
     "showNotes": "Anteckningar",
     "showFullNotes": "Visa hela utgåvans anteckningar",
     "fetchedAt": "Hämtat från GitHub Releases vid byggtillfället. Senaste är {version}.",
     "howReleasesWork": "Så görs en utgåva",
     "installers": "Installationsfiler · {count} filer · {size}",
     "notesEnglish": "Utgåvenoteringarna är skrivna på engelska.",
-    "rssFeed": "Utgåvsflöde (RSS)"
+    "rssFeed": "Utgåveflöde (RSS)"
   },
   "tasks": {
     "columnTask": "Om du vill",
@@ -1557,7 +1557,7 @@
     "liveLinks": {
       "network": {
         "title": "Nätverksutforskaren",
-        "body": "Granska CMA-topologin med 49 moduler, gateways och pinnar interaktivt."
+        "body": "Granska CMA-topologin med 49 moduler, gateways och stift interaktivt."
       },
       "battery": {
         "title": "Batterihälsa",
@@ -1569,7 +1569,7 @@
       },
       "inspect": {
         "title": "Inspektionssimulatorn",
-        "body": "Gå igenom en poängsatt begagnatkontroll med levande underlag."
+        "body": "Gå igenom en poängsatt begagnatkontroll med interaktivt underlag."
       },
       "sandbox": {
         "title": "Diagnostikbänken",
@@ -1601,7 +1601,7 @@
     "packTemp": "Pakettemp",
     "packVoltage60s": "Paketspänning, 60 s",
     "potentialsCaption": "108 cellgruppspotentialer, avvikelse från medel",
-    "potentialsAria": "Miniatyr av de 108 cellgruppspotentialerna, skuggade efter avvikelse från paketets medelvärde. Full detalj finns i batteriavsnittet.",
+    "potentialsAria": "Miniatyr av de 108 cellgruppspotentialerna, färgkodade efter avvikelse från paketets medelvärde. Full detalj finns i batteriavsnittet.",
     "moduleGroupTitle": "Modul {module}, grupp {group}: {value} mV",
     "registered": "registrerade",
     "diagnosticCapable": "diagnostikkapabla",
@@ -1723,17 +1723,17 @@
       "P0A80-00": "Tröskelvärde för kapacitetsgenomströmning uppnått på modulsträng 3. Registrerat en gång, inte aktivt just nu.",
       "P1AF0-71": "Rensat efter en balanseringssession. Sparat i den historiska loggen.",
       "B1B25-13": "Fanns vid skanningstillfället. Bekräftat under två på varandra följande körcykler.",
-      "U3003-16": "Sedd en gång. Ännu inte mognat till ett bekräftat fel.",
+      "U3003-16": "Registrerat en gång. Ännu inte bekräftat som ett permanent fel.",
       "P1A2E-71": "Registrerat en gång på modulsträng 3, inte aktivt just nu. En ögonblicksbild av paketspänning, ström och temperatur togs när det uppstod."
     },
     "stateActive": "Aktiv",
     "stateActiveNote": "Fanns vid skanning",
     "statePending": "Väntande",
-    "statePendingNote": "Sedd en gång, inte bekräftad",
+    "statePendingNote": "Registrerad en gång, inte bekräftad",
     "stateStored": "Lagrad",
     "stateStoredNote": "Bekräftad och registrerad",
     "stateHistorical": "Historisk",
-    "stateHistoricalNote": "Raderad, bevarad"
+    "stateHistoricalNote": "Raderad, kvar i historik"
   },
   "pages": {
     "featuresEyebrow": "Funktioner",
@@ -1746,14 +1746,14 @@
     "vehicleDiagnosticsTitle": "Se vilka styrenheter som svarar.",
     "vehicleDiagnosticsLead": "Hanterill upptäcker fordonets styrenheter via DoIP, identifierar vilka som talar UDS och läser fel-, identifierings- och dataidentifierarinnehåll från var och en.",
     "liveDataEyebrow": "Funktioner / Realtidsdata",
-    "liveDataTitle": "Ingenjörstelemetri i en pollningsslinga.",
-    "liveDataLead": "Hanterill pollar och prenumererar på dataidentifierare och ritar dem som instrumentprogramvara: fasta axlar, tunna linjer, ingen dekoration.",
+    "liveDataTitle": "Teknisk telemetri i realtid.",
+    "liveDataLead": "Hanterill läser av dataidentifierare löpande och ritar upp dem som i ett mätinstrument: fasta axlar, tunna linjer, utan onödig dekoration.",
     "serviceFunctionsEyebrow": "Funktioner / Servicefunktioner",
     "serviceFunctionsTitle": "Åtgärderna som ändrar fordonet hålls åtskilda.",
     "serviceFunctionsLead": "När bilen och den installerade appen stöder det kan Hanterill utföra vissa serviceåtgärder. Varje åtgärd kräver en egen bekräftelse. En skyddad rutin kan fortfarande nekas av bilen.",
     "inspectionReportsEyebrow": "Funktioner / Inspektionsrapporter",
     "inspectionReportsTitle": "Granska underlaget före köp.",
-    "inspectionReportsLead": "Hanterill förvandlar samma avläsningar till en betygsatt besiktningsrapport, där varje omdöme kan spåras till en dokumenterad regel.",
+    "inspectionReportsLead": "Hanterill sammanställer avläsningarna till en poängsatt inspektionsrapport, där varje omdöme kan spåras till en dokumenterad regel.",
     "sessionsEvidenceEyebrow": "Funktioner / Sessioner och underlag",
     "sessionsEvidenceTitle": "Jämför det här besöket med det förra.",
     "sessionsEvidenceLead": "Sessioner arkiveras lokalt och jämförs i appen: felkoder, cellpotentialer, firmware, före och efter.",
@@ -1771,7 +1771,7 @@
     "changelogLead": "Varje taggat bygge med sina noteringar, senaste först, hämtat från GitHub Releases. Versioner följer SemVer; den fullständiga ändringshistoriken förs per version.",
     "troubleshootingEyebrow": "Felsökning",
     "troubleshootingTitle": "Fordonet dyker inte upp.",
-    "troubleshootingLead": "Arbeta dig nedåt i listan: vad du ska kontrollera, i den ordning som hittar orsaken snabbast, och vad transporten gör själv när länken tappas.",
+    "troubleshootingLead": "Arbeta dig nedåt i listan: vad du ska kontrollera, i den ordning som hittar orsaken snabbast, och vad appen gör automatiskt om anslutningen bryts.",
     "safetyEyebrow": "Säkerhet",
     "safetyTitle": "Vad som är säkert, och vad som inte är det.",
     "safetyLead": "Diagnostikmjukvara kan läsa väldigt mycket och ändra några saker. Hanterill är byggd så att du alltid vet vilket som är vilket.",
@@ -1784,7 +1784,7 @@
     "screenshotsTitle": "Appen på en riktig bil.",
     "screenshotsLead": "Hanterill på en Volvo och Polestar som stöds: översikt, batteri, felkoder, realtidsdata, subsystemssidor och den poängsatta inspektionsrapporten.",
     "projectsEyebrow": "Andra projekt",
-    "projectsTitle": "Fler verktyg från samma bänk.",
+    "projectsTitle": "Fler verktyg från samma skapare.",
     "projectsLead": "Samma utvecklare gör också dessa fristående verktyg. Varje projekt har ett eget kodarkiv och en egen licens.",
     "projectsViewRepo": "Visa på GitHub",
     "projectsPlatform": "Plattform",
@@ -1800,7 +1800,7 @@
   "projects": {
     "hisingen": {
       "tagline": "Polestar- och Volvo-telemetri i macOS-menyraden.",
-      "description": "Batteriladdning, räckvidd, laddeffekt, låslägen, klimatförkonditionering och diagnostikhistorik, nativt i menyraden. Byggt med AppKit och SwiftUI, utan Electron, utan telemetrimellanled och utan molndatabas mellan dig och ditt fordon.",
+      "description": "Batteriladdning, räckvidd, laddeffekt, låslägen, klimatförkonditionering och diagnostikhistorik, direkt i menyraden. Byggt med AppKit och SwiftUI, utan Electron, utan mellanhänder och utan molndatabas mellan dig och ditt fordon.",
       "highlights": [
         "Batteri, räckvidd och laddning i en överblick",
         "Fjärrstyrning av klimat, lås och laddning",
@@ -1810,12 +1810,12 @@
     },
     "polestar-mcp": {
       "tagline": "Din Polestars svar över Model Context Protocol.",
-      "description": "En skrivskyddad MCP-server för Polestar Data Portals M2M-API. Tjugosex verktyg svarar i klarspråk: laddning, räckvidd, lås, körmätare, servicenedräkning, en ladduppskattning och de billigaste timmarna att ladda, var och en med sin dataålder. Fungerar i Claude Desktop, ZCode, Cursor eller din egen verktygslåda, och en offline-demo kör hela servern mot sanerade inspelade fixturer utan inloggningsuppgifter.",
+      "description": "En skrivskyddad MCP-server för Polestar Data Portals M2M-API. Tjugosex verktyg svarar i klartext om laddning, räckvidd, lås, mätarställning, serviceintervall, laddtidsuppskattning och de billigaste laddtimmarna, alltid med uppgift om hur färsk datan är. Fungerar i Claude Desktop, ZCode, Cursor eller dina egna verktyg, och ett offlineläge kör hela servern mot anonymiserade exempeldata utan inloggningsuppgifter.",
       "highlights": [
         "26 skrivskyddade verktyg över 15 API-domäner, alla med readOnlyHint",
-        "Bedömning i ett anrop, ladduppskattning och planerare för billigaste timmarna",
-        "Resurser, prenumerationer och tre färdiga prompts",
-        "Körs offline mot sanerade fixturer; MIT-licensierad"
+        "Statusöversikt i ett anrop, laddtidsuppskattning och planering för billigaste laddtimmarna",
+        "Resurser, prenumerationer och tre färdiga prompter",
+        "Körs offline mot anonymiserade exempeldata; MIT-licensierad"
       ]
     }
   },
@@ -1840,7 +1840,7 @@
     "searchButton": "Sök enheter, stift, busskenor…",
     "searchAria": "Sök enheter, busskenor och stift",
     "searchPlaceholder": "Sök enheter, busskenor eller stift…",
-    "searchEmpty": "Ingen matchande enhet, busskena eller stift.",
+    "searchEmpty": "Inga träffar bland enheter, busskenor eller stift.",
     "busRailsHeading": "Busskenor",
     "pinoutsHeading": "Stiftlistor",
     "tracePath": "Spåra väg",
@@ -1977,7 +1977,7 @@
     },
     "steps": {
       "arrival": {
-        "title": "Bilen kommer in med ett klagomål",
+        "title": "Bilen kommer in med ett symtom",
         "body": "Ägaren berättar att den beräknade räckvidden har sjunkit mer än vädret kan förklara. Bilen har också snabbladdat långsammare än vanligt vid två tillfällen. Ingen varning visas i instrumentpanelen."
       },
       "scan": {
@@ -1989,15 +1989,15 @@
         "body": "Skanningen går igenom CMA-katalogen och sparar vilka styrenheter som svarar. Tre svarande enheter har felkoder. Hanterill visar status för varje kod, så att ett aktivt fel kan skiljas från en tidigare händelse."
       },
       "freeze": {
-        "title": "Läs villkoren bakom dem",
+        "title": "Läs förhållandena när felet uppstod",
         "body": "BECM sparade batterispänning, ström, laddningsnivå och temperatur när felkoden registrerades. I exemplet var batteriet belastat vid 62 % laddning när styrenheten markerade obalansen; de uppgifterna fastställer inte orsaken ensamma."
       },
       "battery": {
-        "title": "Läs paketet självt",
+        "title": "Läs av själva batteripaketet",
         "body": "Exemplet visar 94,72 % batterihälsa och 8 mV spridning mellan 108 cellgrupper, med störst avvikelse i modul 14. Instrumentpanelens enda procenttal visar inte den fördelningen."
       },
       "verdict": {
-        "title": "Poängsätt den",
+        "title": "Bedöm resultatet",
         "body": "Exempelrapporten markerar batterifyndet för granskning och hänvisar till regeln bakom resultatet. Ingen felkod är aktiv, men en modul ligger vid gränsen för rapportens intervall. Den sparade ögonblicksbilden visar när koden registrerades, inte hur värdet har ändrats över tid."
       },
       "after": {
@@ -2035,12 +2035,12 @@
     },
     "oneCableTitle": "En kabel, ett fordon",
     "oneCableBody": "Kabeln går från din dator till fordonets diagnosuttag, aldrig till din hemmarouter och aldrig till en switch som också når ditt nätverk. Brygga inte fordonets nätverk till ditt vanliga nätverk.",
-    "dropsTitle": "När länken tappas",
-    "dropsLead": "Länkåterställning är inbyggd i transporten, så ett kort avbrott kostar dig inte sessionen.",
+    "dropsTitle": "När anslutningen bryts",
+    "dropsLead": "Återanslutning är inbyggd i kommunikationslagret, så ett kort avbrott gör inte att du förlorar sessionen.",
     "recovery": {
       "route": {
-        "label": "Återaktivering av rutt",
-        "detail": "Om TCP-anslutningen tappas återaktiverar Hanterill rutten på den överlevande länken och fortsätter samma session."
+        "label": "Återaktivering av routning",
+        "detail": "Om TCP-anslutningen bryts återaktiverar Hanterill routningen på den befintliga länken och fortsätter samma session."
       },
       "stale": {
         "label": "Inaktuella svar avvisas",
@@ -2056,7 +2056,7 @@
       }
     },
     "wirelessTitle": "Trådlöst",
-    "wirelessBody": "Vissa fordon exponerar diagnostik över sin egen Wi-Fi-accesspunkt. Där det är tillgängligt och stött fungerar upptäckt och routning på samma sätt över det trådlösa gränssnittet. Den trådade vägen är den testade.",
+    "wirelessBody": "Vissa fordon exponerar diagnostik över sin egen Wi-Fi-accesspunkt. Där det finns stöd för det fungerar upptäckt och routning på samma sätt över det trådlösa gränssnittet. Den trådbundna anslutningen är den testade.",
     "figureCaption": "Adaptrar som fungerar, och de som inte gör det",
     "stillStuck": "Hittar du fortfarande inte fordonet? Läs anslutningsguiden för fler kontroller och nätverksutforskaren för att se vilka moduler som bör svara.",
     "connectionGuide": "Anslutningsreferens",
@@ -2077,7 +2077,7 @@
       "Varje adapter som presenterar sig som en seriell port i stället för ett nätverksgränssnitt.",
       "En router eller switch mellan datorn och fordonet."
     ],
-    "why": "Testet är om adaptern ger operativsystemet ett riktigt nätverksgränssnitt. Om den dyker upp som en seriell port, eller avslutar länken själv, kan Hanterill inte nå fordonet genom den."
+    "why": "Det avgörande är om adaptern ger operativsystemet ett riktigt nätverksgränssnitt. Om den dyker upp som en seriell port, eller själv avslutar anslutningen, kan Hanterill inte nå fordonet genom den."
   },
   "home": {
     "moreTitle": "Följ ett värde vidare.",
@@ -2126,7 +2126,7 @@
     "carSample": "{model} · exempel",
     "cellGroups": "cellgrupper mätta på referenspaketet",
     "rigAria": "En dator till vänster och fordonets OBD-II-uttag till höger, förbundna med en lös ENET-kabel. Dra kontakten till uttaget för att starta en exempelsession.",
-    "rigHint": "Dra kontakten till uttaget. Kasta den, den har tyngd.",
+    "rigHint": "Dra kontakten till uttaget. Kasta den gärna, den har tyngd.",
     "rigHintBusy": "Dra ut kontakten när som helst för att se en tappad länk.",
     "rigHintAuto": "Exemplet körs av sig självt. Dra ut kontakten för att stoppa det.",
     "plugIn": "Anslut kabeln",
@@ -2159,7 +2159,7 @@
   },
   "batteryPage": {
     "crumbFeatures": "Funktioner",
-    "crumbLabel": "Brödsmulor",
+    "crumbLabel": "Länkstig",
     "sampleNote": "Exempeldata från webbplatsens referensfordon, en Polestar 2. Inte en avläsning från ett fordon.",
     "sohLabel": "Hälsotillstånd",
     "car": "{model} · {year} · {odometer}",
@@ -2289,23 +2289,23 @@
     "shouldMatch": "ska stämma",
     "checks": [
       {
-        "a": "Paketspänning, som rapporterad",
+        "a": "Rapporterad paketspänning",
         "b": "Summan av de 108 cellgrupperna",
-        "p": "Om de glider isär är en av avläsningarna fel, eller så läses inte en grupp."
+        "p": "Om de skiljer sig åt är en av avläsningarna fel, eller så läses inte alla cellgrupper av."
       },
       {
-        "a": "Effekt, som rapporterad",
+        "a": "Rapporterad effekt",
         "b": "Spänning × ström",
         "p": "Fångar ett skal- eller teckenfel innan det påverkar en bedömning."
       }
     ],
-    "layoutsTitle": "Ett paket är inte alla paket.",
+    "layoutsTitle": "Alla batteripaket ser inte likadana ut.",
     "layoutsLead": "Batterilayouterna skiljer sig mellan modeller. Hanterill väljer rätt layout, så att en förväntad lucka inte tas för en saknad cellgrupp. CMA är mest kontrollerat på riktiga fordon; de andra behöver provas på fler fordon, och arbetet med SEA1 pågår.",
     "cellGroups": "cellgrupper",
     "layouts": [
       {
         "who": "Polestar 2, XC40, C40",
-        "how": "Under golvet, 27 moduler med 4"
+        "how": "Under golvet, 27 moduler × 4 grupper"
       },
       {
         "who": "Polestar 2 standard range",
@@ -2313,7 +2313,7 @@
       },
       {
         "who": "XC60, S60, V60, S90, V90, XC90 · Lynk & Co",
-        "how": "Hybridpaket i mittunneln, eller 102 med utökad räckvidd"
+        "how": "Hybridbatteri i mittunneln, eller 102 grupper med utökad räckvidd"
       },
       {
         "who": "EX30",
@@ -2335,7 +2335,7 @@
     },
     "shotsTitle": "I appen.",
     "shotsLead": "Samma avläsningar som Hanterill visar dem. Välj Engineering i appen för fler detaljer om styrenheten och varje avläsning.",
-    "docsLink": "Så läses hälsotillståndet, i dokumentationen",
+    "docsLink": "Läs om hur hälsotillståndet avläses i dokumentationen",
     "title": "Procentsatsen, och siffrorna bakom den.",
     "lede": "Hanterill läser de högspänningsbatteridata som fordonet rapporterar: hälsotillstånd och laddning, paketspänning, varje cellgrupp, spridningen mellan dem och temperaturerna.",
     "shotsOpen": "{title}, öppna i full storlek"
@@ -2344,7 +2344,7 @@
     "next": "Nästa funktion",
     "all": "Alla funktioner",
     "docs": "Dokumentation",
-    "crumbLabel": "Brödsmulor",
+    "crumbLabel": "Länkstig",
     "crumbFeatures": "Funktioner",
     "first": "Tillbaka till första funktionen",
     "openShot": "{title}, öppna i full storlek",
@@ -2353,8 +2353,8 @@
   },
   "landing": {
     "hero": {
-      "title": "Läs din Volvo eller Polestar direkt.",
-      "lede": "Anslut ett fordon som stöds till din dator med en ENET-kabel och läs sedan dess batteri, felkoder och mätvärden i realtid. Sessionen stannar på din dator.",
+      "title": "Läs av din Volvo eller Polestar direkt.",
+      "lede": "Anslut ett fordon som stöds till din dator med en ENET-kabel och läs av batteri, felkoder och mätvärden i realtid. Sessionen stannar på din dator.",
       "download": "Ladda ner Hanterill",
       "check": "Kontrollera ditt fordon",
       "meta": [
@@ -2427,14 +2427,14 @@
       "notWorks": "Fungerar inte",
       "notWorksList": [
         "ELM327 och andra OBD-II-donglar. De talar seriellt, inte DoIP.",
-        "J2534-gränssnitt för genomkoppling.",
+        "J2534-gränssnitt.",
         "Adaptrar som dyker upp som en seriell port.",
         "En router eller switch mellan datorn och fordonet."
       ]
     },
     "battery": {
       "title": "Varje cellgrupp i paketet, uppmätt.",
-      "lede": "27 moduler med fyra cellgrupper vardera. Rör dig över kartan för att känna på paketet, tryck för att skicka en avläsning genom det, eller stega mellan cellerna med piltangenterna.",
+      "lede": "27 moduler med fyra cellgrupper vardera. För pekaren över kartan för att utforska paketet, klicka för att skicka en avläsning genom det, eller stega mellan cellerna med piltangenterna.",
       "viewLabel": "Kartvy",
       "volt": "Spänning",
       "dev": "Avvikelse",
@@ -2459,7 +2459,7 @@
       "more": "Allt Hanterill läser från batteriet →"
     },
     "screens": {
-      "title": "Appen, när den läser ett riktigt fordon.",
+      "title": "Appen på ett riktigt fordon.",
       "lede": "Dra, svep eller bläddra i sidled mellan skärmarna, eller använd piltangenterna. Välj en för att se den i full storlek och klicka sedan för att läsa detaljerna.",
       "aria": "Skärmar i appen",
       "slide": "{n} av {total}: {title}",
@@ -2468,7 +2468,7 @@
       "prev": "Föregående skärm",
       "next": "Nästa skärm",
       "count": "{n} av {total}",
-      "captured": "Tagna från Hanterill v0.3.2 (Spec Grammar) i demoläge med inspelad exempeldata.",
+      "captured": "Tagna från Hanterill v0.3.2 (Spec Grammar) i demoläge med inspelade exempeldata.",
       "lbAria": "Skärm i full storlek",
       "lbHint": "Klicka för att zooma. Piltangenterna visar andra skärmar. Esc eller dra nedåt för att stänga.",
       "close": "Stäng",
@@ -2476,35 +2476,35 @@
       "lbHintZoomed": "Dra för att se dig omkring. Klicka för att zooma ut."
     },
     "vehicles": {
-      "title": "CMA testat. SPA delvis. SEA1 pågår.",
+      "title": "CMA testad. SPA delvis. SEA1 pågår.",
       "lede": "Att nå ett fordon är inte samma sak som att stödja det. Varje status säger vad som har kontrollerats på ett riktigt fordon.",
       "filterLabel": "Filtrera fordon",
       "filters": {
         "all": "Alla",
         "tested": "Testade",
         "progress": "Pågår",
-        "exploring": "Utforskas"
+        "exploring": "Utreds"
       },
       "rows": [
         {
           "g": "tested",
           "p": "CMA",
           "m": "Polestar 2, XC40 och EX40, C40 och EC40",
-          "d": "Batteri, fel, modulidentifiering och realtidsdata används regelbundet.",
+          "d": "Batteri, felkoder, modulidentifiering och realtidsdata testas regelbundet.",
           "s": "ok"
         },
         {
           "g": "tested",
           "p": "CMA",
           "m": "XC40 med förbränningsmotor och hybrid",
-          "d": "Läses via motorns referensspår. Vissa funktioner täcks inte än.",
+          "d": "Läses via referensstödet för förbränningsmotorer. Vissa funktioner täcks inte än.",
           "s": "part"
         },
         {
           "g": "tested",
           "p": "SPA",
           "m": "XC90, XC60, S90, V90, V60",
-          "d": "Anslutning, modulregister och felsökning kontrollerade på en V90 T6. Hybridbatteriets avläsningar behöver fler fordon.",
+          "d": "Anslutning, modulregister och felkodsskanning kontrollerade på en V90 T6. Avläsning av hybridbatteriet behöver testas på fler fordon.",
           "s": "part"
         },
         {
@@ -2526,7 +2526,7 @@
         "ok": "Stöds",
         "part": "Delvis",
         "prog": "Pågår",
-        "none": "Forskning"
+        "none": "Utreds"
       },
       "note": "Kompatibilitet är inte ett påstående om stöd från tillverkaren.",
       "noteLink": "Kontrollera ditt fordon, funktion för funktion"
@@ -2623,7 +2623,7 @@
         },
         {
           "q": "Kan jag använda appen utan ett fordon?",
-          "a": "Nej. Den skarpa versionen pratar bara med riktiga fordon. Exemplen på den här webbplatsen använder fast exempeldata."
+          "a": "Nej. Den skarpa versionen pratar bara med riktiga fordon. Exemplen på den här webbplatsen använder fasta exempeldata."
         }
       ]
     },
@@ -2696,9 +2696,9 @@
   },
   "inspectPage": {
     "title": "Kontroll före köp",
-    "lede": "Kontrollera en begagnad Volvo eller Polestar elbil på tio minuter med en dator och en ENET-kabel. Jämför en frisk exempelrapport med en som bör undersökas.",
+    "lede": "Kontrollera en begagnad elbil från Volvo eller Polestar på tio minuter med en dator och en ENET-kabel. Jämför en frisk exempelrapport med en som bör undersökas.",
     "tagline": [
-      "Exempeldata, inte en live-avläsning",
+      "Exempeldata, inte en realtidsavläsning",
       "Skrivskyddad session",
       "Inget konto eller molnuppladdning"
     ],
@@ -2712,14 +2712,14 @@
     "verdictPass": "Godkänd · inom normal spridning",
     "verdictWarn": "Undersök · förhöjd cellspridning och vilström",
     "sohLabel": "Batterihälsa (BECM)",
-    "spreadLabel": "Cellgrupp-spridning",
+    "spreadLabel": "Cellgruppsspridning",
     "dcLabel": "Andel DC-snabbladdning",
     "sleepLabel": "12 V vilström",
     "faultsLabel": "Lagrade felkoder",
     "faultsZero": "0 aktiva · 0 lagrade",
     "faultsSome": "0 aktiva · 2 lagrade (BECM, TCAM)",
     "capacityLabel": "Uppskattad användbar kapacitet",
-    "sampleFoot": "Exempeldata · 2023 Polestar 2 Long Range Dual Motor · Inte en live-avläsning från fordon",
+    "sampleFoot": "Exempeldata · 2023 Polestar 2 Long Range Dual Motor · Inte en realtidsavläsning från fordon",
     "checksTitle": "Det här bör du kontrollera före köp",
     "checksLead": "Sex mätvärden som skiljer ett friskt batteri och elsystem från en dyr överraskning.",
     "checks": [
@@ -2729,7 +2729,7 @@
         "d": "Jämför rapporterad SoH i procent med uppskattad användbar kapacitet i kWh för att upptäcka avvikande värden."
       },
       {
-        "n": "Cellgrupp-spridning i vila",
+        "n": "Cellgruppsspridning i vila",
         "m": "108 grupper",
         "d": "Ett friskt paket ligger normalt inom 10 till 25 mV i vila. En svag modulgrupp syns direkt på cellkartan."
       },
@@ -2741,7 +2741,7 @@
       {
         "n": "12 V batterinivå och vilström",
         "m": "BMS",
-        "d": "Bekräfta att fordonet går ner i viloläge under 25 mA istället för att väckas av en styrenhet som fastnat."
+        "d": "Bekräfta att fordonet går ner i viloläge under 25 mA i stället för att väckas av en styrenhet som fastnat."
       },
       {
         "n": "Aktuella och historiska felkoder",
@@ -2765,7 +2765,7 @@
     "tagline": [
       "Standard ENET-kabel",
       "Inga Bluetooth- eller Wi-Fi-adaptrar",
-      "Länk-lokal 169.254.x.x"
+      "Länklokal 169.254.x.x"
     ],
     "osLabel": "Operativsystem",
     "portLabel": "Datorns port",
@@ -2780,7 +2780,7 @@
     "adapterUsbc": "USB-C till Gigabit Ethernet-adapter (ASIX- eller Realtek-krets)",
     "adapterRj45": "Behövs inte (anslut RJ45 direkt i datorn)",
     "ipKey": "IPv4-adressering",
-    "ipVal": "Automatisk länk-lokal (169.254.x.x / 255.255.0.0) · ingen statisk IP krävs",
+    "ipVal": "Automatisk länklokal (169.254.x.x / 255.255.0.0) · ingen statisk IP krävs",
     "gatewayKey": "Målgateway",
     "gatewayCma": "CMA-gateway (CEM · DoIP UDP 13400 upptäckt, TCP 13400 diagnostik)",
     "gatewaySpa": "SPA-gateway (CEM · DoIP UDP 13400 upptäckt, delvis stöd)",
@@ -2788,7 +2788,7 @@
     "osNoteTitle": "Anteckning för operativsystem",
     "osNotes": {
       "macos": "Tillåt åtkomst till lokalt nätverk för Hanterill när macOS frågar vid första start. Låt USB-C Ethernet-gränssnittet stå på DHCP så tilldelar macOS automatiskt en 169.254.x.x-adress efter några sekunder.",
-      "windows": "Tillåt Hanterill i Windows Defender-brandväggen för UDP/TCP-port 13400. Pausa eventuell VPN-klient så att länk-lokal upptäckt stannar på Ethernet-adaptern.",
+      "windows": "Tillåt Hanterill i Windows Defender-brandväggen för UDP/TCP-port 13400. Pausa eventuell VPN-klient så att länklokal upptäckt stannar på Ethernet-adaptern.",
       "linux": "Ställ in Ethernet-anslutningen på Link-Local Only i NetworkManager (ipv4.method link-local) så når upptäcktspaket fordonets gateway direkt utan att vänta på DHCP."
     },
     "notSupportedTitle": "Fungerar inte",
@@ -2801,7 +2801,7 @@
     "title": "Diagnostikbänk",
     "lede": "Utforska hur Hanterill läser fordonsidentitet, felkoder, batterihälsa och mätvärden i realtid innan du laddar ner datorappen.",
     "tagline": [
-      "Exempeldata, inte en live-avläsning",
+      "Exempeldata, inte en realtidsavläsning",
       "Interaktiv förhandsvisning",
       "Inget fordon eller kabel krävs"
     ],
@@ -2810,7 +2810,7 @@
     "views": {
       "overview": "Översikt",
       "faults": "Felkodsskanning",
-      "live": "Live-data",
+      "live": "Livedata",
       "safety": "Skrivningar"
     },
     "framesShow": "Visa UDS-ramar",
@@ -2821,7 +2821,7 @@
     "statusLabel": "Sessionsstatus",
     "statusReady": "Ansluten · exempelsession",
     "faultsEmpty": "0 aktiva felkoder i detta exempel.",
-    "sampleFoot": "Exempeldata · Simulerad DoIP/UDS-session · Inte en live-avläsning från fordon",
+    "sampleFoot": "Exempeldata · Simulerad DoIP/UDS-session · Inte en realtidsavläsning från fordon",
     "ctaDownload": "Ladda ner datorappen",
     "ctaNetwork": "Öppna CMA-nätverksutforskaren"
   },
@@ -2886,7 +2886,7 @@
         "Integritet och nätverk",
         "100% lokalt, inga molnanrop",
         "Ofta appkonto och telemetri",
-        "Online-konto krävs"
+        "Onlinekonto krävs"
       ],
       [
         "Operativsystem",
@@ -2902,7 +2902,7 @@
       ],
       [
         "Skrivgränser",
-        "Skrivskyddad standard, håll in för bekräftelse",
+        "Skrivskyddat som standard, håll in för bekräftelse",
         "Varierar per app",
         "Full programmering och flashning"
       ],
@@ -2917,7 +2917,7 @@
     "notes": [
       {
         "h": "Välj Hanterill för kontroll och ägande",
-        "p": "Perfekt för att kontrollera batterihälsa, 108-cellsbalans, 12 V vilström, felkoder och live-data lokalt utan abonnemang."
+        "p": "Perfekt för att kontrollera batterihälsa, 108-cellsbalans, 12 V vilström, felkoder och livedata lokalt utan abonnemang."
       },
       {
         "h": "Välj auktoriserad verkstad för mjukvaruuppdateringar",
@@ -2971,7 +2971,7 @@
       "idle": "Vilar",
       "discovering": "Söker fordonet",
       "detected": "Fordonet hittat",
-      "routing": "Aktiverar diagnosvägen",
+      "routing": "Aktiverar routning",
       "scanning": "Skannar styrenheter",
       "complete": "Skanningen klar"
     },
@@ -3005,7 +3005,7 @@
     "paused": "Pausad",
     "howTitle": "Så går en skanning till",
     "steps": {
-      "discovering": "Ett utrop på kabeln ber gatewayen att anmäla sig.",
+      "discovering": "En utsändning över kabeln ber gatewayen att ge sig till känna.",
       "detected": "Gatewayen svarar med bilens identitet och adress.",
       "routing": "En diagnosanslutning öppnas genom gatewayen.",
       "scanning": "Varje enhet i registret tillfrågas om den finns och om sina fel.",
@@ -3041,7 +3041,7 @@
     "unit": "Enhet",
     "snapHint": "En ögonblicksbild hör till den här koden och den här enheten. Alla enheter sparar inte en, och de registrerar inte samma värden.",
     "faultDetails": {
-      "B1C15-13": "Sedd en gång under den här körcykeln. Ännu inte bekräftat som fel.",
+      "B1C15-13": "Registrerad en gång under den här körcykeln. Ännu inte bekräftat som fel.",
       "U110B-87": "Raderad tidigare och sparad i historikloggen."
     },
     "cmpTitle": "Före reparationen, och efter.",
@@ -3099,7 +3099,7 @@
       "testing": "Inte än för något du förlitar dig på. Koden finns i appen, men den behöver testas på fler bilar.",
       "wip": "Inte än. Hanterill ansluter till den här bilen och byggs ut på den nu. Avläsningarna är ofullständiga och ändras mellan versioner.",
       "research": "Nej. Hanterill utreder fortfarande hur bilens nätverk fungerar.",
-      "planned": "Inte än. Den finns på färdplanen, men inget är byggt."
+      "planned": "Inte än. Den finns på färdplanen, men ingen implementation finns ännu."
     },
     "notListedYet": "Inte listad än",
     "functions": "Funktioner på den här bilen",
@@ -3137,11 +3137,11 @@
     "noCarYet": "Ingen bil än",
     "carsOnPage": "Bilar på sidan",
     "serviceTitle": "Servicelägen och procedurer.",
-    "serviceLead": "Vad appen kan styra på en bil, per servicefamilj. Avläsning används på varje bil som stöds. Rutiner ändrar bilen, så varje rutin frågar först, och du kör dem på egen risk.",
+    "serviceLead": "Vad appen kan styra på en bil, per servicefamilj. Avläsning är testad på varje bil som stöds. Rutiner ändrar bilen, så varje rutin frågar först, och du kör dem på egen risk.",
     "serviceGroups": {
       "beta": "Tillgänglig, varje körning frågar först",
-      "unrecovered": "Bara avläsningar. Rutinen är inte återskapad",
-      "refused": "Avböjd med avsikt"
+      "unrecovered": "Bara avläsningar. Rutinen är inte kartlagd",
+      "refused": "Medvetet blockerad"
     },
     "serviceWarnTag": "Innan du kör en rutin",
     "labelsTitle": "Vad etiketterna betyder.",
@@ -3156,7 +3156,7 @@
       "Bidrag välkomnas"
     ],
     "countLabel": "Bidragsgivare på GitHub",
-    "maintainer": "Underhållare",
+    "maintainer": "Projektansvarig",
     "contributor": "Bidragsgivare",
     "commits": "{n} commits",
     "profile": "GitHub-profil",

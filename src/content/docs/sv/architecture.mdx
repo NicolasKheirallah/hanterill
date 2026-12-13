@@ -1,7 +1,7 @@
 import { ProtocolFlow } from "@/components/docs/mdx/ProtocolFlow";
 import { EcuTopology } from "@/components/architecture/EcuTopologyBlock";
 
-När Hanterill läser av bilen går meddelandena genom kabeln till bilens gateway och vidare till rätt styrenhet. Tre kommunikationssätt ingår: Ethernet-anslutningen, diagnosfrågorna och bilens interna nätverk. Här förklaras vad varje del gör. Anslutningen behöver ingen molntjänst.
+När Hanterill läser av fordonet går meddelandena genom kabeln till fordonets gateway och vidare till rätt styrenhet. Tre kommunikationssätt samverkar: Ethernet-anslutningen, diagnosfrågorna och fordonets interna nätverk. Här förklaras vad varje del gör. Anslutningen kräver ingen molntjänst.
 
 ## Hur de tre protokollen hänger ihop
 
@@ -10,8 +10,8 @@ stor byggnad:
 
 <SpecList rows={[
   ["DoIP (Diagnostics over IP)", "Själva kuvertet och postutdelningen. Det bär meddelanden över Ethernet-kabeln till fordonets centrala gateway, som skickar dem vidare till rätt styrenhet."],
-  ["UDS (Unified Diagnostic Services)", "Språket som står skrivet på brevet inuti kuvertet. Det definierar standardfrågor ('Vilken mjukvaruversion kör du?', 'Finns några lagrade felkoder?') och underhållskommandon."],
-  ["CAN (Controller Area Network)", "Det interna ledningsnätet inne i fordonet som kopplar samman styrenheterna med gatewayen och bär kontinuerliga realtidssignaler mellan moduler."],
+  ["UDS (Unified Diagnostic Services)", "Språket som står skrivet på brevet i kuvertet. Det definierar standardfrågor ('Vilken mjukvaruversion kör du?', 'Finns några lagrade felkoder?') och underhållskommandon."],
+  ["CAN (Controller Area Network)", "Det interna ledningsnätet i fordonet som kopplar samman styrenheterna med gatewayen och bär kontinuerliga realtidssignaler mellan moduler."],
 ]} />
 
 Du kan se den fysiska dragningen mellan alla styrenheter och bussar i den interaktiva
@@ -31,7 +31,7 @@ När du sätter i en ENET-kabel och klickar på **Anslut** sker fem steg på min
 
 1. **Hitta fordonet (Identifieringsanrop)**: Hanterill skickar ett lokalt identifieringsanrop över kabeln och lyssnar efter att fordonets gateway presenterar sitt chassinummer (VIN) och sin nätverksadress.
 2. **Öppna kanalen**: Hanterill upprättar en direkt anslutning till fordonets gateway.
-3. **Aktivera diagnostisk anslutning**: Hanterill ber gatewayen om tillstånd att skicka diagnostikmeddelanden vidare in i fordonets interna bussar. Innan gatewayen har godkänt detta svarar ingen styrenhet.
+3. **Routningsaktivering**: Hanterill ber gatewayen om tillstånd att skicka diagnostikmeddelanden vidare in i fordonets interna bussar. Innan gatewayen har godkänt detta svarar ingen styrenhet.
 4. **Adressera målstyrenheten**: Varje styrenhet i fordonet har en egen logisk adress (som ett anknytningsnummer i en telefonväxel). Hanterill skriver målstyrenhetens adress på DoIP-kuvertet och lämnar det till gatewayen.
 5. **Ta emot svaret**: Gatewayen skickar frågan vidare till rätt styrenhet (även om den sitter på en intern CAN- eller FlexRay-buss), tar emot svaret, lägger det i ett DoIP-kuvert och skickar tillbaka det till din dator.
 
@@ -50,17 +50,17 @@ Eftersom en fordonsgateway vid snabb trafik ibland kan skicka styrenhetens svar 
 mottagningskvittot håller Hanterill reda på varje pågående fråga så att svar aldrig blandas ihop
 eller tappas bort.
 
-## 2. UDS: Hur frågor, sessioner och håll-vaket-pulser fungerar
+## 2. UDS: Hur frågor, sessioner och närvaropulser fungerar
 
-Inuti varje DoIP-kuvert ligger ett **UDS-meddelande (ISO 14229)**. UDS är det gemensamma språk som
+I varje DoIP-kuvert ligger ett **UDS-meddelande (ISO 14229)**. UDS är det gemensamma språk som
 moderna styrenheter förstår, och nästan allt Hanterill gör bygger på sex tydliga typer av
 meddelanden:
 
 <SpecList rows={[
   ["Öppna diagnostiksession", "Växlar en styrenhet mellan dess vanliga grundsession och dess utökade diagnostiksession så att alla givare och statusposter kan läsas."],
-  ["Håll-vaket-puls (Tester Present)", "En tyst periodisk puls som berättar för vakna styrenheter att en skanning pågår så att de inte somnar mitt under en mätning."],
+  ["Närvaropuls (Tester Present)", "En tyst periodisk puls som berättar för vakna styrenheter att en skanning pågår så att de inte somnar mitt under en mätning."],
   ["Läs mätvärde (datapunkt)", "Frågar en styrenhet efter ett specifikt numrerat mätvärde eller en identitetspost, exempelvis batterispänning, celltemperatur, mätarställning eller mjukvaruversion."],
-  ["Läs felkoder", "Ber en styrenhet att lista alla lagrade, väntande eller permanenta felkoder (DTC) tillsammans med deras ögonblicksbilder."],
+  ["Läs felkoder", "Ber en styrenhet att lista alla lagrade, väntande eller permanenta felkoder (DTC) tillsammans med tillhörande frysta ramdata."],
   ["Rensa felkoder", "Ber en styrenhet att radera sina lagrade felkoder efter en reparation (alltid bakom en bekräftelsedialog)."],
   ["Kör underhållsrutin", "Startar eller kontrollerar en inbyggd verkstadsrutin i en styrenhet, exempelvis serviceläge för parkeringsbroms eller sensorkalibrering (alltid bakom en bekräftelsedialog)."],
 ]} />
@@ -86,17 +86,17 @@ När ett fordon står parkerat med avslagen tändning går många sekundära sty
 klimat-, sätes- och dörrmoduler på lugnare internbussar) ned i viloläge för att spara på
 12-voltsbatteriet.
 
-Medan du är ansluten skickar Hanterill en lätt håll-vaket-puls över gatewayen med jämna
+Medan du är ansluten skickar Hanterill en lätt närvaropuls över gatewayen med jämna
 mellanrum, så att vakna moduler inte somnar mitt i en avläsning. Moduler som sover på sina
-underbussar väcks inte av appen; de svarar först när bilen väcks ordentligt, till exempel av
-bromspedalen eller tändningen. Minns likaså vad som händer när du är klar: så snart skanningen
-avslutas eller du kopplar från slutar Hanterill skicka håll-vaket-pulser, så att fordonets datorer
+underbussar väcks inte av appen; de svarar först när fordonet väcks ordentligt, till exempel av
+bromspedalen eller tändningen. Lika viktigt är vad som händer när du är klar: så snart skanningen
+avslutas eller du kopplar från slutar Hanterill skicka närvaropulser, så att fordonets datorer
 kan återgå till djupvila normalt utan att dränera 12 V-batteriet.
 
 ## 3. CAN: Fordonets interna bussar och kontinuerliga realtidssignaler
 
 Medan Ethernet (DoIP) förbinder din dator med fordonets gateway är **CAN (Controller Area Network)**
-det interna nätverk som kopplar samman styrenheterna med varandra inne i fordonet. På exempelvis
+det interna nätverk som kopplar samman styrenheterna med varandra i fordonet. På exempelvis
 CMA-plattformen finns elva separata CAN-segment (de flesta i 500 kbps) som binder ihop drivlina,
 bromsar, styrning, kaross och klimat.
 
@@ -105,7 +105,7 @@ CAN används på två skilda sätt vid diagnostik:
 ### Diagnostikfrågor över CAN (ISO-TP)
 
 När fordonets CAN-stift nås via ett CAN-gränssnitt, som vissa verktyg gör, färdas samma UDS-frågor
-över CAN i stället för över Ethernet. Eftersom en vanlig CAN-ram bara rymmer 8 bytes åt gången
+över CAN i stället för över Ethernet. Eftersom en vanlig CAN-ram bara rymmer 8 byte åt gången
 delar transportstandarden **ISO-TP (ISO 15765)** automatiskt upp längre meddelanden (som ett
 17-ställigt chassinummer eller en lista med felkoder) i små numrerade paket och sätter ihop dem
 igen hos mottagaren.

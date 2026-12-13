@@ -56,13 +56,13 @@ export function DidReference({
             key={id}
             className="grid grid-cols-[minmax(7rem,max-content)_1fr_auto] items-center gap-4 py-2.5"
           >
-            <dt className="font-mono text-[13.5px] font-medium text-text-primary">{id}</dt>
-            <dd className="text-[13.5px] text-text-secondary">{name}</dd>
+            <dt className="plate text-[13.5px] font-medium text-text-primary">{id}</dt>
+            <dd className="text-[13.5px] text-text-muted">{name}</dd>
             <button
               type="button"
               onClick={() => copyId(id)}
               aria-label={`${t("didCopy")} ${id}`}
-              className="no-print inline-flex h-7 items-center gap-1 border border-line px-2 font-mono text-[11px] text-text-muted transition-colors hover:border-text-primary hover:text-text-primary"
+              className="no-print inline-flex h-7 items-center gap-1 border border-line px-2 plate text-[12px] text-text-muted transition-colors hover:border-text-primary hover:text-text-primary"
             >
               {copiedId === id ? (
                 <Check className="h-3 w-3 text-status-ok" strokeWidth={2} aria-hidden />

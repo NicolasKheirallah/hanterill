@@ -1,0 +1,11 @@
+/* The adapter list: shared by the docs, download and troubleshooting pages,
+   so it styles itself from the global tokens rather than a page scope. */
+.adl { color: var(--ink); }
+.adl-l { font-size: 13.5px; color: var(--muted); margin-top: 24px; }
+.adl-l:first-child { margin-top: 0; }
+.adl ul { list-style: none; margin-top: 8px; border-top: 1px solid var(--hair); }
+.adl li { position: relative; padding: 10px 0 10px 22px; border-bottom: 1px solid var(--hair); line-height: 1.5; }
+.adl li::before { content: ""; position: absolute; left: 0; top: 19px; width: 12px; height: 2px; }
+.adl li.ok::before { background: var(--status-ok); }
+.adl li.no::before { background: var(--status-error); }
+.adl-why { margin-top: 18px; font-size: 15px; line-height: 1.55; color: var(--muted); }

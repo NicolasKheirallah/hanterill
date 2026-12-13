@@ -38,17 +38,12 @@ export async function Code({ code, lang = "text", className, filename }: Props) 
   });
 
   return (
-    <div className={cn("min-w-0 overflow-hidden border border-line bg-surface", className)}>
-      <div className="flex items-center justify-between gap-2 border-b border-line px-3 py-1.5">
-        <span className="font-mono text-[11px] text-text-muted">
-          {filename ?? LANG_LABEL[safeLang] ?? safeLang}
-        </span>
-        <CopyButton text={trimmed} className="border-0 bg-transparent px-1" />
+    <div className={cn("code-hx", className)}>
+      <div className="code-hx-head">
+        <span>{filename ?? LANG_LABEL[safeLang] ?? safeLang}</span>
+        <CopyButton text={trimmed} />
       </div>
-      <div
-        className="shiki-block overflow-x-auto p-4 text-[13px] leading-relaxed [&_pre]:bg-transparent! [&_pre]:font-mono"
-        dangerouslySetInnerHTML={{ __html: html }}
-      />
+      <div className="shiki-block code-hx-body" dangerouslySetInnerHTML={{ __html: html }} />
     </div>
   );
 }

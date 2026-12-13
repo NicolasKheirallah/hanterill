@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import "./adapter-list.css";
 
 /**
  * The adapters that actually work, and the ones that do not.
@@ -17,38 +18,20 @@ export async function AdapterList() {
   const avoid = t.raw("avoid") as string[];
 
   return (
-    <div>
-      <p className=" text-[length:var(--text-micro)] text-text-muted">
-        {t("worksLabel")}
-      </p>
-      <ul className="mt-3 space-y-2">
+    <div className="adl">
+      <p className="adl-l">{t("worksLabel")}</p>
+      <ul>
         {works.map((w) => (
-          <li
-            key={w}
-            className="flex items-start gap-2.5 text-[length:var(--text-body)] leading-relaxed text-text-secondary"
-          >
-            <span aria-hidden className="mt-[0.55em] h-px w-3 shrink-0 bg-status-ok" />
-            {w}
-          </li>
+          <li key={w} className="ok">{w}</li>
         ))}
       </ul>
-
-      <p className="mt-6 text-[length:var(--text-micro)] text-text-muted">
-        {t("avoidLabel")}
-      </p>
-      <ul className="mt-3 space-y-2">
+      <p className="adl-l">{t("avoidLabel")}</p>
+      <ul>
         {avoid.map((a) => (
-          <li
-            key={a}
-            className="flex items-start gap-2.5 text-[length:var(--text-body)] leading-relaxed text-text-secondary"
-          >
-            <span aria-hidden className="mt-[0.55em] h-px w-3 shrink-0 bg-status-error" />
-            {a}
-          </li>
+          <li key={a} className="no">{a}</li>
         ))}
       </ul>
-
-      <p className="mt-5 text-[length:var(--text-ui)] leading-relaxed text-text-muted">{t("why")}</p>
+      <p className="adl-why">{t("why")}</p>
     </div>
   );
 }

@@ -14,22 +14,20 @@ export async function GlossaryList() {
   const t = await getTranslations("docs");
   const entries = glossaryEntries(locale);
   return (
-    <div className="my-6 space-y-8">
+    <div className="mx-gloss">
       {glossaryGroups.map((group) => {
         const rows = entries.filter((e) => e.group === group);
         return (
           <section key={group}>
-            <h3 className=" text-[11px] text-text-muted">
-              {t(`glossaryGroups.${glossaryGroupKeys[group]}`)}
-            </h3>
-            <dl className="mt-3 divide-y divide-line border-y border-line">
+            <h3>{t(`glossaryGroups.${glossaryGroupKeys[group]}`)}</h3>
+            <dl className="mx-spec">
               {rows.map((e) => (
-                <div key={e.term} className="grid gap-1 py-3 sm:grid-cols-[minmax(7rem,max-content)_1fr] sm:gap-6">
-                  <dt className="text-[14px] text-text-primary">
-                    <span className="font-mono">{e.term}</span>
-                    <span className="mt-0.5 block text-[12px] text-text-muted">{e.full}</span>
+                <div key={e.term}>
+                  <dt>
+                    {e.term}
+                    <span>{e.full}</span>
                   </dt>
-                  <dd className="text-[14px] leading-relaxed text-text-secondary">{e.meaning}</dd>
+                  <dd>{e.meaning}</dd>
                 </div>
               ))}
             </dl>

@@ -6,7 +6,7 @@ Everything Hanterill records is stored locally in your user profile folder:
 
 - **Saved sessions, fault scans, and live captures**: Stored in your local session archive together with any notes you write.
 - **Exported files**: JSON, CSV, HTML/print reports, and ZIP bundles saved wherever you choose.
-- **Application settings**: Your chosen theme, language, scan save location and connection preferences.
+- **Application settings**: Your chosen theme, language, scan save location, and connection preferences.
 - **Activity log**: A local log of diagnostic operations run during your session, with VINs automatically masked.
 - **Per-vehicle discovery cache**: Stored under a one-way hash of the VIN so directory listings on your computer never expose your car's identity.
 
@@ -14,7 +14,7 @@ Everything Hanterill records is stored locally in your user profile folder:
 
 - No usage analytics or background tracking
 - No account login or licence check
-- No diagnostic sessions, vehicle data or fault codes uploaded
+- No diagnostic sessions, vehicle data, or fault codes uploaded
 - No third-party crash reports
 
 You can run a diagnostic session without internet access. If you enable **Settings -> Updates**, the app can ask GitHub's public release feed once a day whether a newer tagged version exists. It shows a notice if one is available and does not download an installer. The request contains no vehicle readings or VIN.
@@ -33,7 +33,7 @@ control of when that VIN is shown:
 
 Location tagging is disabled by default. If you opt in under **Settings -> Privacy & Storage**, you
 can attach approximate coordinates to a session so you remember which workshop or charger a capture
-was taken at.
+came from.
 
 - **Inspection Reports** leave GPS out by default. You can include it when you explicitly enable that option for a report.
 - In exports where location is enabled, coordinates may be rounded. Check the location section before sharing a file.
@@ -53,7 +53,8 @@ deleting sessions from Hanterill removes them permanently unless you exported a 
 
 ## Website versus desktop app
 
-While the Hanterill desktop application never connects to the internet, this documentation website
+While the Hanterill desktop application never sends diagnostic data over the internet (only
+checking GitHub's public release feed if you opt in to update notices), this documentation website
 reads GitHub's public release page so the [Download](/download) and [Changelog](/changelog) pages
 can show the current version and installer links.
 

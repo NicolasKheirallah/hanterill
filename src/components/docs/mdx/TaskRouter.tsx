@@ -25,7 +25,7 @@ export async function TaskRouter() {
         <tbody>
           {taskRoutes.map((r) => (
             <tr key={r.key} className="border-b border-line last:border-0">
-              <td className="px-3 py-2 text-text-secondary">{t(`rows.${r.key}.task`)}</td>
+              <td className="px-3 py-2 text-text-muted">{t(`rows.${r.key}.task`)}</td>
               <td className="px-3 py-2">
                 <Link
                   href={r.href}

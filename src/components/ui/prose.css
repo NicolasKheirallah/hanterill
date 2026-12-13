@@ -1,0 +1,105 @@
+/* The long-form text column. Instrument Sans throughout; mono only for
+   identifiers in code. Square markers, hairline rules, no fills. */
+.prose-hx { min-width: 0; max-width: var(--measure); font-size: 16.5px; line-height: 1.66; letter-spacing: -0.011em; color: var(--ink); }
+.prose-hx > :first-child { margin-top: 0; }
+.prose-hx h2 { margin: 56px 0 16px; padding-top: 32px; border-top: 1px solid var(--hair); font-size: 28px; line-height: 1.15; letter-spacing: var(--track-display); font-weight: 400; scroll-margin-top: 96px; }
+.prose-hx h2:first-child { margin-top: 0; border-top: 0; padding-top: 0; }
+.prose-hx h3 { margin: 36px 0 10px; font-size: 21px; line-height: 1.2; letter-spacing: var(--track-display); font-weight: 400; scroll-margin-top: 96px; }
+.prose-hx h4 { margin: 28px 0 8px; font-size: 16.5px; font-weight: 500; }
+.prose-hx p, .prose-hx ul, .prose-hx ol { margin: 16px 0; }
+.prose-hx p { color: var(--muted); }
+.prose-hx p strong, .prose-hx li strong { color: var(--ink); }
+.prose-hx ul { list-style: none; padding-left: 20px; }
+.prose-hx ul > li { position: relative; margin: 6px 0; color: var(--muted); }
+.prose-hx ul > li::before { content: ""; position: absolute; left: -18px; top: .72em; width: 5px; height: 5px; background: var(--hair-strong); }
+.prose-hx ol { list-style: decimal; padding-left: 22px; }
+.prose-hx ol > li { margin: 8px 0; color: var(--muted); padding-left: 4px; }
+.prose-hx ol > li::marker { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.prose-hx a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--hair-strong); text-decoration-thickness: 1px; text-underline-offset: 3px; transition: text-decoration-color 110ms; }
+.prose-hx a:hover { text-decoration-color: var(--ink); }
+.prose-hx strong { font-weight: 500; }
+.prose-hx code { font-family: var(--font-mono); font-size: .86em; letter-spacing: 0; color: var(--ink); border-bottom: 1px solid var(--hair-strong); padding: 0 1px; }
+.prose-hx pre { margin: 20px 0; overflow-x: auto; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--hair); padding: 16px 0; font-size: 14px; line-height: 1.55; }
+.prose-hx pre code { border: 0; padding: 0; font-size: inherit; }
+.prose-hx table { margin: 20px 0; width: 100%; border-collapse: collapse; font-size: 14.5px; display: block; overflow-x: auto; }
+.prose-hx th { border-bottom: 1px solid var(--ink); padding: 10px 16px 10px 0; text-align: left; font-weight: 500; }
+.prose-hx td { border-bottom: 1px solid var(--hair); padding: 10px 16px 10px 0; vertical-align: top; color: var(--muted); }
+.prose-hx blockquote { margin: 20px 0; border-left: 2px solid var(--ink); padding: 4px 0 4px 16px; }
+.prose-hx blockquote p { color: var(--ink); }
+.prose-hx hr { margin: 40px 0; border: 0; border-top: 1px solid var(--hair); }
+/* interactive MDX widgets carry their own lists */
+.prose-hx .hx-clean-list > li::before { content: none; }
+
+/* ---------- shared MDX parts ---------- */
+/* Callouts and safety notices: a 2px edge in the status colour, no fill. */
+.mx-note { margin: 24px 0; display: flex; gap: 14px; padding: 4px 0 4px 16px; border-left: 2px solid var(--hair-strong); font-size: 15px; line-height: 1.6; }
+.mx-note .ico { flex: none; width: 16px; height: 16px; margin-top: 3px; color: var(--muted); }
+.mx-note .k { margin: 0 !important; font-size: 13.5px; font-weight: 500; color: var(--ink) !important; }
+.mx-note .b { margin-top: 4px; color: var(--muted); }
+.mx-note .b p { margin: 6px 0; }
+.mx-note .b > :first-child { margin-top: 0; }
+.mx-note .b > :last-child { margin-bottom: 0; }
+.mx-note.caution, .mx-note.warning { border-left-color: var(--status-warning); }
+.mx-note.caution .ico, .mx-note.warning .ico { color: var(--status-warning); }
+.mx-note.error { border-left-color: var(--status-error); }
+.mx-note.error .ico { color: var(--status-error); }
+.mx-note.ok { border-left-color: var(--status-ok); }
+.mx-note.ok .ico { color: var(--status-ok); }
+.mx-note.warning:not([role]) { border-left-color: var(--status-error); }
+.mx-note.warning:not([role]) .ico { color: var(--status-error); }
+
+/* Key/value lists */
+.mx-spec { margin: 24px 0; border-top: 1px solid var(--hair); }
+.mx-spec > div { display: grid; grid-template-columns: minmax(9rem, 210px) 1fr; gap: 24px; padding: 10px 0; border-bottom: 1px solid var(--hair); }
+.mx-spec dt { font-size: 14.5px; font-weight: 500; color: var(--ink); overflow-wrap: anywhere; }
+.mx-spec dt span { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; color: var(--muted); }
+.mx-spec dd { font-size: 14.5px; line-height: 1.55; color: var(--muted); }
+@media (max-width: 640px) { .mx-spec > div { grid-template-columns: 1fr; gap: 4px; } }
+.mx-gloss { margin: 24px 0; display: grid; gap: 32px; }
+.mx-gloss h3 { margin: 0 !important; font-size: 13.5px !important; font-weight: 500 !important; color: var(--muted); letter-spacing: 0 !important; }
+.mx-gloss .mx-spec { margin-top: 12px; }
+
+/* Numbered steps with a rail that fills as you read */
+.mx-steps { position: relative; list-style: none !important; padding: 0 !important; margin: 28px 0 !important; display: grid; gap: 24px; }
+.mx-steps-rail { position: absolute; left: 15px; top: 24px; bottom: 16px; width: 2px; background: var(--hair); pointer-events: none; }
+.mx-steps-rail i { display: block; height: 100%; background: var(--ink); transform-origin: top; transition: transform 150ms linear; }
+.mx-steps > li { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; padding-top: 20px !important; border-top: 1px solid var(--hair); margin: 0 !important; }
+.mx-steps > li::before { content: none !important; }
+.mx-steps > li:first-of-type { border-top-color: var(--ink); }
+.mx-steps .n { position: relative; z-index: 1; align-self: start; background: var(--canvas); padding: 2px 0; font-size: 24px; line-height: 1; letter-spacing: var(--track-display); font-variant-numeric: tabular-nums; color: var(--muted); transition: color 240ms; }
+.mx-steps > li.on .n { color: var(--ink); }
+.mx-steps .t { margin: 0 !important; font-size: 16px; font-weight: 500; color: var(--ink) !important; }
+.mx-steps .d { margin: 6px 0 0 !important; font-size: 15px; line-height: 1.6; }
+.mx-steps .c { display: inline-block; margin-top: 10px; font-size: 13.5px; }
+
+/* Code blocks: a ruled top, a thin header with the language and a copy button. */
+.code-hx { min-width: 0; margin: 20px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--hair); }
+.code-hx-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--hair); }
+.code-hx-head > span { font-size: 13px; color: var(--muted); }
+.code-hx-body { overflow-x: auto; padding: 14px 0; font-size: 13.5px; line-height: 1.6; }
+.code-hx-body pre { background: transparent !important; font-family: var(--font-mono); margin: 0 !important; padding: 0 !important; border: 0 !important; }
+
+/* Checklist */
+.mx-check { margin: 24px 0; }
+.mx-check-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 10px; }
+.mx-check-head .t { margin: 0 !important; font-size: 14px; font-weight: 500; color: var(--ink) !important; }
+.mx-check-head .s { display: flex; align-items: center; gap: 12px; font-size: 13.5px; font-variant-numeric: tabular-nums; color: var(--muted); }
+.mx-check-head .s .ok { color: var(--status-ok); }
+.mx-check-head button { min-height: 32px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.mx-check-head button:hover { color: var(--ink); }
+.mx-check ul { list-style: none !important; padding: 0 !important; margin: 0 !important; border-top: 1px solid var(--ink); }
+.mx-check li { margin: 0 !important; border-bottom: 1px solid var(--hair); }
+.mx-check li::before { content: none !important; }
+.mx-check label { display: grid; grid-template-columns: 28px minmax(0, 1fr); align-items: start; gap: 12px; padding: 14px 0; cursor: pointer; }
+.mx-check .box { margin-top: 2px; display: grid; place-items: center; width: 22px; height: 22px; border: 1px solid var(--hair-strong); color: var(--canvas); transition: background-color 110ms, border-color 110ms; }
+.mx-check li.on .box { background: var(--ink); border-color: var(--ink); }
+.mx-check label:focus-within .box { outline: 2px solid var(--ink); outline-offset: 2px; }
+.mx-check .box svg { width: 14px; height: 14px; fill: none; stroke: currentColor; }
+.mx-check .box path { transition: stroke-dashoffset 240ms cubic-bezier(.2,.7,.2,1); }
+.mx-check .it { display: block; font-size: 15.5px; font-weight: 500; color: var(--ink); transition: color 110ms; }
+.mx-check li.on .it { color: var(--muted); text-decoration: line-through; }
+.mx-check .id { display: block; margin-top: 4px; font-size: 14px; line-height: 1.55; color: var(--muted); }
+
+/* Plate values (VIN, DTC codes, DIDs, addresses, file names): the one place
+   mono is allowed, per design.md. */
+.plate { font-family: var(--font-mono); letter-spacing: 0; font-variant-numeric: tabular-nums; }

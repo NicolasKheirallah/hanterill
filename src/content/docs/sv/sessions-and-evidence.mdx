@@ -1,25 +1,25 @@
-En **session** är ett sparat besök hos en bil. I **Sessioner och rapporter** kan du lägga till en anteckning, öppna värdena från besöket igen och exportera dem senare. Innehållet beror på vilka vyer och avläsningar du faktiskt använde innan du sparade.
+En **session** är ett sparat besök för ett fordon. I **Sessioner och rapporter** kan du lägga till en anteckning, öppna värdena från besöket igen och exportera dem senare. Innehållet beror på vilka vyer och skanningar du faktiskt körde innan du sparade.
 
 ## Spara och granska ett besök
 
-Anslut till bilen, samla in de värden du behöver och välj **Spara aktuell session**. En batterirapport, felkodsskanning, programvaruinventering eller inspelning finns i sessionen bara om den fångades. Saknade avläsningar fylls inte i tyst. Sessionslistan är tillgänglig även när bilen är frånkopplad.
+Anslut till fordonet, samla in de värden du behöver och välj **Spara aktuell session**. En batterirapport, felkodsskanning, programvaruinventering eller inspelning finns bara med i sessionen om den faktiskt gjordes. Avläsningar som inte kördes fylls aldrig i obemärkt. Sessionslistan är tillgänglig även när fordonet är frånkopplat.
 
-Om en skanning avbröts, kontrollera täckningen innan du betraktar sessionen som fullständig. En styrenhet som inte lästes under besöket blir inte ett verifierat resultat bara för att sessionen sparades.
+Om en skanning avbröts i förtid bör du kontrollera täckningen innan du betraktar sessionen som fullständig. En styrenhet som inte lästes av under besöket blir inte ett verifierat resultat bara för att sessionen sparades.
 
 ## Jämför två besök
 
-Välj två sessioner för att öppna felkodsjämförelsen. Den visar vilka registrerade koder som ändrades mellan besöken. Batterivyn har också en trend för SoH, SoC och spridningen mellan cellgruppernas SoH-värden från sparade batterirapporter. Den trenden är något annat än Cellkartans spänningsspridning.
+Välj två sessioner för att öppna felkodsjämförelsen. Den visar vilka registrerade felkoder som har ändrats mellan besöken. Batterivyn har också en trend för SoH, SoC och spridningen mellan cellgruppernas SoH-värden från sparade batterirapporter. Den trenden är något annat än Cellkartans spänningsspridning.
 
-Andra jämförelsevyer kan visa ändringar i programvara eller styrenhetslista när båda avläsningarna innehåller rätt uppgifter. **Jämför cellavläsningar** behöver två cellavläsningar som du anger i verktyget; att välja två sessioner jämför inte automatiskt varje cellspänning. Kontrollera alltid att båda besöken gäller samma bil.
+Andra jämförelsevyer kan visa ändringar i programvara eller styrenhetslista när båda avläsningarna innehåller rätt uppgifter. **Jämför cellavläsningar** kräver att du väljer två cellavläsningar direkt i verktyget; att markera två sessioner jämför inte automatiskt varje cellspänning. Kontrollera alltid att båda besöken gäller samma fordon.
 
 ## Sen ditt senaste besök
 
-När du ansluter sparar Hanterill några värden för senare jämförelse: antal laddningar, tid i varje laddningsintervall, utvalda 12 V-värden, gatewayens omstartslogg, klockan i två styrenheter och chassinumret. Avläsningen tar några sekunder och startar ingen fullständig skanning.
+När du ansluter sparar Hanterill några utvalda värden för senare jämförelse: antal laddningar, tid i varje laddningsintervall, utvalda 12 V-värden, gatewayens omstartslogg, klockan i två styrenheter och chassinumret. Avläsningen tar några sekunder och startar ingen fullständig skanning.
 
-Hanterill jämför den korta avläsningen med den förra från samma bil. **Sen ditt senaste besök** kan då visa fler laddningar, en ny omstart eller klockor som tappat synk. Om sessionerna innehåller rätt avläsningar kan jämförelsen också visa ändrade nyckeluppgifter, raderade felkoder eller laddarlarm. Den första avläsningen blir utgångspunkt, och appen jämför aldrig två olika bilar. Trendvyn har en rad per sparad session.
+Hanterill jämför den korta avläsningen med den förra från samma fordon. **Sen ditt senaste besök** kan då visa fler laddningar, en ny omstart eller klockor som tappat synk. Om sessionerna innehåller rätt avläsningar kan jämförelsen också visa ändrade nyckeluppgifter, raderade felkoder eller laddarlarm. Den första avläsningen fungerar som referenspunkt, och appen jämför aldrig två olika fordon. Trendvyn har en rad per sparad session.
 
 ## Export och integritet
 
-Sessioner kan exporteras som JSON, som CSV-tabeller och som samlingar av filer. Du kan importera en session som stöds på en annan dator. Kontrollera maskeringen av bilens identifieringsnummer innan du delar något: en export kan innehålla fordonsidentitet och detaljerade mätvärden. Ett supportpaket är en separat export där känsliga uppgifter filtreras bort för felrapportering.
+Sessioner kan exporteras som JSON, CSV-tabeller eller samlingar av filer. Du kan importera en sparad sessionsfil på en annan dator om formatet stöds. Kontrollera maskeringen av fordonets chassinummer innan du delar något, eftersom en export kan innehålla fordonsidentitet och detaljerade mätvärden. Ett supportpaket är en separat export där känsliga uppgifter filtreras bort för felrapportering.
 
 Behåll de ursprungliga sparade uppgifterna när du jämför besök eller bedömer en äldre rapport på nytt. En senare appversion kan tolka samma avläsningar annorlunda, men den kan inte lägga till en mätning som aldrig gjordes.
