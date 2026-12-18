@@ -1357,7 +1357,7 @@
     "changelogFile": "CHANGELOG.md i appens kodarkiv",
     "showNotes": "Anteckningar",
     "showFullNotes": "Visa hela utgåvans anteckningar",
-    "fetchedAt": "Hämtat från GitHub Releases vid byggtillfället. Senaste är {version}.",
+    "fetchedAt": "Läses direkt från GitHub Releases. Senaste är {version}.",
     "howReleasesWork": "Så görs en utgåva",
     "installers": "Installationsfiler · {count} filer · {size}",
     "notesEnglish": "Utgåvenoteringarna är skrivna på engelska.",

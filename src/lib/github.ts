@@ -29,22 +29,43 @@ const HEADERS: Record<string, string> = {
 // endpoint instead of 80+ (which exceeds GitHub's 60 req/hr unauthenticated cap).
 const jsonCache = new Map<string, Promise<unknown>>();
 
+const REQUEST_TIMEOUT_MS = 8000;
+const MAX_ATTEMPTS = 2;
+
 function getJson<T>(path: string): Promise<T | null> {
   const cached = jsonCache.get(path);
   if (cached) return cached as Promise<T | null>;
   const pending = (async () => {
-    try {
-      const res = await fetch(`${API}${path}`, {
-        headers: HEADERS,
-        signal: AbortSignal.timeout(4000),
-      });
-      if (!res.ok) return null;
-      return (await res.json()) as T;
-    } catch {
-      // Network failure, timeout, rate limit, invalid JSON: the site
-      // renders its offline fallback instead of failing.
-      return null;
+    // A build runs on a shared CI address where one transient timeout or a
+    // rate-limit response used to drop every release-dependent page to its
+    // offline fallback. Retry once, and only keep waiting for failures that
+    // can reasonably change in a second (network, timeout, 5xx, rate limit).
+    for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
+      try {
+        const res = await fetch(`${API}${path}`, {
+          headers: HEADERS,
+          signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+          // `output: "export"` renders statically, so a bare fetch would be
+          // kept in Next's Data Cache for a year across local rebuilds.
+          // Revalidate keeps the build snapshot fresh without opting a
+          // statically exported route into dynamic rendering.
+          next: { revalidate: 60 },
+        });
+        if (res.ok) return (await res.json()) as T;
+        const rateLimited =
+          res.status === 429 ||
+          (res.status === 403 && res.headers.get("x-ratelimit-remaining") === "0");
+        if (!rateLimited && res.status < 500) return null;
+      } catch {
+        // Network failure or timeout: the retry below gives it one more go.
+      }
+      if (attempt + 1 < MAX_ATTEMPTS) {
+        await new Promise((resolve) => setTimeout(resolve, 400));
+      }
     }
+    // Network failure, timeout, rate limit, invalid JSON: the site renders
+    // its offline fallback instead of failing.
+    return null;
   })();
   jsonCache.set(path, pending);
   return pending;
@@ -60,64 +81,63 @@ function normalizeTag(tag: string): string {
   return tag.replace(/^v\./i, "v");
 }
 
+/**
+ * Parse the subset of a GitHub release payload the site renders. Shared by
+ * the build-time fetchers and the browser refresh, so both produce the same
+ * `Release` shape from the same untrusted JSON (malformed fields are dropped,
+ * never interpolated into markup).
+ */
+export function releaseFromApi(data: unknown): Release | null {
+  if (!data || typeof data !== "object") return null;
+  const r = data as Record<string, unknown>;
+  if (typeof r.tag_name !== "string" || !r.tag_name) return null;
+  const assets = Array.isArray(r.assets)
+    ? r.assets.flatMap((item) => {
+        if (!item || typeof item !== "object") return [];
+        const a = item as Record<string, unknown>;
+        if (typeof a.name !== "string" || typeof a.browser_download_url !== "string") return [];
+        return [
+          {
+            name: a.name,
+            size: typeof a.size === "number" && Number.isFinite(a.size) ? a.size : 0,
+            downloadUrl: a.browser_download_url,
+          },
+        ];
+      })
+    : [];
+  return {
+    version: normalizeTag(r.tag_name),
+    name: typeof r.name === "string" && r.name ? r.name : r.tag_name,
+    url:
+      typeof r.html_url === "string" && r.html_url
+        ? r.html_url
+        : `${site.repoUrl}/releases/tag/${r.tag_name}`,
+    publishedAt: typeof r.published_at === "string" ? r.published_at : null,
+    body: typeof r.body === "string" ? r.body : "",
+    prerelease: r.prerelease === true,
+    assets,
+  };
+}
+
+export function releasesFromApi(data: unknown): Release[] {
+  if (!Array.isArray(data)) return [];
+  return data.map(releaseFromApi).filter((r): r is Release => r !== null);
+}
+
 /** True when two release refs name the same version once punctuation is ignored ("v.0.2.2" == "v0.2.2"). */
 export function sameVersionRef(a: string, b: string): boolean {
   return a.replace(/[^a-z0-9]/gi, "").toLowerCase() === b.replace(/[^a-z0-9]/gi, "").toLowerCase();
 }
 
 export async function getLatestRelease(): Promise<Release | null> {
-  const data = await getJson<{
-    tag_name: string;
-    name: string;
-    html_url: string;
-    published_at: string | null;
-    body: string | null;
-    prerelease: boolean;
-    assets: { name: string; size: number; browser_download_url: string }[];
-  }>(`/repos/${site.repo}/releases/latest`);
-  if (!data) return null;
-  return {
-    version: normalizeTag(data.tag_name),
-    name: data.name || data.tag_name,
-    url: data.html_url,
-    publishedAt: data.published_at,
-    body: data.body ?? "",
-    prerelease: data.prerelease,
-    assets: (data.assets ?? []).map((a) => ({
-      name: a.name,
-      size: a.size,
-      downloadUrl: a.browser_download_url,
-    })),
-  };
+  const data = await getJson<unknown>(`/repos/${site.repo}/releases/latest`);
+  return data ? releaseFromApi(data) : null;
 }
 
 /** Published releases, newest first. Drafts are not public; prereleases are. */
 export async function getReleases(limit = 30): Promise<Release[]> {
-  const data = await getJson<
-    {
-      tag_name: string;
-      name: string | null;
-      html_url: string;
-      published_at: string | null;
-      body: string | null;
-      prerelease: boolean;
-      assets: { name: string; size: number; browser_download_url: string }[];
-    }[]
-  >(`/repos/${site.repo}/releases?per_page=${limit}`);
-  if (!data) return [];
-  return data.map((r) => ({
-    version: normalizeTag(r.tag_name),
-    name: r.name || r.tag_name,
-    url: r.html_url,
-    publishedAt: r.published_at,
-    body: r.body ?? "",
-    prerelease: r.prerelease,
-    assets: (r.assets ?? []).map((a) => ({
-      name: a.name,
-      size: a.size,
-      downloadUrl: a.browser_download_url,
-    })),
-  }));
+  const data = await getJson<unknown>(`/repos/${site.repo}/releases?per_page=${limit}`);
+  return releasesFromApi(data);
 }
 
 /** Source tags. Published releases can lag tags; the releases page shows both. */

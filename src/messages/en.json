@@ -1379,7 +1379,7 @@
     "changelogFile": "CHANGELOG.md in the app repository",
     "showNotes": "Notes",
     "showFullNotes": "Show the full release notes",
-    "fetchedAt": "Read from GitHub Releases at build time. Newest is {version}.",
+    "fetchedAt": "Read live from GitHub Releases. Newest is {version}.",
     "howReleasesWork": "How releases are made",
     "installers": "Installers · {count} files · {size}",
     "notesEnglish": "Release notes are written in English.",

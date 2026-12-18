@@ -1,6 +1,7 @@
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { DocsSidebar, type DocsNavItem } from "@/components/docs/DocsSidebar";
 import { DocsMobileSheet } from "@/components/docs/DocsMobileSheet";
+import { DocsVersionStamp } from "@/components/docs/DocsVersionStamp";
 import { CommandTrigger } from "@/components/command/SiteCommand";
 import { docs, docTitle, getDocSafetyClass } from "@/lib/docs";
 import { getLatestRelease } from "@/lib/github";
@@ -35,9 +36,7 @@ export default async function DocsLayout({
             <CommandTrigger />
           </div>
           <DocsSidebar items={navItems} />
-          <p className="ds-stamp">
-            {t("versionStamp")} {release?.version ?? t("versionUnknown")}
-          </p>
+          <DocsVersionStamp initialVersion={release?.version ?? null} />
         </aside>
 
         <div className="hx-docs-main">{children}</div>

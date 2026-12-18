@@ -3,11 +3,17 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [master]
-  # The download panel, the docs version stamp and the changelog page bake the
-  # GitHub release data into the exported HTML at build time. Without this, the
-  # site keeps advertising whatever release was latest at the previous build.
+  # The build bakes the GitHub release snapshot into the exported HTML (the
+  # browser then refreshes it live). A release event rebuilds that snapshot
+  # straight away.
   release:
     types: [published]
+  # Release webhooks are best-effort: v0.3.3 was published without starting a
+  # run, and the 2026-12-13 build failed after a GitHub API timeout. The live
+  # refresh keeps the page's version current either way; this schedule keeps
+  # the baked snapshot, sitemap and RSS feed from falling behind for long.
+  schedule:
+    - cron: "23 */6 * * *"
   workflow_dispatch:
 
 # Allow the deploy job to publish to Pages via OIDC.
@@ -48,6 +54,9 @@ jobs:
         run: npm run build
         env:
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          # Authenticated API reads (1,000 req/hr instead of the shared-IP
+          # anonymous 60 req/hr that made the release fetch fall back offline).
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       # This workflow fires on master pushes and release events without CI in
       # the path, so the quality seam has to live here too: lint, types and

@@ -1,21 +1,20 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Shot } from "@/components/ui/Shot";
-import { assetFormat, assetsForPlatform, getLatestRelease } from "@/lib/github";
+import { getLatestRelease } from "@/lib/github";
 import { SessionHero } from "./SessionHero";
 import { SessionBatteryTag } from "./SessionStatusTag";
 import { ProofSection, type ProofCard } from "./ProofSection";
 import { ChassisPackMap } from "@/components/battery/ChassisPackMap";
 import { VinChecker } from "@/components/vehicles/VinChecker";
 import { LandingFx } from "@/components/redesign/fx";
+import { LandingDownloads } from "./LandingDownloads";
 import {
   CellMap,
-  DownloadList,
   FaqList,
   HoldConfirm,
   Screens,
   VehicleList,
-  type DownloadRow,
   type ScreenItem,
   type VehicleRow,
 } from "./landing-client";
@@ -35,12 +34,6 @@ const SCREENS = [
   ["connections", "connections", "connectionsDetail"],
   ["drive-units", "driveUnits", "driveUnitsDetail"],
   ["12v-sleep-draw", "sleepDraw", "sleepDrawDetail"],
-] as const;
-
-const OS = [
-  { os: "mac", id: "macos", name: "macOS" },
-  { os: "win", id: "windows", name: "Windows" },
-  { os: "linux", id: "linux", name: "Linux" },
 ] as const;
 
 const i = (n: number) => ({ ["--i" as string]: n });
@@ -71,13 +64,6 @@ export async function Landing() {
       />
     ),
   }));
-
-  const downloads: DownloadRow[] = OS.map(({ os, id, name }) => {
-    const formats = release
-      ? [...new Set(assetsForPlatform(release.assets, id).map((a) => assetFormat(a.name)).filter(Boolean))].join(", ")
-      : "";
-    return { os, name, formats: formats || t("download.noRelease"), href: `/download#${id}` };
-  });
 
   const rows = t.raw("vehicles.rows") as VehicleRow[];
   const chain = t.raw("hardware.chain") as { n: string; l: string; items: string[] }[];
@@ -270,10 +256,7 @@ export async function Landing() {
             <h2 className="sec rv">{t("download.title")}</h2>
             <p className="lede rv" style={i(1)}>{t("download.lede")}</p>
           </div>
-          <DownloadList rows={downloads} detected={t("download.detected")} />
-          <p className="small muted" style={{ marginTop: 16 }}>
-            {release ? t("download.note", { version: release.version }) : t("download.noteNoVersion")}
-          </p>
+          <LandingDownloads initialRelease={release} />
         </div>
       </section>
 

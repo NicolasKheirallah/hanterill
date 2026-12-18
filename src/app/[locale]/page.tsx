@@ -21,7 +21,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   setRequestLocale(locale);
   const t = await getTranslations("landing");
   return (
-    <ScopedMessages namespaces={["landing.safety", "landing.bench", "landing.battery", "landing.screens", "sampleSession"]}>
+    <ScopedMessages
+      namespaces={["landing.safety", "landing.bench", "landing.battery", "landing.download", "landing.screens", "sampleSession"]}
+    >
       <FaqJsonLd items={t.raw("faq.items") as QA[]} />
       <Landing />
       <StatusLine />

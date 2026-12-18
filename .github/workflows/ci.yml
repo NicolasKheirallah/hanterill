@@ -23,6 +23,10 @@ jobs:
       - run: npm run lint
       - run: npx tsc --noEmit
       - run: npm run build
+        env:
+          # Same authenticated release snapshot as the deploy build; without
+          # it a shared CI address can hit the anonymous GitHub rate limit.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       # The same one-shot a contributor runs locally; deploy.yml runs it
       # before publishing too, so nothing ships unverified.
       - name: Site gates

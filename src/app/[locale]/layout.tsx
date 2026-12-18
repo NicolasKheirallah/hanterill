@@ -9,6 +9,8 @@ import { Footer } from "@/components/layout/Footer";
 import { ScrollSentinel } from "@/components/layout/ScrollSentinel";
 import { CommandProvider } from "@/components/command/SiteCommand";
 import { GLOBAL_CLIENT_MESSAGES, pickMessages } from "@/components/i18n/ScopedMessages";
+import { ReleaseProvider } from "@/components/release/ReleaseProvider";
+import { getLatestRelease } from "@/lib/github";
 import { site } from "@/lib/site";
 
 // Spec Grammar: one face, Instrument Sans (variable, wght 400-700, wdth
@@ -116,9 +118,10 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
-  const [t, allMessages] = await Promise.all([
+  const [t, allMessages, release] = await Promise.all([
     getTranslations({ locale, namespace: "common" }),
     getMessages(),
+    getLatestRelease(),
   ]);
   const shellMessages = pickMessages(
     allMessages as Record<string, unknown>,
@@ -140,20 +143,22 @@ export default async function LocaleLayout({
       </head>
       <body className="flex min-h-full flex-col bg-bg-primary text-text-primary antialiased">
         <NextIntlClientProvider messages={shellMessages}>
-          <CommandProvider>
-            <ScrollSentinel />
-            <a
-              href="#main-content"
-              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:focus:bg-text-primary focus:px-4 focus:py-2 focus:text-bg-primary"
-            >
-              {t("skipToContent")}
-            </a>
-            <Header />
-            <main id="main-content" className="flex-1">
-              {children}
-            </main>
-            <Footer />
-          </CommandProvider>
+          <ReleaseProvider initialRelease={release}>
+            <CommandProvider>
+              <ScrollSentinel />
+              <a
+                href="#main-content"
+                className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:focus:bg-text-primary focus:px-4 focus:py-2 focus:text-bg-primary"
+              >
+                {t("skipToContent")}
+              </a>
+              <Header />
+              <main id="main-content" className="flex-1">
+                {children}
+              </main>
+              <Footer />
+            </CommandProvider>
+          </ReleaseProvider>
         </NextIntlClientProvider>
       </body>
     </html>

@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { platforms, site } from "@/lib/site";
 import { detectPlatform } from "@/lib/platform";
+import { useLatestRelease } from "@/components/release/ReleaseProvider";
 import {
   archMatches,
   assetArchLabel,
@@ -20,7 +21,9 @@ const TONE: Record<SupportStatus, string> = { supported: "ok", partial: "part", 
 
 const noop = () => () => {};
 
-export function DownloadPanel({ release }: { release: Release | null }) {
+export function DownloadPanel({ release: initialRelease }: { release: Release | null }) {
+  const live = useLatestRelease();
+  const release = live ?? initialRelease;
   const detected = useSyncExternalStore(noop, detectPlatform, () => null);
   const t = useTranslations("download");
   const tp = useTranslations("pricing");

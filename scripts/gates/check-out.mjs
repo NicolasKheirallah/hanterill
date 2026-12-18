@@ -116,16 +116,14 @@ const root = await readFile(join(OUT, "index.html"), "utf8");
 expect(root.includes("./en/"), "root redirect", "no ./en/ bounce");
 
 // Every sitemap <lastmod> used to be the identical build timestamp, which tells
-// a crawler nothing. Assert they are at least not all one instant.
-const lastmods = [...sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((m) => m[1]);
-expect(lastmods.length > 0, "sitemap has lastmod values", "none");
-// Either there is no lastmod (nothing in the repo records a per-page date, so
-// omitting it is honest) or the values genuinely differ. What must never ship
-// again is 152 URLs all claiming the build instant.
+// a crawler nothing. A lastmod is optional: when GitHub was unreachable during
+// the build the changelog has no release date to report, and omitting the
+// element is honest.
 // The invariant is that a lastmod, when present, is a real per-URL fact rather
 // than the build instant. Today only the two changelog entries carry one (the
 // newest release date). What must never ship again is every URL claiming the
 // same timestamp, which is what `lastModified: new Date()` produced.
+const lastmods = [...sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((m) => m[1]);
 expect(
   lastmods.length < 10 || new Set(lastmods).size > 1,
   "sitemap lastmod is not one identical build stamp",
