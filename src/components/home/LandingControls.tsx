@@ -55,7 +55,7 @@ export function VehicleList({ rows, filters, statuses, label }: {
           <div className="vrow" key={k} hidden={!(f === "all" || r.g === f)}>
             <span className="p">{r.p}</span>
             <span className="models">{r.m}<span className="label">{r.d}</span></span>
-            <span className={`status ${r.s === "none" ? "" : r.s}`}><i />{statuses[r.s]}</span>
+            <span className={`status ${r.s === "none" || r.s === "det" ? "" : r.s}`}><i />{statuses[r.s]}</span>
           </div>
         ))}
       </div>

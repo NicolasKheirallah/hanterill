@@ -40,6 +40,7 @@ export const TONE: Record<SupportStatus, string> = {
   testing: "test",
   wip: "prog",
   research: "out",
+  detection: "out",
   planned: "out",
 };
 export const CAP_TONE: Record<CapStatus, string> = {
@@ -343,11 +344,11 @@ function Verdict({ car, lit }: { car: VehicleSupport; lit: number }) {
         })}
       </ul>
       {s === "supported" ? null : (
-        <div className={`notice${s === "research" || s === "planned" ? "" : " warn"}`}>
+        <div className={`notice${s === "research" || s === "detection" || s === "planned" ? "" : " warn"}`}>
           <span className="tag">
-            {s === "wip" ? t("warnWipTag") : s === "research" || s === "planned" ? t("warnResearchTag") : t("warnTestingTag")}
+            {s === "wip" ? t("warnWipTag") : s === "detection" ? t("warnDetectionTag") : s === "research" || s === "planned" ? t("warnResearchTag") : t("warnTestingTag")}
           </span>
-          <span>{s === "wip" ? t("warnWip") : s === "research" || s === "planned" ? t("warnResearch") : t("warnTesting")}</span>
+          <span>{s === "wip" ? t("warnWip") : s === "detection" ? t("warnDetection") : s === "research" || s === "planned" ? t("warnResearch") : t("warnTesting")}</span>
         </div>
       )}
       {P.testedAgainst.length || car.research?.length ? (

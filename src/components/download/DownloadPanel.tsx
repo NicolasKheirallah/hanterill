@@ -17,7 +17,7 @@ import {
 } from "@/lib/github";
 import { platformMeta, type SupportStatus } from "@/lib/vehicles";
 
-const TONE: Record<SupportStatus, string> = { supported: "ok", partial: "part", testing: "test", wip: "prog", research: "out", planned: "out" };
+const TONE: Record<SupportStatus, string> = { supported: "ok", partial: "part", testing: "test", wip: "prog", research: "out", detection: "out", planned: "out" };
 
 const noop = () => () => {};
 

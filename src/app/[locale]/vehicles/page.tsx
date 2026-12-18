@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return pageMeta({ locale, path: "/vehicles", id: "vehicles" });
 }
 
-const LABELS: SupportStatus[] = ["supported", "partial", "testing", "wip", "research"];
+const LABELS: SupportStatus[] = ["supported", "partial", "testing", "wip", "research", "detection"];
 
 export default async function VehiclesPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

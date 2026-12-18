@@ -31,10 +31,20 @@ function expect(cond, name, detail) {
 
 // Vehicles with a live campaign record, each naming the record that justifies it.
 // Adding an entry is a claim about evidence, so the citation is required.
+// Updated for hanterill-app 0.3.3 (2026-12-18): Polestar 4 live runs on the
+// owner's car (2026-12-10 to 12-13) and the 2025 Polestar 3 SPA2 captures.
 const SUPPORTED_BY_RECORD = new Map([
   [
     "Polestar 2",
     "hanterill-app/docs/platform/live-vehicle-2026-09-21-hil.md (and the 09-02, 09-06, 09-20 HIL records)",
+  ],
+  [
+    "Polestar 4",
+    "hanterill-app/CHANGELOG.md (0.3.3: Polestar 4 battery, charging, drive-unit and 12 V converter runs on the owner's car, 2026-12-10 to 12-13)",
+  ],
+  [
+    "Polestar 3",
+    "hanterill-app/docs/research/platforms/spa2-capture-2026-12-17.md and hanterill-app/DID/SPA2/2026-12-17-state-a/README.md (2025 Polestar 3 SPA2 captures)",
   ],
 ]);
 
@@ -46,7 +56,10 @@ const TESTED_LABELS = new Set(["supported", "partial"]);
 // testAgainst entries that a record backs. A platform does not earn a tested label from a
 // car nobody read, and a combustion model listed against a CMA platform is a claim about
 // hardware the reference car does not have.
-const EVIDENCED_TESTED_AGAINST = new Set(["2023 Polestar 2 Long Range Dual Motor"]);
+const EVIDENCED_TESTED_AGAINST = new Set([
+  "2023 Polestar 2 Long Range Dual Motor",
+  "2025 Polestar 3",
+]);
 
 // Per-vehicle capability grades, each citing the record that earns it. A shared constant
 // cannot carry this: CMA_FULL marks live-data supported, and no live telemetry sample exists
@@ -76,6 +89,36 @@ const EXPECTED_CAPABILITIES = new Map([
         "service-routines": "not-verified", // 09-21 §2: the only two starts attempted both timed out
       },
       citation: "docs/platform/live-vehicle-2026-09-02.md (incl. :268 live capture), -09-20-hil.md, -09-21-hil.md",
+    },
+  ],
+  [
+    "Polestar 4",
+    {
+      grades: {
+        connection: "supported",         // live runs on the owner's car, 2026-12-10 to 12-13
+        "ecu-discovery": "partial",      // modules found by role (BECM, charger, drive units); no full inventory run recorded
+        "dtc-scan": "not-verified",      // not exercised on the live car
+        "battery-soh": "not-verified",   // no state-of-health verdict for this model
+        "cell-potentials": "supported",  // 2026-12-11: all 110 cells read; CLI passed 2026-12-13
+        "live-data": "not-verified",     // cell/temperature runners are on-demand; no live polling run recorded
+        "service-routines": "not-verified",
+      },
+      citation: "hanterill-app/CHANGELOG.md (0.3.3, Polestar 4) and CHANGELOG_Nontech.md (2026-12-11 to 12-13 car runs)",
+    },
+  ],
+  [
+    "Polestar 3",
+    {
+      grades: {
+        connection: "supported",         // 2025 Polestar 3 SPA2 DoIP captures (2025 and 2026-12-17 state A)
+        "ecu-discovery": "supported",    // 60-address observed roster from the capture
+        "dtc-scan": "supported",         // read-only fault-code slice in production for SPA2
+        "battery-soh": "partial",        // 46-channel battery slice; no learned capacity or fade
+        "cell-potentials": "partial",    // voltage map and 0x4806 cell block; SPA2 pack topology not established
+        "live-data": "not-verified",     // no live polling in the released slice
+        "service-routines": "not-verified",
+      },
+      citation: "hanterill-app/docs/research/platforms/spa2-capture-2026-12-17.md, DID/SPA2/2026-12-17-state-a/README.md, README.md SPA2 scope note",
     },
   ],
 ]);

@@ -29,6 +29,7 @@ const STATUS_LABEL: Record<string, string> = {
   testing: "Testing",
   wip: "WIP",
   research: "Research",
+  detection: "Detection only",
   planned: "Planned",
 };
 

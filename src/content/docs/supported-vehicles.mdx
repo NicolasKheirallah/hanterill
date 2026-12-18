@@ -1,51 +1,62 @@
-Hanterill's support varies by model. A car may connect successfully while some battery or fault readings are still being checked. Use the labels below to see which functions have been tested on real cars.
+Hanterill's support varies by model and platform. A car may be reachable over DoIP while only some readings are verified. The labels below say what has been checked on a real car. This page is updated for Hanterill 0.3.3.
 
 ## What the support labels mean
 
-- **Supported**: Tested and verified on a real reference vehicle. Connection, module discovery, fault-code scanning, high-voltage battery health, cell-group voltages, live telemetry, and inspection reports are exercised regularly.
-- **Partial**: Core diagnostic functions (such as connecting over Ethernet, reading the fitted module list, and scanning fault codes) have been verified on a real vehicle, while other platform-specific paths (such as hybrid battery cell decoding) are still being verified.
-- **Testing**: The platform's module catalogue, diagnostic addresses, and battery pack layouts ship in the app, but still need verification across more real cars and software versions. Treat readings on these vehicles as provisional.
-- **Research**: Early-stage architectural investigation. Some cars in this group can already connect to the gateway, but full module and battery decoding is not ready for everyday diagnostic use.
+- **Supported**: Tested and verified on a real reference vehicle. The full read stack is exercised regularly: connection, module discovery, fault-code scanning, high-voltage battery health, cell-group voltages and live telemetry.
+- **Partial**: Some functions are implemented and verified on a real car, while others are not yet covered on that car. Read the per-function labels before relying on a result.
+- **Testing**: The catalogue, decoders or layouts ship in the app, but they have not been verified on this model yet. Treat readings as provisional.
+- **Research**: Research-grade, quarantine-gated signals only. A research preview may read a small set of audited signals, but nothing is a fault verdict or everyday diagnostics.
+- **Detection only**: The car is recognised from its identifier, but no diagnostic content is implemented and it is not scanned.
+- **Planned**: On the roadmap, with no implementation yet.
 
 ## Platform overview
 
 ### CMA (Compact Modular Architecture) - Supported
 
-CMA is the primary reference platform for Hanterill.
+CMA is the reference platform for Hanterill. **Polestar 2** is the live-verified reference car: the full read stack has been exercised on a 2023 Long Range Dual Motor, including 108 cell groups and the 96-group standard-range LFP layout on newer single-motor cars.
 
-- **Electric models (Supported)**: **Polestar 2**, **Volvo XC40 Recharge / EX40**, and **Volvo C40 Recharge / EC40** are fully supported across single-motor and dual-motor variants. All 49 control units in the CMA catalogue, full fault-code scanning with freeze-frame snapshots, live telemetry, subsystem screens, and high-voltage battery diagnostics are verified.
-- **Combustion and plug-in hybrid models (Partial / Research)**: Combustion and T4/T5 Twin Engine plug-in hybrid CMA cars (including **Volvo XC40** petrol/hybrid variants and **Lynk & Co 01 / 02 / 05**) share the CMA body and chassis network. Engine-specific diagnostics are supported through the dedicated [Engine diagnostics](/docs/engine-lane) path, while the center-tunnel hybrid battery pack layouts are catalogued and awaiting live verification on more cars.
+- **Volvo XC40 Recharge / EX40 and C40 Recharge / EC40 (Testing)**: The CMA catalogue and decoders apply, but neither model has been live-verified by Hanterill yet. Treat readings as provisional.
+- **Lynk & Co 01 / 02 / 05 (Research)**: Detection and registry entries only. No diagnostic content is implemented yet.
+- **Catalogue size**: 44 electric control units are catalogued for the reference car, plus five ICE/PHEV reference rows that stay silent on a battery-electric car. A listed unit is not necessarily fitted to every car.
 
-### SPA (Scalable Product Architecture) - Partial / Testing
+### SPA1 (Scalable Product Architecture) - Testing (decoders only)
 
-SPA underpins the larger 60-series and 90-series Volvos (**XC60, S60, V60, S90, V90, and XC90**, including **T8 Recharge** plug-in hybrids).
+SPA covers the larger 60- and 90-series Volvos: **XC90, XC60, S90, V90, S60 and V60**, including **T8 Recharge** plug-in hybrids.
 
-- **What works today**: Direct DoIP connection, reading vehicle identity, discovering fitted modules across the 41-module SPA catalogue, and scanning fault codes have been verified on a live 2018 Volvo V90 T6.
-- **What is in testing**: The center-tunnel plug-in hybrid battery layouts (both the 96-group and 102-group T8 packs) and SPA battery management reads ship in the catalogue, and Hanterill can also read early battery health and charge metrics via the central gateway when the battery module stays quiet over direct Ethernet. Treat SPA battery readings as provisional until more T8 hybrid vehicles are verified live.
+- **What ships**: SPA1 broadcast-frame decoders, the 96-group and 102-group centre-tunnel hybrid pack topologies, and ISO-TP CAN transport for compatible CAN adapters.
+- **What is not available**: The SPA CAN lane is bus-only and provisional until a hybrid HIL campaign, and no live DoIP scan is available yet. No SPA car has been live-verified by Hanterill, so every SPA function is labelled **Not verified**.
 
-### SEA1 (Sustainable Experience Architecture) - Testing / Research
+### SEA1 (Sustainable Experience Architecture, large-vehicle family) - Partial / Research
 
-SEA underpins the **Volvo EX30**, **Polestar 4**, and **Zeekr 001 / 009 / X**.
+SEA1 covers the **Polestar 4** and **Zeekr 001 / 009**. The SEA1 registry, identifier maps and cell mappings exist, but each car needs its own verified profile.
 
-- **Direct gateway connection**: Unlike CMA cars that broadcast their presence as soon as you plug in, SEA vehicles often stay silent on UDP broadcast. Hanterill automatically falls back to connecting directly to the SEA gateway (`169.254.19.1`), which has been verified on a live 2024 Zeekr 001.
-- **Battery and module catalogues**: The SEA1 module catalogue and the battery pack layouts for the EX30 (49/51 kWh LFP and 69 kWh NMC) and Polestar 4 / Zeekr 001 (100 kWh NMC) are built into the app and are currently in **Testing**.
+#### Polestar 4 (Partial)
 
-#### Polestar 4
+Polestar 4 support is built with the help of contributor Kyle Gordon, whose read-only research on his own 2026 UK Polestar 4 is the source for the Polestar 4 readings in the app. Hanterill has since run those readings on the owner's car.
 
-Polestar 4 support is being built with the help of contributor Kyle Gordon, whose read-only research on his own 2026 UK Polestar 4 is the source for the Polestar 4 readings in the app.
+- **Detection (since 0.3.2)**: A Polestar 4 announces an all-zero placeholder VIN during network discovery. Hanterill ignores it, reads the real VIN from the car, recognises the Polestar 4 model code and selects the Polestar 4 profile automatically.
+- **Battery (live-verified)**: On 11 December 2026 Hanterill read all 110 cell voltages and all 28 temperature sensors on the owner's Polestar 4. The cell map draws the 110 groups in series order (cards of ten), pack voltage, current, power, charge limits and the 12 V supply decode from the Polestar 4 profile. Readings still awaiting confirmation under load are marked provisional.
+- **Charging, drive units and 12 V converter (live-verified)**: On 12 December 2026 the Charging, Power and 12 V pages were run on the car while it charged on AC at about 4.4 kW. Both drive units answered and the battery module's own 12 V supply read 14.0 V. Readings are provisional where a parked car cannot confirm them.
+- **Not covered yet**: Battery state-of-health and capacity have no verdict on this car. Fault-code scanning, live polling, and service routines have not been verified on a Polestar 4.
+- **Status**: Partial. Treat Polestar 4 readings as provisional, and do not run a service routine on this car yet.
 
-- **Detection (since 0.3.2)**: A Polestar 4 announces an all-zero placeholder VIN during network discovery. Hanterill ignores it, reads the real VIN from the car, recognises the Polestar 4 model code and selects the Polestar 4 profile automatically. This detection has been verified on a Polestar 4.
-- **Battery**: The 110-group cell matrix, pack voltage and current, cell temperatures, charge and discharge counters, and the 12 V rails decode from the Polestar 4 profile. These decodes come from the research source and have not yet been confirmed in a Hanterill capture. The battery's state-of-health readings report fixed values on this car, so Hanterill shows no battery health verdict for a Polestar 4.
-- **Body, chassis and parking brake**: Doors, windows, mirrors, lamps, seats, suspension, steering and brake readings are mapped from the same source. Parking-brake state decoding has been checked against five recorded apply-and-release cycles.
-- **Status**: Testing. Treat Polestar 4 readings as provisional until they are reproduced in Hanterill's own captures.
+#### Zeekr 001 and Zeekr 009 (Research)
 
-### SPA2 (Volvo EX90 and Polestar 3) - Research
+- **Zeekr 001**: The 2024 restyling is recognised from its VIN (`L6T79ZCE`). Detection and registry entries only; no diagnostic content is implemented yet.
+- **Zeekr 009**: SEA1 family, detection and registry entries only.
+- **Direct gateway**: The transport can probe known gateway candidate addresses when UDP discovery is silent. Those candidate addresses are unverified and Hanterill has not confirmed them on a Zeekr on a car.
 
-Second-generation SPA vehicles use a newer core-computing gateway and security model. They are currently under research and are not yet usable for diagnostics.
+### SEA2 (Sustainable Experience Architecture, compact family) - Research
 
-### SEA2 / PMA2 and newer (Zeekr X, smart #1/#3 generation) - Research
+SEA2 covers the **Volvo EX30, Zeekr X and smart #1 / #3**. These cars are on a research preview: the app carries a gateway address book and a research-grade decoder set, of which only audited, quarantine-gated signals are readable. Nothing on this tier is a fault verdict or everyday diagnostics. **PMA2+** models (Zeekr 007 / 7X and smart #5) and **SPA3** (Volvo EX60 and later) are recognised for detection only.
 
-The app also recognizes the newer SEA2/PMA2 architecture with its own gateway address book and a research-grade decoder set built from public EX30 driver-display sources. Content at this tier is research-only: a small set of quarantine-gated battery and gateway signals, with no everyday diagnostics yet. The newest platforms in the family (Zeekr 007 / 7X and smart #5 generation) are recognized for detection only.
+### SPA2 (Polestar 3, Volvo EX90 and Volvo ES90) - Partial / Testing
+
+Second-generation SPA uses a newer core-computing gateway and security model. Hanterill now ships a read-only **battery and fault-code slice** for SPA2, captured on a 2025 Polestar 3 (the 2025 capture and the 17 December 2026 state-A capture).
+
+- **Polestar 3 (Partial)**: The Battery page exposes 46 SPA2 battery channels, a cell-voltage map and cell/pack detail. SPA2 fault-code scanning uses the observed 60-address roster. These additions passed offline automated tests; the supplied evidence does not establish full live-vehicle validation on every Polestar 3.
+- **Volvo EX90 and Volvo ES90 (Testing)**: The same SPA2 battery and fault-code slice is in the app, but neither model has been captured yet. Treat readings as provisional until verified on the model.
+- **Not covered yet**: Learned capacity, nominal capacity and capacity fade are withheld until a SPA2 pack topology is established. Live polling, service routines and other SPA2 modules are not part of this slice. The 12 V supply gate stays closed because no validated SPA2 reading is available.
 
 ## Built-in battery pack layouts (10 topologies)
 

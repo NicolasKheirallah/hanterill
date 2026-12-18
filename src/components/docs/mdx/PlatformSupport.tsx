@@ -10,14 +10,18 @@ const STATUS_LABEL: Record<string, string> = {
   testing: "Testing",
   wip: "WIP",
   research: "Research",
+  detection: "Detection only",
   planned: "Planned",
 };
 
 const BLURB: Record<Platform, string> = {
-  CMA: "Compact Modular Architecture. The tested platform: Polestar 2 and the CMA Volvos share one high-voltage layout.",
-  SPA: "Scalable Product Architecture. Plug-in hybrids and EVs. Definitions ship as catalogue data; the battery path still needs testing on more cars and needs a CAN adapter, which is not yet available.",
-  SEA: "Sustainable Experience Architecture. The SEA1 registry, routing addresses, identifier maps and cell mapping exist for EX30-class cars; the definitions still need testing on more cars.",
-  SPA2: "Second-generation SPA. Reachable over DoIP; gateway and security model are still under study.",
+  CMA: "Compact Modular Architecture. Polestar 2 is live-verified for the full read stack. The XC40/EX40 and C40/EC40 use the same catalogue and decoders but have not been live-verified.",
+  SPA: "Scalable Product Architecture. SPA1 broadcast-frame decoders and hybrid pack topologies ship for CAN adapters, but the lane is provisional and no live DoIP scan is available yet.",
+  SEA1: "Sustainable Experience Architecture, large-vehicle family. Polestar 4 battery, charging and drive-unit readings are live-verified but provisional; Zeekr 001 and 009 are recognised only and SEA1 signals are research-grade.",
+  SEA2: "Sustainable Experience Architecture, compact family (Volvo EX30, Zeekr X, smart #1/#3). Research preview: only audited, quarantine-gated signals are readable and nothing is a fault verdict.",
+  "PMA2+": "Next-generation SEA architecture (Zeekr 007 / 7X, smart #5). Detection only: recognised from the VIN, with no diagnostic content implemented.",
+  SPA2: "Second-generation SPA. Read-only battery and fault-code support is in production, verified on a 2025 Polestar 3; capacity, fade and live polling are not covered.",
+  SPA3: "Third-generation SPA (Volvo EX60 and later). Detection only: recognised by name, with no address map claimed.",
 };
 
 /**

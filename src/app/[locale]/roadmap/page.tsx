@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { pageMeta } from "@/lib/seo";
-import { platformMeta, type Platform } from "@/lib/vehicles";
+import { platformMeta, platformsInOrder } from "@/lib/vehicles";
 import { Hero, Ledger, MoreLinks, RedesignPage, Sec } from "@/components/redesign/Page";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   return pageMeta({ locale, path: "/roadmap", id: "roadmap" });
 }
-
-const ORDER: Platform[] = ["CMA", "SPA", "SEA", "SPA2"];
 
 export default async function RoadmapPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -24,7 +22,7 @@ export default async function RoadmapPage({ params }: { params: Promise<{ locale
 
       <Sec id="platforms" title={t("platformsTitle")} lead={t("platformsLead")}>
         <Ledger
-          rows={ORDER.map((id) => {
+          rows={platformsInOrder.map((id) => {
             const p = platformMeta[id];
             const tested = p.testedAgainst.length
               ? `${t("testedPrefix")} ${p.testedAgainst.join(", ")}`

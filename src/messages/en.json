@@ -42,7 +42,7 @@
     },
     "vehicles": {
       "title": "Supported vehicles",
-      "desc": "Check tested models and support for each function before relying on a reading. CMA is tested; other platforms have limits."
+      "desc": "Check tested models and support for each function before relying on a reading. Polestar 2 is live-verified; other platforms have limits."
     },
     "download": {
       "title": "Download",
@@ -172,7 +172,7 @@
     },
     "roadmap": {
       "title": "Platform roadmap",
-      "desc": "Honest vehicle and platform progress across CMA, SPA, SEA1 and SPA2, plus how to contribute diagnostic captures."
+      "desc": "Honest vehicle and platform progress across CMA, SPA, SEA1, SEA2, PMA2+, SPA2 and SPA3, plus how to contribute diagnostic captures."
     },
     "contributors": {
       "title": "Contributors",
@@ -962,8 +962,8 @@
     }
   },
   "platforms": {
-    "title": "CMA tested. SPA partly. SEA1 in progress.",
-    "lead": "Polestar 2 and the CMA Volvos are the tested platforms. SPA ships as catalogue data and is partially supported: DoIP connection, module inventory and fault scans have been tested on a V90 T6, while hybrid battery reads still need testing on more cars. Work on SEA1 is in progress on the Polestar 4 and Zeekr 001. Reaching a car is not the same as supporting it.",
+    "title": "Polestar 2 verified. SPA2 battery and fault codes. SEA in research.",
+    "lead": "Polestar 2 is the live-verified reference car. SPA2 ships read-only battery and fault-code support, verified on a 2025 Polestar 3. SPA has broadcast-frame decoders but no live DoIP verification yet, and the SEA platforms remain research previews. Reaching a car is not the same as supporting it.",
     "moreLink": "Full compatibility and status",
     "disclaimer": "Compatibility is not a claim of manufacturer support. Hanterill is an independent project and is not affiliated with Volvo Cars, Polestar or Geely.",
     "verifiedFunctions": "Verified functions",
@@ -988,13 +988,17 @@
       "testing": "Testing",
       "wip": "In progress",
       "research": "Research",
-      "planned": "Planned"
+      "planned": "Planned",
+      "detection": "Detection only"
     },
     "blurbs": {
-      "CMA": "Compact Modular Architecture. The tested platform: Polestar 2 and the smaller electric Volvos. 108 cell groups, 27 modules by 4. Combustion and hybrid CMA cars are partially supported through the engine reference lane.",
-      "SPA": "Scalable Product Architecture. Partially supported. DoIP connection, module inventory and fault scans have been tested on a V90 T6, and the centre-tunnel hybrid battery pack layouts ship in the catalogue while deeper battery reads are being verified.",
-      "SEA": "Sustainable Experience Architecture. Work is in progress on the Polestar 4 and the Zeekr 001: the SEA1 registry, DoIP routing addresses, DID catalogue and cell mapping are defined, and direct gateway connection is verified on a Zeekr 001. Readings are incomplete.",
-      "SPA2": "Second-generation SPA uses a different gateway and security model; Hanterill's support is still at the research stage."
+      "CMA": "Compact Modular Architecture. The reference platform: Polestar 2 is live-verified for the full read stack. The XC40 Recharge / EX40 and C40 Recharge / EC40 use the same catalogue and decoders but have not been live-verified. 108 cell groups, 27 modules of 4.",
+      "SPA": "Scalable Product Architecture. Decoders only: SPA1 broadcast-frame decoders and 96/102-group hybrid pack topologies ship for CAN adapters, but the lane is provisional until a hybrid HIL campaign and no live DoIP scan is available yet.",
+      "SEA1": "Sustainable Experience Architecture, large-vehicle family. Polestar 4 has live-verified battery, charging and drive-unit readings that remain provisional; Zeekr 001 and 009 are recognised only. SEA1 signals are research-grade and quarantine-gated.",
+      "SEA2": "Sustainable Experience Architecture, compact family (Volvo EX30, Zeekr X, smart #1/#3). Research preview: only audited, quarantine-gated signals are readable and nothing is a fault verdict.",
+      "PMA2+": "Next-generation SEA architecture (Zeekr 007 / 7X, smart #5). Detection only: the car is recognised from its VIN, but no diagnostic content is implemented.",
+      "SPA2": "Second-generation SPA. Read-only battery and fault-code support is in production, verified on a 2025 Polestar 3. 46 battery channels and a voltage map; capacity, fade, live polling and other modules are not covered.",
+      "SPA3": "Third-generation SPA (Volvo EX60 and later). Detection only: recognised by name, with no address map claimed."
     },
     "statusNotes": {
       "supported": "Verified runtime implementation. Battery, DTC, ECU identification and live data are tested regularly.",
@@ -1002,7 +1006,8 @@
       "testing": "The code is there, but it still needs testing on more cars.",
       "wip": "Under active development. It connects, but the decoding is incomplete and changes from release to release.",
       "research": "Architecture is being investigated. Not usable for diagnostics.",
-      "planned": "On the roadmap. No implementation yet."
+      "planned": "On the roadmap. No implementation yet.",
+      "detection": "Recognised from the vehicle's identification. No diagnostic content is implemented yet."
     },
     "capLabels": {
       "connection": "DoIP connection",
@@ -1198,7 +1203,7 @@
       },
       {
         "q": "Which vehicles are actually supported?",
-        "a": "Polestar 2 and the CMA-platform Volvos (XC40/EX40, C40/EC40) are the tested platforms. Combustion and hybrid CMA cars are partially supported through the engine reference lane. SPA has provisional DoIP connection, module inventory and fault scans verified on a live V90 T6, while hybrid battery reads still need testing on more cars. SEA1 (EX30, Polestar 4) has battery catalogues and decoders shipping in the app, and direct gateway connection is verified on a Zeekr 001, while battery reads are labelled Testing."
+        "a": "No. Polestar 2 is the live-verified reference car on CMA. The Volvo XC40 Recharge / EX40 and C40 Recharge / EC40 use the same CMA catalogue and decoders but have not been live-verified. SPA has broadcast-frame decoders only, with no live DoIP scan yet. SPA2 ships read-only battery and fault-code support, verified on a 2025 Polestar 3. Polestar 4 has live-verified battery, charging and drive-unit readings that remain provisional. SEA1 and SEA2 are research previews, and PMA2+ and SPA3 are detection only."
       },
       {
         "q": "Can Hanterill damage my car?",
@@ -1224,15 +1229,15 @@
     "compat": [
       {
         "q": "Does Hanterill work with any Volvo or Polestar?",
-        "a": "No. Hanterill is CMA-first. Polestar 2 and the CMA Volvos (XC40/EX40, C40/EC40) are the tested platforms. SPA is partially supported: DoIP connection, module inventory and fault scans have been tested on a V90 T6, while the hybrid battery path is catalogued and still needs testing on more cars. SEA1 is in progress on the Polestar 4 and Zeekr 001. Lynk & Co, the other Zeekr models and SPA2 are in Research."
+        "a": "No. Polestar 2 is the live-verified reference car on CMA. The Volvo XC40 Recharge / EX40 and C40 Recharge / EC40 use the same CMA catalogue and decoders but have not been live-verified. SPA has broadcast-frame decoders only, with no live DoIP scan yet. SPA2 ships read-only battery and fault-code support, verified on a 2025 Polestar 3. Polestar 4 has live-verified battery, charging and drive-unit readings that remain provisional. SEA1 and SEA2 are research previews, and PMA2+ and SPA3 are detection only."
       },
       {
         "q": "What is the difference between platform compatibility and support?",
         "a": "Platform compatibility means Hanterill can reach the vehicle over DoIP. Support means the diagnostic functions are implemented and verified against known-good references. Being reachable does not make the data trustworthy, which is why Testing and Research platforms are labelled separately."
       },
       {
-        "q": "My car is listed as Partial, Testing or Research. Can I use it?",
-        "a": "You may be able to connect and read the vehicle's identity. Check the support label for each function before relying on a result; battery and fault decoding on Testing or Research vehicles still need verification. Do not run an unverified service routine."
+        "q": "My car is listed as Testing, Research or Detection only. Can I use it?",
+        "a": "Testing means the code exists but has not been verified on this car. Research previews may read a small set of audited signals; nothing is a fault verdict. Detection-only platforms are recognised but not scanned. Rely only on functions with a verified label, and never run an unverified service routine."
       },
       {
         "q": "Is this endorsed by Volvo or Polestar?",
@@ -1783,7 +1788,7 @@
     "systemTelemetryTitle": "Beyond the battery.",
     "systemTelemetryLead": "Each subsystem with a read path gets its own page: climate, drive units, charging, power, TCAM, steering, service schedule, GPS and the vehicle option map.",
     "vehiclesEyebrow": "Vehicles",
-    "vehiclesTitle": "CMA tested. SPA partly. SEA1 in progress.",
+    "vehiclesTitle": "Polestar 2 verified. SPA2 battery and fault codes. SEA in research.",
     "vehiclesLead": "Select a platform and a vehicle to see which functions are verified. Each status label reflects what has been checked on that car, not the platform it is built on.",
     "downloadEyebrow": "Download",
     "downloadTitle": "Download Hanterill.",
@@ -2476,7 +2481,7 @@
       "lbHintZoomed": "Drag to look around. Click to zoom out."
     },
     "vehicles": {
-      "title": "CMA tested. SPA partly. SEA1 in progress.",
+      "title": "Polestar 2 verified. SPA2 battery and fault codes. SEA in research.",
       "lede": "Reaching a car is not the same as supporting it. Each status says what has been checked on a real car.",
       "filterLabel": "Filter vehicles",
       "filters": {
@@ -2489,44 +2494,74 @@
         {
           "g": "tested",
           "p": "CMA",
-          "m": "Polestar 2, XC40 and EX40, C40 and EC40",
-          "d": "Battery, faults, module identification and live data are tested regularly.",
+          "m": "Polestar 2",
+          "d": "The live-verified reference car: battery, fault codes, module inventory and live data.",
           "s": "ok"
         },
         {
-          "g": "tested",
+          "g": "progress",
           "p": "CMA",
-          "m": "Combustion and hybrid XC40",
-          "d": "Read through the engine reference lane. Some functions are not covered yet.",
-          "s": "part"
+          "m": "XC40 Recharge / EX40, C40 Recharge / EC40",
+          "d": "The CMA catalogue and decoders apply, but these cars have not been live-verified yet.",
+          "s": "test"
+        },
+        {
+          "g": "progress",
+          "p": "SPA",
+          "m": "XC90, XC60, S90, V90, S60, V60",
+          "d": "SPA1 decoders only: broadcast frames over CAN adapters, provisional until a hybrid HIL campaign. No live DoIP scan yet.",
+          "s": "test"
         },
         {
           "g": "tested",
-          "p": "SPA",
-          "m": "XC90, XC60, S90, V90, V60",
-          "d": "Connection, module inventory and fault scans checked on a V90 T6. Hybrid battery reads still need testing on more cars.",
+          "p": "SPA2",
+          "m": "Polestar 3",
+          "d": "Production read-only battery and fault-code slice, captured on a 2025 Polestar 3. Capacity and live polling are not established yet.",
           "s": "part"
         },
         {
           "g": "progress",
+          "p": "SPA2",
+          "m": "EX90, ES90",
+          "d": "The same SPA2 battery and fault-code slice ships, but neither model has been captured yet.",
+          "s": "test"
+        },
+        {
+          "g": "tested",
           "p": "SEA1",
-          "m": "Polestar 4, Zeekr 001",
-          "d": "Work is happening on these two cars now. Gateway connection verified on a Zeekr 001; readings are incomplete. The EX30 is in testing.",
+          "m": "Polestar 4",
+          "d": "Live-verified battery cells and temperatures, charging, drive-unit and 12 V converter readings. Readings remain provisional.",
+          "s": "part"
+        },
+        {
+          "g": "exploring",
+          "p": "SEA",
+          "m": "EX30, Zeekr 001, 009, X",
+          "d": "SEA1 and SEA2 are research previews or recognition only. No everyday diagnostics yet.",
           "s": "prog"
         },
         {
           "g": "exploring",
-          "p": "SPA2",
-          "m": "EX90, Polestar 3",
-          "d": "Different gateway and security model. Not usable for diagnostics yet.",
-          "s": "none"
+          "p": "PMA2+",
+          "m": "Zeekr 007 / 7X, smart #5",
+          "d": "Detection only: recognised from their identifiers, not scanned.",
+          "s": "det"
+        },
+        {
+          "g": "exploring",
+          "p": "SPA3",
+          "m": "Volvo EX60",
+          "d": "Detection only: recognised from its identifier, no address map claimed.",
+          "s": "det"
         }
       ],
       "status": {
         "ok": "Supported",
         "part": "Partial",
-        "prog": "In progress",
-        "none": "Research"
+        "test": "Testing",
+        "prog": "Research preview",
+        "none": "Research",
+        "det": "Detection only"
       },
       "note": "Compatibility is not a claim of manufacturer support.",
       "noteLink": "Check your car, function by function"
@@ -2783,8 +2818,8 @@
     "ipVal": "Automatic link-local (169.254.x.x / 255.255.0.0) · no static IP required",
     "gatewayKey": "Target gateway",
     "gatewayCma": "CMA gateway (CEM · DoIP UDP 13400 discovery, TCP 13400 diagnostics)",
-    "gatewaySpa": "SPA gateway (CEM · DoIP UDP 13400 discovery, partial support)",
-    "gatewaySea": "SEA1 direct gateway (DoIP · testing status)",
+    "gatewaySpa": "SPA gateway (CEM · DoIP UDP 13400 discovery · decoders only, not live-verified)",
+    "gatewaySea": "SEA1 gateway (direct DoIP · addresses probed, no live verification yet)",
     "osNoteTitle": "Operating system note",
     "osNotes": {
       "macos": "Allow Local Network access for Hanterill when macOS prompts on first launch. Leave the USB-C Ethernet interface on DHCP; macOS assigns a 169.254.x.x address automatically after a few seconds.",
@@ -2940,7 +2975,7 @@
     "testedPrefix": "Tested on:",
     "notTested": "No verified test vehicle yet",
     "contribTitle": "Help verify a new model",
-    "contribLead": "If you own a Volvo, Polestar or Zeekr on CMA, SPA, SEA1 or SPA2 and have an ENET cable, an anonymous read-only discovery capture helps expand verified support.",
+    "contribLead": "If you own a Volvo, Polestar or Zeekr on CMA, SPA, SEA1, SEA2 or SPA2 and have an ENET cable, an anonymous read-only discovery capture helps expand verified support.",
     "contribSteps": [
       {
         "n": "Connect with an ENET cable",
@@ -3099,7 +3134,8 @@
       "testing": "Not yet for anything you rely on. The code is in the app, but it needs testing on more cars.",
       "wip": "Not yet. Hanterill connects to this car and is being built out on it now. Readings are incomplete and change between releases.",
       "research": "No. Hanterill is still working out how this car's network behaves.",
-      "planned": "Not yet. It is on the roadmap, with no implementation so far."
+      "planned": "Not yet. It is on the roadmap, with no implementation so far.",
+      "detection": "No. Hanterill recognises this car from its identifier, but no diagnostic content is implemented yet."
     },
     "notListedYet": "Not listed yet",
     "functions": "Functions on this car",
@@ -3132,7 +3168,7 @@
     "status": "Status",
     "openRow": "{car}, {status}. Open in the checker.",
     "notListed": "Not listed",
-    "platformsTitle": "Four platforms, four different answers.",
+    "platformsTitle": "Every platform, its own answer.",
     "platformsLead": "Volvo, Polestar, Zeekr and Lynk & Co share platforms, so cars on the same one usually behave alike. Reaching a car is not the same as supporting it.",
     "noCarYet": "No car yet",
     "carsOnPage": "Cars on this page",
@@ -3145,7 +3181,9 @@
     },
     "serviceWarnTag": "Before you run a routine",
     "labelsTitle": "What the labels mean.",
-    "faqTitle": "Compatibility questions."
+    "faqTitle": "Compatibility questions.",
+    "warnDetectionTag": "Detection only",
+    "warnDetection": "Hanterill recognises this car, but no diagnostic content is implemented for it yet."
   },
   "contributorsPage": {
     "title": "Contributors",
@@ -3166,7 +3204,7 @@
       {
         "n": "Vehicle discovery captures",
         "m": "ENET + DoIP",
-        "d": "Share a VIN-redacted read-only capture from a CMA, SPA, SEA1 or SPA2 vehicle to verify module addresses and DIDs."
+        "d": "Share a VIN-redacted read-only capture from a CMA, SPA, SEA1, SEA2 or SPA2 vehicle to verify module addresses and DIDs."
       },
       {
         "n": "Documentation & guides",

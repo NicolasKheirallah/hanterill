@@ -13,13 +13,13 @@ function decodeVin(raw: string) {
   const year = v.length >= 10 ? YEAR_MAP[v[9]] ?? null : null;
 
   if (["LPS", "YSM", "YS3"].includes(wmi)) {
-    return { make: "Polestar", platform: "CMA / SPA2 (DoIP)", status: "Polestar 2 CMA supported · Polestar 3/4 in research", year };
+    return { make: "Polestar", platform: "CMA / SEA1 / SPA2", status: "Polestar 2 supported · Polestar 3 SPA2 battery and fault codes · Polestar 4 SEA1 partial", year };
   }
   if (["YV1", "YV4", "7JR", "LVY"].includes(wmi)) {
-    return { make: "Volvo", platform: "CMA / SPA (DoIP)", status: "CMA supported · SPA partial (check model row above)", year };
+    return { make: "Volvo", platform: "CMA / SPA / SEA2 / SPA2", status: "Polestar 2 is the verified reference · check the model row above", year };
   }
   if (wmi === "L6T") {
-    return { make: "Zeekr / Geely", platform: "SEA1 (DoIP)", status: "Testing via direct gateway connection", year };
+    return { make: "Zeekr / Geely", platform: "SEA1 / SEA2 / PMA2+", status: "Recognition only · no diagnostics verified yet", year };
   }
   return { make: "Unknown WMI", platform: "Unverified", status: "Not in the supported Volvo / Polestar / Zeekr WMI list", year };
 }

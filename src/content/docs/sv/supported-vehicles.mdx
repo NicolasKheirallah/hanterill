@@ -1,68 +1,77 @@
-Stödet i Hanterill varierar mellan bilmodeller. En bil kan gå att ansluta även om vissa batteri- eller felkodsavläsningar fortfarande provas ut. Etiketterna nedan visar vad som har testats på riktiga bilar.
+Stödet i Hanterill varierar mellan modeller och plattformar. En bil kan gå att nå över DoIP även om bara vissa avläsningar är verifierade. Etiketterna nedan visar vad som har kontrollerats på en riktig bil. Sidan är uppdaterad för Hanterill 0.3.3.
 
 ## Vad supportnivåerna betyder
 
-<SpecList rows={[
-  ["Verifierad", "Anslutning, identifiering av styrenheter, felkodsskanning, batterivärden och realtidsdata har testats på ett riktigt referensfordon. Se stödstatus för varje åtgärd innan du kör en servicerutin."],
-  ["Delvis stöd", "Grundläggande diagnostik har testats på ett riktigt fordon, men vissa batteri- eller systemspecifika avläsningar behöver verifieras på fler bilar."],
-  ["Under testning", "Styrmodulregister, diagnosadresser och batterilayouter finns i appen. Behandla värdena som preliminära tills de har kontrollerats på fler fordon och mjukvaruversioner."],
-  ["Forskning", "Plattformen undersöks fortfarande. En gateway kan svara utan att styrenhets- och batteriavkodningen är redo för vanlig diagnostik."],
-]} />
+- **Verifierad**: Testad och verifierad på ett riktigt referensfordon. Hela lässtacken används regelbundet: anslutning, modulinventering, felkodsskanning, batterihälsa för högvoltssystemet, cellgruppsspänningar och realtidsdata.
+- **Delvis**: Vissa funktioner är implementerade och verifierade på en riktig bil, medan andra ännu inte täcks på den bilen. Läs statusen för varje funktion innan du litar på ett resultat.
+- **Testas**: Katalogen, avkodarna eller layouterna finns i appen, men de har inte verifierats på den här modellen än. Behandla avläsningarna som preliminära.
+- **Forskning**: Endast forskningsnivå och karantänsatta signaler. En forskningsförhandsvisning kan läsa en liten uppsättning granskade signaler, men inget är en felkodsdom eller vardagsdiagnostik.
+- **Endast identifiering**: Bilen känns igen på sin identifierare, men inget diagnostikinnehåll är implementerat och bilen skannas inte.
+- **Planerad**: På färdplanen, utan implementation ännu.
 
-## 1. CMA (Compact Modular Architecture)
+## Plattformsöversikt
 
-**CMA** är referensplattformen som Hanterill först utvecklades och verifierades på.
+### CMA (Compact Modular Architecture) – Verifierad
 
-- **Eldrivna modeller med verifierat stöd**: Polestar 2, Volvo XC40 Recharge / EX40 och Volvo C40 Recharge / EC40. Batterivärden, felkodsskanning, realtidsdata och delsystemsvyer har testats på referensfordon.
-- **CMA-katalogen**: 49 styrenheter finns katalogiserade. Vilka som svarar beror på bilens utrustning; fem poster gäller drivlinor eller tillval som inte finns i varje elbil.
-- **Batterilayouter**: De eldrivna modellerna har bland annat paket med 96 eller 108 cellgrupper. Layouten väljs utifrån bilens avläsningar.
-- **Förbränning och laddhybrid**: Volvo XC40 med dessa drivlinor och Lynk & Co 01 / 02 / 05 har delvis stöd genom [Motordiagnostik](/docs/engine-lane). Hybridbatterierna behöver testas på fler bilar.
+CMA är referensplattformen för Hanterill. **Polestar 2** är referensbilen som verifierats live: hela lässtacken har använts på en Long Range Dual Motor från 2023, bland annat 108 cellgrupper och layouten med 96 cellgrupper för standard Range med LFP på nyare bilar med en motor.
 
-## 2. SPA (Scalable Product Architecture)
+- **Volvo XC40 Recharge / EX40 och C40 Recharge / EC40 (Testas)**: CMA-katalogen och avkodarna gäller, men ingen av modellerna har live-verifierats av Hanterill än. Behandla avläsningarna som preliminära.
+- **Lynk & Co 01 / 02 / 05 (Forskning)**: Endast identifiering och registerposter. Inget diagnostikinnehåll är implementerat ännu.
+- **Katalogens storlek**: 44 elektriska styrenheter är katalogiserade för referensbilen, plus fem referensposter för förbrännings- och laddhybridbilar som förblir tysta i en helt elektrisk bil. En listad styrenhet behöver inte sitta i varje bil.
 
-**SPA** omfattar de större 60- och 90-serierna från Volvo och Polestar 1.
+### SPA1 (Scalable Product Architecture) – Testas (endast avkodare)
 
-- **Modeller**: Volvo XC60, S60, V60, S90, V90 och XC90, inklusive T8 Recharge-laddhybrider.
-- **Styrmodulregister**: 41 katalogiserade styrenheter i ett eget SPA-register (skilt från CMA).
-- **Vad som testats på bil**: DoIP-anslutning, fordonsidentitet, inventering av svarande styrenheter och felkodsskanning på en Volvo V90 T6 från 2018.
-- **Batteriet**: Layouter med 96 och 102 cellgrupper finns i katalogen. Djupare avläsningar på T8-hybrider behöver fortfarande verifieras på fler bilar.
+SPA omfattar de större Volvo-modellerna i 60- och 90-serien: **XC90, XC60, S90, V90, S60 och V60**, bland annat **T8 Recharge**-laddhybrider.
 
-## 3. SEA1 (Sustainable Experience Architecture)
+- **Vad som finns**: SPA1-avkodare för broadcast-ramar, topologierna med 96 och 102 cellgrupper för hybridbatterier i mitttunneln samt ISO-TP-transport över CAN för kompatibla CAN-adapter.
+- **Vad som inte finns**: SPA:s CAN-kanal är bara för bussen och preliminär tills en hybrid-HIL-kampanj har gjorts, och någon live-DoIP-skanning finns inte än. Ingen SPA-bil har live-verifierats av Hanterill, så varje SPA-funktion är märkt **Inte verifierad**.
 
-**SEA1** är den moderna elbilsplattformen som används i nyare kompakta och medelstora eldrivna
-fordon.
+### SEA1 (Sustainable Experience Architecture, storfamiljen) – Delvis / Forskning
 
-- **Modeller**: Volvo EX30, Polestar 4 och Zeekr 001 / 009 / X.
-- **Styrmodulregister**: Katalogiserade styrenheter i ett eget SEA1-register.
-- **Batterilayouter**: Katalogen innehåller EX30 Standard Range med LFP (litiumjärnfosfat, 51 kWh och 120 cellgrupper) och Extended Range med NMC (nickel, mangan och kobolt, 69 kWh och 107 cellgrupper). Appen väljer layout från bilens värden. Det är inte ett direkt test av batteriets kemi, och avläsningar på denna plattform är fortfarande preliminära.
-- **Vad som testats på bil**: Direkt anslutning till gatewayen på en Zeekr 001 från 2024. Styrenhets- och batterikatalogerna finns i appen, men övriga avläsningar behöver testas vidare.
+SEA1 omfattar **Polestar 4** och **Zeekr 001 / 009**. Registret, identifierarkartorna och cellmappningarna för SEA1 finns, men varje bil behöver en egen verifierad profil.
 
-### Polestar 4
+#### Polestar 4 (Delvis)
 
-Stödet för Polestar 4 byggs med hjälp av bidragsgivaren Kyle Gordon, vars skrivskyddade kartläggning av hans egen Polestar 4 (Storbritannien, 2026) är källan till appens Polestar 4-avläsningar.
+Stödet för Polestar 4 byggs med hjälp av bidragsgivaren Kyle Gordon, vars skrivskyddade kartläggning av hans egen Polestar 4 (Storbritannien, 2026) är källan till appens Polestar 4-avläsningar. Hanterill har sedan kört avläsningarna på ägarens bil.
 
-- **Identifiering (sedan 0.3.2)**: En Polestar 4 skickar ett VIN med bara nollor som platshållare vid upptäckt i nätverket. Hanterill bortser från det, läser det riktiga VIN-numret från fordonet, känner igen Polestar 4-modellkoden och väljer Polestar 4-profilen automatiskt. Identifieringen är verifierad på en Polestar 4.
-- **Batteri**: Cellmatrisen med 110 cellgrupper, paketspänning och ström, celltemperaturer, laddnings- och urladdningsräknare och 12 V-kretsarna avkodas i Polestar 4-profilen. Avkodningarna kommer från forskningskällan och har ännu inte bekräftats i en insamling gjord med Hanterill. Batteriets avläsningar av hälsotillstånd visar fasta värden i detta fordon, så Hanterill ger ingen bedömning av batterihälsan för en Polestar 4.
-- **Kaross, chassi och parkeringsbroms**: Dörrar, fönster, speglar, lampor, säten, fjädring, styrning och bromsar är kartlagda från samma källa. Avkodningen av parkeringsbromsens läge har kontrollerats mot fem registrerade cykler där bromsen ansattes och släpptes.
-- **Status**: Testas. Se Polestar 4-avläsningarna som preliminära tills de har återskapats i Hanterills egna insamlingar.
+- **Identifiering (sedan 0.3.2)**: En Polestar 4 skickar ett VIN med bara nollor som platshållare vid upptäckt i nätverket. Hanterill bortser från det, läser det riktiga VIN-numret från bilen, känner igen Polestar 4-modellkoden och väljer Polestar 4-profilen automatiskt.
+- **Batteri (live-verifierat)**: Den 11 december 2026 läste Hanterill alla 110 cellspänningar och alla 28 temperatursensorer på ägarens Polestar 4. Cellkartan ritar de 110 grupperna i serieordning (kort med tio), och paketspänning, ström, effekt, laddningsgränser och 12 V-försörjningen avkodas från Polestar 4-profilen. Avläsningar som ännu väntar på bekräftelse under last märks som preliminära.
+- **Laddning, drivenheter och 12 V-omvandlare (live-verifierat)**: Den 12 december 2026 kördes sidorna för laddning, effekt och 12 V på bilen medan den laddade på AC med cirka 4,4 kW. Båda drivenheterna svarade och batterimodulens egen 12 V-försörjning visade 14,0 V. Avläsningarna är preliminära där en parkerad bil inte kan bekräfta dem.
+- **Täcks inte ännu**: Batterihälsa och kapacitet ger ingen bedömning för den här bilen. Felkodsskanning, livepollning och servicerutiner har inte verifierats på en Polestar 4.
+- **Status**: Delvis. Behandla Polestar 4-avläsningarna som preliminära och kör ingen servicerutin på den här bilen än.
 
-## Plattformar som ännu inte är kartlagda (SPA2)
+#### Zeekr 001 och Zeekr 009 (Forskning)
 
-Fordon byggda på **SPA2** (exempelvis Volvo EX90 och Polestar 3) använder en annan centraldator- och
-zonarkitektur vars adresser och mätvärden ännu inte är kartlagda i Hanterill. Om du ansluter ett
-SPA2-fordon kan gatewayen svara vid identifiering, men Hanterill gissar aldrig styrenhetsadresser
-från en annan plattform.
+- **Zeekr 001**: Restylingen från 2024 känns igen på sitt VIN (`L6T79ZCE`). Endast identifiering och registerposter; inget diagnostikinnehåll är implementerat ännu.
+- **Zeekr 009**: SEA1-familjen, endast identifiering och registerposter.
+- **Direkt gateway**: Transporten kan prova kända kandidatadresser för gatewayen när UDP-upptäckten är tyst. Adresserna är overifierade och Hanterill har inte bekräftat dem på en Zeekr i en bil.
 
-## SEA2/PMA2 och nyare (Zeekr X, smart #1/#3-generationen) – Forskning
+### SEA2 (Sustainable Experience Architecture, kompaktfamiljen) – Forskning
 
-Appen känner också igen den nyare SEA2/PMA2-arkitekturen, med en egen gatewayadressbok och en
-uppsättning avkodare på forskningsnivå byggda från publika EX30-källor. Innehållet på den här nivån är
-endast forskning: en liten uppsättning avgränsade batteri- och gateway-signaler, utan
-vardagsdiagnostik. De nyaste plattformarna i familjen (Zeekr 007 / 7X och smart #5-generationen)
-känns igen endast för detektering.
+SEA2 omfattar **Volvo EX30, Zeekr X och smart #1 / #3**. Bilarna är en forskningsförhandsvisning: appen har en gatewayadressbok och en uppsättning avkodare på forskningsnivå, där bara granskade och karantänsatta signaler kan läsas. Inget på den här nivån är en felkodsdom eller vardagsdiagnostik. **PMA2+**-modeller (Zeekr 007 / 7X och smart #5) och **SPA3** (Volvo EX60 och senare) känns igen endast för identifiering.
 
-## Nästa steg
+### SPA2 (Polestar 3, Volvo EX90 och Volvo ES90) – Delvis / Testas
 
-- [Felsökning](/docs/troubleshooting): tips om en viss styrenhet inte svarar på ditt fordon.
-- [Styrmodulregister](/docs/ecu-reference): se vilka styrenheter som ingår i registret.
-- [Funktioner och stöd](/docs/capabilities-and-gating): varför vissa funktioner visas för din bil.
+Andra generationens SPA använder en nyare centraldator, gateway och säkerhetsmodell. Hanterill har nu en skrivskyddad **batteri- och felkodsdel** för SPA2, insamlad på en Polestar 3 från 2025 (insamlingen från 2025 och tillstånd A-insamlingen den 17 december 2026).
+
+- **Polestar 3 (Delvis)**: Batterisidan visar 46 batterikanaler för SPA2, en cellspänningskarta samt cell- och paketdetaljer. Felkodsskanningen för SPA2 använder den observerade listan med 60 adresser. Tilläggen har klarat offline-automatiska tester; underlaget visar inte full live-verifiering på varje Polestar 3.
+- **Volvo EX90 och Volvo ES90 (Testas)**: Samma batteri- och felkodsdel för SPA2 finns i appen, men ingen av modellerna har samlats in än. Behandla avläsningarna som preliminära tills de har verifierats på modellen.
+- **Täcks inte ännu**: Inlärd kapacitet, nominell kapacitet och kapacitetsförlust utelämnas tills en topologi för SPA2-paketet har fastställts. Livepollning, servicerutiner och andra SPA2-moduler ingår inte i delen. 12 V-spärren är stängd eftersom ingen validerad avläsning för SPA2 finns.
+
+## Inbyggda batteripaketslayouter (10 topologier)
+
+När du öppnar vyn **Batterihälsa** antar Hanterill inte att varje bil har samma batteri. Den använder tillgängliga avläsningar för att välja bland **10 katalogiserade batterilayouter**. Förväntat antal cellgrupper beror på paketet, så en fullständig skanning bedöms mot den valda layouten. På fordon som fortfarande testas ska den valda layouten behandlas som preliminär och inte som bevis för batterikemin.
+
+De två Long Range-kapaciteterna på CMA delar en rad nedan eftersom de har samma cellgruppslayout.
+
+| Plattform och fordonsfamilj | Paketvariant och kemi | Cellgrupper i serie | Modullayout | Fysisk placering i bilen |
+| :--- | :--- | :--- | :--- | :--- |
+| **CMA Electric** (Polestar 2, EX40, EC40) | Long Range (78 / 82 kWh NMC) | **108 grupper** | 27 moduler x 4 grupper | Under golv + bakre fotbrunn + mitttunnel (2 lager) |
+| **CMA Electric** (Polestar 2, EX40, EC40) | Standard Range (69 kWh) | **96 grupper** | 24 moduler x 4 grupper | Under golv + bakre fotbrunn |
+| **SPA Plug-in Hybrid** (XC60 / S60 / V60 / S90 / V90 / XC90 T8) | Tidig T8 Twin Engine (10,4 / 11,6 kWh) | **96 grupper** | 6 moduler x 16 grupper | Mitttunnel (2 lager) |
+| **SPA Plug-in Hybrid** (XC60 / S60 / V60 / S90 / V90 / XC90 T8) | Utökad räckvidd T8 (18,8 kWh, 2022.5+) | **102 grupper** | 6 moduler x 17 grupper | Mitttunnel (3 lager) |
+| **SPA Electric** | Standard Range (69 kWh) | **96 grupper** | 24 moduler x 4 grupper | Under golv |
+| **SPA Electric** | Long Range (78 kWh) | **108 grupper** | 27 moduler x 4 grupper | Under golv |
+| **SEA1 Electric** (Volvo EX30) | Standard Range (51 kWh LFP) | **120 grupper** | Serielayout | Plattform under golvet |
+| **SEA1 Electric** (Volvo EX30) | Extended Range och Twin (69 kWh NMC) | **107 grupper** | Serielayout | Plattform under golvet |
+| **SEA Electric** (Zeekr-klasspaket) | Long Range (100 kWh NMC) | **110 grupper** | Serielayout | Plattform under golvet |
